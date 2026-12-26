@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万物会语 · Vạn Vật Hội Ngữ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css" rel="stylesheet">
+<style>
+:root{--mint:#8fe3b0;--mint-d:#3cb371;--pink:#ffb7d5;--cream:#fff8ec;--yellow:#ffe29a;--sky:#aee7ff;--ink:#4a3f35;--card:#ffffffee;--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:linear-gradient(rgba(255,253,248,.62),rgba(255,253,248,.72)),url("N%E1%BB%81n%20trong%20giao%20di%E1%BB%87n.png") center/cover fixed no-repeat #fdf6ec;min-height:100vh}
+/* Font bắt buộc: VI = Times New Roman, ZH = SimSun */
+body.lang-vi,body.lang-vi button,body.lang-vi input,body.lang-vi textarea{font-family:'Times New Roman',Times,'Noto Serif',serif}
+body.lang-zh,body.lang-zh button,body.lang-zh input,body.lang-zh textarea{font-family:'SimSun','Songti SC','Noto Serif SC',serif}
+.vi-text{font-family:'Times New Roman',Times,'Noto Serif',serif!important}
+.zh-text{font-family:'SimSun','Songti SC','Noto Serif SC',serif!important}
+.start-btn .vi-text,.start-btn .zh-text{font-weight:700}
+.hidden{display:none!important}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#ffffffd9;backdrop-filter:blur(8px);border-bottom:3px solid var(--pink);box-shadow:0 4px 18px #f9c5d533}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{font-size:34px;background:var(--yellow);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 4px 0 #f3b8d0;animation:bob 2.4s ease-in-out infinite}
+.logo-name{font-size:28px;font-weight:900;letter-spacing:2px;color:#e75480}
+.logo-sub{font-size:14px;color:#8a7a68}
+.top-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lang-switch{display:flex;background:#fff;border:2px solid var(--pink);border-radius:999px;padding:3px;overflow:hidden}
+.lang-btn{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-size:16px;font-weight:700;color:#b0698a;transition:.2s}
+.lang-btn.active{background:linear-gradient(90deg,var(--pink),var(--yellow));color:#7a3b12;box-shadow:0 2px 8px #0002}
+.admin-btn{border:2px solid #7dd3a8;background:#eafff3;border-radius:999px;padding:9px 16px;font-weight:700;font-size:16px;color:#257a4a}
+.admin-btn.on{background:linear-gradient(90deg,#8fe3b0,#aee7ff);color:#14532d;border-color:#fff}
+main{max-width:1100px;margin:auto;padding:16px 16px 40px}
+.hero{text-align:center;padding:14px 6px 6px}
+.hero h1{margin:.2em 0;font-size:clamp(24px,4vw,38px);color:#d14d7e}
+.hero p{max-width:680px;margin:auto;font-size:18px;color:#6d5c4d;line-height:1.5}
+.game-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.game-tab{border:3px solid #fff;background:linear-gradient(135deg,#ffe29a,#ffb7d5);padding:12px 20px;border-radius:999px;font-size:17px;font-weight:800;color:#7a3b12;box-shadow:0 5px 0 #e8a2be;transition:.15s}
+.game-tab:hover{transform:translateY(-3px) scale(1.03)}
+.game-tab.active{background:linear-gradient(135deg,#8fe3b0,#aee7ff);box-shadow:0 5px 0 #6bbf9a;color:#14532d}
+.admin-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff3cd;border:2px dashed #e8a13c;border-radius:var(--radius);padding:12px 16px;margin-bottom:12px}
+.admin-badge{font-weight:900;color:#9a6206}
+.btn{border:2px solid #fff;background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:700;box-shadow:0 3px 0 #e5d5c5;transition:.15s;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(90deg,#ffb7d5,#ffe29a)}
+.btn-danger{background:#ffd6d6;color:#9b2226}
+.btn.wide{width:100%;margin-top:10px}
+.pick-hint{background:#ffe29a;border-radius:999px;text-align:center;padding:10px;font-weight:800;margin-bottom:10px;animation:bob 1s ease-in-out infinite}
+.map-wrap{position:relative;width:100%;aspect-ratio:1000/560;max-height:600px;border-radius:28px;overflow:hidden;border:5px solid #fff;box-shadow:0 14px 34px #a8d8b933;background:#b8ecff}
+.map-wrap.has-bg{background-size:cover;background-position:center}
+.map-svg{position:absolute;inset:0;width:100%;height:100%}
+.markers{position:absolute;inset:0}
+.marker{position:absolute;transform:translate(-50%,-50%);background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:2;transition:transform .18s}
+.marker:hover{z-index:5}
+.marker:hover .marker-avatar{animation:hop .45s ease-in-out infinite}
+.marker-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:#fff;border:4px solid #fff;box-shadow:0 6px 14px #0003,0 0 0 3px var(--pink);overflow:hidden}
+.marker-avatar img{width:100%;height:100%;object-fit:cover}
+.marker-label{background:#ffffffdf;border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px #0002}
+.marker.ghost{pointer-events:none;z-index:6;opacity:.85}
+.marker.ghost .marker-avatar{border-style:dashed;animation:hop .6s infinite}
+.mini-actions{position:absolute;top:-14px;right:-22px;display:none;gap:3px;z-index:7}
+body.is-admin .mini-actions{display:flex}
+.mini-actions button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;font-size:13px;line-height:1;box-shadow:0 2px 6px #0003}
+.mini-edit{background:#ffe29a}.mini-del{background:#ffadad}
+.map-tip{text-align:center;color:#8a7a68;font-size:15px}
+.creature-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.strip-card{background:var(--card);border:3px solid #fff;border-radius:var(--radius);padding:14px 10px;text-align:center;box-shadow:0 6px 14px #f3c6d933;transition:.18s;font-size:16px}
+.strip-card:hover{transform:translateY(-5px) rotate(-1deg) scale(1.03)}
+.strip-card .marker-avatar{margin:auto;width:58px;height:58px;font-size:32px}
+.strip-card b{display:block;margin-top:8px}
+.strip-card span{color:#b0698a;font-size:14px}
+.overlay{position:fixed;inset:0;background:#4a3f3566;backdrop-filter:blur(4px);z-index:150;display:grid;place-items:center;padding:14px;overflow:auto}
+.modal{position:relative;background:var(--cream);border-radius:28px;border:4px solid #fff;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 50px #0005;animation:pop .25s ease}
+.modal-small{max-width:420px}
+.modal-form{max-width:820px}
+.close-btn{position:absolute;top:10px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--pink);font-size:24px;font-weight:900;color:#fff;z-index:2}
+.detail-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.detail-avatar{width:120px;height:120px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:68px;background:#ffe29a;border:5px solid #fff;box-shadow:0 8px 20px #0002;overflow:hidden}
+.detail-avatar.small{width:86px;height:86px;font-size:44px}
+.detail-avatar img{width:100%;height:100%;object-fit:cover}
+.detail-head h2{margin:0;font-size:30px;color:#d14d7e}
+.detail-head h3{margin:2px 0;font-size:26px}
+.pinyin{color:#b0698a;font-style:italic;margin:2px 0}
+.modal section{background:#fff;border-radius:18px;padding:12px 16px;margin-top:12px}
+.modal h4{margin:.2em 0 .5em;color:#257a4a;font-size:19px}
+.modal p{line-height:1.65;margin:.3em 0;font-size:17px}
+.detail-admin{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.idiom-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.idiom{background:#fff8ec;border-left:6px solid var(--pink);border-radius:12px;padding:9px 12px}
+.idiom b{font-size:19px}
+.idiom .py{color:#b0698a;font-style:italic;margin-left:6px}
+.idiom .mean{display:block;color:#6d5c4d}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare-card{border-radius:16px;padding:10px 14px;background:#eafff3}
+.compare-card.china{background:#ffeef6}.compare-card.vietnam{background:#fff3cd}
+.compare-card.same{background:#e0f7ff}.compare-card.diff{background:#f3e8ff}
+.compare-card h5{margin:.1em 0 .3em;font-size:16px}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:16px}
+input,textarea{width:100%;padding:10px 12px;border:2px solid #f3c6d9;border-radius:14px;font-size:16px;background:#fff;margin-top:4px;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid #b8ecff;border-color:#7dd3fc}
+input[type=color]{height:46px;padding:3px}
+input[type=range]{accent-color:#e75480;padding:0;border:0}
+.form-row{display:grid;gap:12px}
+.cols2{grid-template-columns:1fr 1fr}
+.avatar-row{grid-template-columns:100px 1fr;align-items:start}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.hint{color:#8a7a68;font-size:15px}
+.error{color:#c1121f;font-weight:700}
+.bg-preview{width:100%;border-radius:16px;margin-top:10px}
+.game-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.game-head h2{color:#d14d7e}
+.score-pill{background:#fff;border:2px solid var(--pink);border-radius:999px;padding:7px 16px;font-weight:800}
+.game-desc{color:#6d5c4d;font-size:17px}
+.match-board{display:grid;grid-template-columns:1fr 50px 1fr;gap:10px;align-items:start;max-width:760px;margin:16px auto}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-btn{border:3px solid #fff;background:#fff;border-radius:18px;padding:14px;font-size:19px;font-weight:800;box-shadow:0 4px 0 #f3c6d9;transition:.15s}
+.match-btn:hover{transform:scale(1.04)}
+.match-btn.selected{outline:4px solid #ffd93d;background:#fff3cd}
+.match-btn.done{background:#c9f7d4;border-color:#8fe3b0;opacity:.75;pointer-events:none}
+.match-btn.wrong{animation:shake .35s;background:#ffd6d6}
+.match-vs{text-align:center;font-size:30px;align-self:center}
+.game-msg{text-align:center;font-size:19px;font-weight:800;color:#257a4a;min-height:28px}
+.memory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;max-width:640px;margin:16px auto}
+.mem-card{aspect-ratio:1;border-radius:20px;border:4px solid #fff;background:linear-gradient(135deg,#ffb7d5,#aee7ff);font-size:44px;box-shadow:0 5px 0 #e8a2be;transition:.2s;display:grid;place-items:center;color:var(--ink)}
+.mem-card:hover{transform:scale(1.05) rotate(-2deg)}
+.mem-card.flipped{background:#fff;cursor:default}
+.mem-card.matched{background:#c9f7d4;animation:pop .3s}
+.mem-card .mem-name{font-size:15px;font-weight:800;display:block}
+.footer{text-align:center;padding:18px;color:#8a7a68}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.12) rotate(-3deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* Landing page */
+#landing{position:fixed;inset:0;z-index:100;overflow:auto;display:flex;align-items:safe center;justify-content:center;background:radial-gradient(circle at 15% 20%,#ffd6f2 0,transparent 35%),radial-gradient(circle at 85% 15%,#b8f0c9 0,transparent 40%),radial-gradient(circle at 50% 90%,#ffe29a 0,transparent 45%),linear-gradient(180deg,#fef6e7,#eafff3 60%,#ffeef6);transition:opacity .55s ease,transform .55s ease;padding:24px 16px}
+#landing.leaving{opacity:0;transform:translateY(-36px);pointer-events:none}
+.land-lang{position:absolute;top:14px;right:16px;display:flex;background:#fff;border:2px solid var(--pink);border-radius:999px;padding:3px}
+.land-inner{max-width:920px;width:100%;text-align:center;position:relative}
+.land-badge{font-size:50px;width:96px;height:96px;margin:auto;display:grid;place-items:center;background:var(--yellow);border:4px solid #fff;border-radius:50%;box-shadow:0 8px 0 #f3b8d0;animation:bob 2s ease-in-out infinite}
+.land-title{display:inline-block;font-size:clamp(60px,11vw,128px);margin:.1em 0 .05em;letter-spacing:3px;position:relative;font-weight:700;font-family:'LXGW WenKai','ZCOOL KuaiLe','YouYuan','幼圆','Microsoft YaHei UI','Microsoft YaHei','SimSun','Songti SC','Noto Serif SC',sans-serif!important}
+.land-deco{position:absolute;font-size:.34em;line-height:1;z-index:2;pointer-events:none;animation:twinkle 1.8s ease-in-out infinite}
+.deco-l{left:-.55em;top:.02em;color:#ff8fbc;text-shadow:0 2px 10px rgba(255,143,188,.6)}
+.deco-r{right:-.6em;bottom:.04em;color:#ff7d9c;text-shadow:0 2px 10px rgba(255,125,156,.6);animation-delay:.7s}
+@keyframes twinkle{0%,100%{transform:scale(.75) rotate(-10deg);opacity:.65}50%{transform:scale(1.3) rotate(12deg);opacity:1}}
+.land-char{display:inline-block;-webkit-text-stroke:5px #fff;paint-order:stroke fill;filter:drop-shadow(0 7px 8px rgba(214,90,132,.22));animation:charBob 2.6s ease-in-out infinite}
+.land-char.c1{color:#ef6f9c}
+.land-char.c2{color:#f4a259;animation-delay:.18s}
+.land-char.c3{color:#45b07c;animation-delay:.36s}
+.land-char.c4{color:#58a6d6;animation-delay:.54s}
+.land-title:hover .land-char{animation-duration:.9s}
+@keyframes charBob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-6px) rotate(1.2deg) scale(1.03)}}
+.land-sub{font-size:clamp(19px,3.4vw,28px);font-weight:800;color:#257a4a;margin:.2em 0}
+.land-animals{display:flex;justify-content:center;gap:clamp(8px,2.5vw,24px);flex-wrap:wrap;margin:20px 0 8px;font-size:clamp(36px,7vw,62px)}
+.land-animals span{display:inline-block;animation:floaty 3s ease-in-out infinite;text-shadow:0 8px 12px #0002}
+.land-animals span:nth-child(2){animation-delay:.4s}.land-animals span:nth-child(3){animation-delay:.8s}.land-animals span:nth-child(4){animation-delay:1.2s}.land-animals span:nth-child(5){animation-delay:1.6s}.land-animals span:nth-child(6){animation-delay:2s}.land-animals span:nth-child(7){animation-delay:2.4s}
+.land-desc{font-size:20px;line-height:1.6;color:#6d5c4d;max-width:720px;margin:10px auto}
+.land-feats{display:flex;gap:clamp(6px,1vw,10px);justify-content:center;flex-wrap:nowrap;margin:14px 0 22px}
+.land-feats>span{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#ffeef6,#ffd6ea);border:3px solid #fff;border-radius:999px;padding:7px clamp(10px,1.3vw,15px) 7px 8px;font-weight:800;font-size:clamp(12px,1.6vw,16px);white-space:nowrap;color:#b23a6b;box-shadow:0 5px 0 #f3a8c8,0 10px 18px rgba(214,90,132,.18);transform:rotate(-1.2deg);transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+.land-feats>span:nth-child(2){background:linear-gradient(135deg,#eafff3,#b8f0c9);color:#1d7a52;box-shadow:0 5px 0 #7fd3a3,0 10px 18px rgba(39,174,96,.18);transform:rotate(1.2deg)}
+.land-feats>span:nth-child(3){background:linear-gradient(135deg,#fff6da,#ffe29a);color:#9a6206;box-shadow:0 5px 0 #f0c95e,0 10px 18px rgba(217,164,32,.20);transform:rotate(-1.2deg)}
+.land-feats>span:nth-child(4){background:linear-gradient(135deg,#e3f4ff,#aee7ff);color:#2563a8;box-shadow:0 5px 0 #7cc4ee,0 10px 18px rgba(45,156,219,.18);transform:rotate(1deg)}
+.land-feats>span:hover{transform:rotate(0deg) translateY(-4px) scale(1.08)}
+.feat-ic{width:28px;height:28px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:#fff;font-size:16px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08),0 2px 6px rgba(0,0,0,.10)}
+.start-btn{border:4px solid #fff;background:linear-gradient(90deg,#ff9ec6,#ffd93d,#8fe3b0);color:#7a3b12;font-size:clamp(21px,4vw,29px);font-weight:900;border-radius:999px;padding:18px 48px;box-shadow:0 8px 0 #e8a2be,0 16px 30px #0002;transition:.18s;animation:bob 1.8s ease-in-out infinite}
+.start-btn:hover{transform:scale(1.06) rotate(-1deg)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(4deg) scale(1.08)}}
+/* Encyclopedia */
+.ency-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:16px}
+.ency-card{position:relative;background:var(--card);border:4px solid #fff;border-radius:26px;padding:18px 14px;text-align:center;box-shadow:0 8px 18px #f3c6d933;transition:.18s}
+.ency-card:hover{transform:translateY(-6px) rotate(-1deg) scale(1.02)}
+.ency-card .marker-avatar{margin:auto}
+.ency-card h3{margin:10px 0 2px;font-size:21px}
+.ency-card .py{color:#b0698a;font-style:italic}
+.ency-card p{color:#6d5c4d;font-size:15px;line-height:1.5;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#searchInput{max-width:520px;margin:14px auto 0;display:block;border-radius:999px;text-align:center;font-size:17px}
+.ency-admin{position:absolute;top:10px;right:10px;display:none;gap:4px}
+body.is-admin .ency-admin{display:flex}
+.ency-admin button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 6px #0003}
+/* Games */
+.games-title{text-align:center;color:#d14d7e;font-size:clamp(24px,4vw,34px);margin:.3em 0 .1em}
+.game-panel{background:#ffffffb8;border:3px solid #fff;border-radius:28px;padding:18px;margin:18px 0;box-shadow:0 8px 20px #f3c6d92e}
+.quiz-q{font-size:21px;font-weight:800;text-align:center;background:#fff8ec;border-radius:18px;padding:16px;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px;margin:14px auto}
+.quiz-opt{border:3px solid #fff;background:linear-gradient(135deg,#ffeef6,#eafff3);border-radius:20px;padding:14px;font-size:17px;font-weight:700;box-shadow:0 4px 0 #f3c6d9;transition:.15s;line-height:1.4}
+.quiz-opt:hover{transform:scale(1.03)}
+.quiz-opt.right{background:#c9f7d4;border-color:#3cb371;animation:pop .35s}
+.quiz-opt.wrong-opt{background:#ffd6d6;animation:shake .35s}
+.quiz-actions{text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.celebrate{display:inline-block;animation:hop .5s ease-in-out infinite}
+/* About / Giới thiệu */
+.land-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+.about-btn{border:4px solid #fff;background:linear-gradient(90deg,#aee7ff,#8fe3b0);color:#14532d;font-size:clamp(17px,3vw,21px);font-weight:900;border-radius:999px;padding:14px 30px;box-shadow:0 7px 0 #6bbf9a,0 14px 26px #0002;transition:.18s}
+.about-btn:hover{transform:scale(1.06) rotate(1deg)}
+.thesis-grid{display:grid;gap:8px}
+.thesis-row{background:#fff8ec;border-left:6px solid var(--yellow);border-radius:12px;padding:9px 12px}
+.thesis-row span{display:block;color:#b0698a;font-weight:800;font-size:14px}
+.thesis-row b{font-size:17px;line-height:1.45}
+.about-list{margin:.2em 0;padding-left:1.2em;line-height:1.7;font-size:17px}
+/* Site editor (Admin sửa mọi nội dung) */
+.site-field{background:#fff;border:2px solid #ffe3ef;border-radius:16px;padding:10px 12px;margin:10px 0}
+.site-field b{color:#257a4a}
+.site-field textarea{margin-top:6px}
+.site-field .sf-lang{font-size:13px;font-weight:800;color:#b0698a;margin-top:8px;display:block}
+/* Chống mồ côi chữ: chia dòng đều nhau cho đoạn chữ căn giữa */
+.land-sub,.land-desc,.hero p{text-wrap:balance}
+/* Ngân hàng câu hỏi Admin */
+select{width:100%;padding:10px 12px;border:2px solid #f3c6d9;border-radius:14px;font-size:16px;background:#fff;margin-top:4px;color:var(--ink)}
+.qb-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #ffe3ef;border-radius:16px;padding:10px 12px;margin:8px 0}
+.qb-badge{background:#ffeef6;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800;color:#b23a6b;white-space:nowrap}
+.qb-q{flex:1;min-width:170px}
+.qb-opt-row{display:grid;grid-template-columns:30px 1fr 1fr 40px;gap:8px;align-items:center;margin:8px 0}
+.qb-opt-row input[type=radio]{width:20px;height:20px;margin:0;justify-self:center}
+@media(max-width:640px){.qb-opt-row{grid-template-columns:26px 1fr 40px}.qb-opt-zh{grid-column:2}.qb-opt-del{grid-row:span 2}}
+/* Song ngữ chuẩn: UI chỉ hiện đúng 1 ngôn ngữ theo chế độ */
+body.lang-vi .start-btn .zh-text,body.lang-zh .start-btn .vi-text,.start-btn .start-sep{display:none}
+.modal section h4 .zh-text,.modal h3 span.zh-text{display:none}
+body.lang-vi #dNameZh,body.lang-zh #dNameVi{display:none}
+.strip-card>span.zh-text,.bi-sec{display:none}
+/* Games: thanh danh mục + panel trò chơi */
+.games-layout{display:grid;grid-template-columns:224px 1fr;gap:16px;align-items:start;margin-top:14px}
+.game-menu{display:flex;flex-direction:column;gap:10px;position:sticky;top:96px}
+.game-menu-btn{border:3px solid #fff;background:rgba(255,255,255,.88);border-radius:18px;padding:13px 16px;font-size:17px;font-weight:800;text-align:left;color:var(--ink);box-shadow:0 4px 0 #f3c6d9;transition:.15s}
+.game-menu-btn:hover{transform:translateX(4px) scale(1.02)}
+.game-menu-btn.active{background:linear-gradient(135deg,#8fe3b0,#aee7ff);box-shadow:0 4px 0 #6bbf9a;color:#14532d}
+.game-panels{min-width:0}
+.game-panels .game-panel{margin-top:0}
+.guess-stage{text-align:center;margin:6px 0 2px}
+.guess-stage .marker-avatar{margin:auto;width:110px;height:110px;font-size:64px}
+.guess-stage .marker-avatar img{width:100%;height:100%;object-fit:cover}
+.guess-stage .zh-big{font-size:56px;font-weight:900;color:#d14d7e;line-height:1.25}
+.guess-stage .hint{margin-top:6px}
+@media(max-width:760px){.games-layout{grid-template-columns:1fr}.game-menu{flex-direction:row;overflow-x:auto;position:static;padding-bottom:6px}.game-menu-btn{white-space:nowrap;text-align:center}.game-menu-btn:hover{transform:translateY(2px)}}
+/* Hiệu ứng chuyển cảnh khi bắt đầu khám phá */
+.land-inner{transition:transform .65s ease,filter .65s ease,opacity .65s ease}
+#landing.leaving .land-inner{transform:scale(1.09);filter:blur(7px);opacity:0}
+.petal-burst{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.petal{position:absolute;width:28px;height:20px;border-radius:65% 35% 65% 35%/75% 75% 35% 35%;opacity:.95;box-shadow:0 3px 8px rgba(214,90,132,.3)}
+.petal-spark{background:transparent!important;box-shadow:none;color:#ffbf3f;text-shadow:0 0 10px rgba(255,191,63,.9)}
+.burst-ring{position:absolute;width:300px;height:300px;border:6px solid #ff8fbc;border-radius:50%;transform:translate(-50%,-50%);animation:ringExpand .95s ease-out forwards}
+.burst-ring.r2{border-color:#ffd93d;animation-delay:.16s}
+@keyframes ringExpand{from{transform:translate(-50%,-50%) scale(.12);opacity:.95}to{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+@keyframes petalFly{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.65);opacity:0}}
+body.just-entered .hero{animation:fadeUp .7s .05s ease backwards}
+body.just-entered .game-bar{animation:fadeUp .7s .15s ease backwards}
+body.just-entered .map-wrap{animation:fadeUp .8s .22s ease backwards}
+body.just-entered .strip-card{animation:fadeUp .6s ease backwards}
+body.just-entered .marker{animation:markerIn .55s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes markerIn{from{opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-30deg)}to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+/* Landing decoration: phong cảnh + biểu tượng văn hóa hai bên */
+.land-decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.land-scene{position:absolute;inset:0;width:100%;height:100%}
+.land-inner{z-index:2}
+.land-lang{z-index:3}
+.deco-char{position:absolute;top:46%;transform:translateY(-50%);writing-mode:vertical-rl;font-size:clamp(72px,13vw,168px);font-weight:900;letter-spacing:.08em;line-height:1;opacity:.10;user-select:none}
+.deco-char.left{left:1.5%}
+.deco-char.right{right:1.5%;color:#1d9e75}
+.deco-item{position:absolute;font-size:clamp(26px,4vw,46px);opacity:.9;animation:floaty 4.5s ease-in-out infinite;filter:drop-shadow(0 6px 8px #0002)}
+.deco-item.d1{top:15%;left:9%}
+.deco-item.d2{top:12%;right:10%;animation-delay:.7s}
+.deco-item.d3{top:38%;right:6%;animation-delay:1.4s}
+.deco-item.d4{bottom:30%;left:6%;animation-delay:2.1s}
+.deco-item.d5{bottom:24%;right:15%;animation-delay:2.8s}
+#landing .hint{background:#ffffff85;border-radius:999px;padding:6px 18px;display:inline-block;font-weight:700;font-size:17px;color:#c24b78}
+/* Ảnh nền thủy mặc mùa xuân cho Welcome */
+#landing{background:#fdf6ec url("Phong%20c%E1%BA%A3nh%20th%E1%BB%A7y%20m%E1%BA%B7c%20m%C3%B9a%20xu%C3%A2n%20d%E1%BB%8Bu%20d%C3%A0ng.png") center/cover no-repeat}
+.land-decor{display:none!important}
+@media(max-width:640px){.deco-char{opacity:.07}.deco-item.d3,.deco-item.d4{display:none}}
+@media(max-width:640px){
+  .quiz-opts{grid-template-columns:1fr}
+  .land-lang{position:static;justify-content:center;margin-bottom:14px}
+  #landing{align-items:flex-start}
+  .land-animals{font-size:36px}
+  .land-feats{flex-wrap:wrap}
+
+  .logo-name{font-size:22px}.marker-avatar{width:50px;height:50px;font-size:28px}
+  .compare-grid,.cols2{grid-template-columns:1fr}.avatar-row{grid-template-columns:1fr}
+  .detail-avatar{width:90px;height:90px;font-size:50px}.modal{padding:18px 14px}
+  .match-board{grid-template-columns:1fr 30px 1fr}
+}
+</style>
+</head>
+<body class="lang-vi">
+
+<!-- LANDING PAGE -->
+<div id="landing">
+  <div class="land-decor" aria-hidden="true">
+    <svg class="land-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <circle cx="1290" cy="105" r="54" fill="#ffd93d" opacity=".8"/><circle cx="1290" cy="105" r="82" fill="#ffd93d" opacity=".16"/>
+      <g fill="#ffffff" opacity=".8"><ellipse cx="220" cy="110" rx="96" ry="30"/><ellipse cx="300" cy="92" rx="66" ry="24"/><ellipse cx="1090" cy="84" rx="78" ry="24"/></g>
+      <path d="M64 52 Q240 118 338 82" stroke="#b07a4f" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g fill="#ffb7d5"><circle cx="90" cy="60" r="16"/><circle cx="155" cy="84" r="20"/><circle cx="232" cy="98" r="15"/><circle cx="308" cy="86" r="17"/><circle cx="122" cy="110" r="13"/></g>
+      <g fill="#ffd6f2"><circle cx="108" cy="80" r="8"/><circle cx="190" cy="72" r="9"/><circle cx="266" cy="106" r="8"/></g>
+      <path d="M0 700 Q240 600 480 675 Q760 580 1020 660 Q1260 605 1440 680 L1440 900 L0 900Z" fill="#a8ecca"/>
+      <path d="M0 760 Q300 685 620 740 Q950 670 1200 740 Q1360 782 1440 752 L1440 900 L0 900Z" fill="#8fe3b0"/>
+      <path d="M0 825 Q360 785 720 820 Q1080 785 1440 820 L1440 900 L0 900Z" fill="#7dd3fc" opacity=".65"/>
+      <g>
+        <rect x="118" y="640" width="18" height="245" rx="9" fill="#57b368"/><rect x="152" y="675" width="15" height="210" rx="8" fill="#7cc98a"/><rect x="86" y="690" width="14" height="195" rx="7" fill="#9adbb0"/>
+        <g fill="#57b368"><ellipse cx="100" cy="655" rx="34" ry="11" transform="rotate(-28 100 655)"/><ellipse cx="150" cy="680" rx="30" ry="10" transform="rotate(24 150 680)"/><ellipse cx="185" cy="662" rx="28" ry="10" transform="rotate(-18 185 662)"/></g>
+      </g>
+      <g>
+        <rect x="1300" y="635" width="18" height="250" rx="9" fill="#57b368"/><rect x="1336" y="668" width="15" height="217" rx="8" fill="#7cc98a"/>
+        <g fill="#57b368"><ellipse cx="1285" cy="652" rx="32" ry="11" transform="rotate(26 1285 652)"/><ellipse cx="1340" cy="672" rx="30" ry="10" transform="rotate(-24 1340 672)"/></g>
+      </g>
+      <g fill="#ffc7d9"><circle cx="430" cy="735" r="13"/><circle cx="980" cy="722" r="13"/><circle cx="700" cy="755" r="11"/></g>
+      <g font-size="26" opacity=".85"><text x="540" y="795">🌸</text><text x="880" y="818">🌺</text><text x="250" y="820">🌿</text></g>
+    </svg>
+    <span class="deco-char left zh-text">万物</span>
+    <span class="deco-char right zh-text">会语</span>
+    <span class="deco-item d1">🏮</span>
+    <span class="deco-item d2">🌸</span>
+    <span class="deco-item d3">🐠</span>
+    <span class="deco-item d4">🍑</span>
+    <span class="deco-item d5">🎋</span>
+  </div>
+  <div class="land-lang">
+    <button id="landVi" class="lang-btn active" type="button">🇻🇳 VI</button>
+    <button id="landZh" class="lang-btn" type="button">🇨🇳 ZH 中文</button>
+  </div>
+  <div class="land-inner">
+    <div class="land-badge" data-site-badge>🌸</div>
+    <h1 class="zh-text land-title" data-site-name>万物会语</h1>
+    <p class="land-sub" data-i18n="landSub">Nghiên cứu so sánh nội hàm văn hóa động vật Trung - Việt</p>
+    <div class="land-animals" id="landAnimals" aria-hidden="true"><span>🐉</span><span>🐼</span><span>🕊️</span><span>🐱</span><span>🦊</span><span>🐶</span><span>🦚</span></div>
+    <div class="land-feats">
+      <span><span class="feat-ic">🏮</span><span data-i18n="culture">Văn hóa</span></span>
+      <span><span class="feat-ic">📖</span><span data-i18n="story">Câu chuyện</span></span>
+      <span><span class="feat-ic">🪭</span><span data-i18n="idioms">Thành ngữ liên quan</span></span>
+      <span><span class="feat-ic">⚖️</span><span data-i18n="compare">So sánh Trung – Việt</span></span>
+    </div>
+    <div class="land-actions">
+      <button id="startBtn" class="start-btn" type="button">🚀 <span class="vi-text" data-i18n="startVi">Bắt đầu khám phá</span><span class="start-sep"> / </span><span class="zh-text" data-i18n="startZh">开始探索</span></button>
+    </div>
+    <p class="hint" data-i18n="landHint">Hứa Thị Thanh Hoa - Cute Đáng Yêu Số 1 Thế Giới</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header class="topbar">
+  <div class="logo">
+    <span class="logo-badge" data-site-badge>🌸</span>
+    <div>
+      <div class="logo-name zh-text" data-site-name>万物会语</div>
+      <div class="logo-sub" data-i18n="subtitle">Vạn Vật Hội Ngữ · Gặp gỡ muôn loài</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="lang-switch">
+      <button id="btnVi" class="lang-btn active" type="button">🇻🇳 VI</button>
+      <button id="btnZh" class="lang-btn" type="button">🇨🇳 ZH 中文</button>
+    </div>
+    <button id="aboutBtnNav" class="btn" type="button">🎓 <span data-i18n="aboutBtn">Giới thiệu</span></button>
+    <button id="backLandingBtn" class="btn" type="button">🏠 <span data-i18n="backHome">Trang chào mừng</span></button>
+    <button id="adminToggle" class="admin-btn" type="button">🔐 <span id="adminToggleText" data-i18n="adminLogin">Đăng nhập Admin</span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-i18n="heroTitle">Khám phá sinh vật qua văn hóa Trung – Việt</h1>
+    <p data-i18n="heroDesc">Chạm vào các người bạn trên bản đồ để nghe chuyện kể, học thành ngữ và so sánh hình tượng của loài vật ở hai nền văn hóa.</p>
+  </section>
+
+  <nav class="game-bar">
+    <button class="game-tab active" data-view="map" type="button">🗺️ <span data-i18n="tabMap">Bản đồ sinh vật</span></button>
+    <button class="game-tab" data-view="encyclopedia" type="button">📚 <span data-i18n="tabEncy">Thư viện tra cứu</span></button>
+    <button class="game-tab" data-view="games" type="button">🎮 <span data-i18n="tabGames">Trò chơi ôn tập</span></button>
+  </nav>
+
+  <section id="view-map" class="view">
+    <div id="adminBar" class="admin-bar hidden">
+      <span class="admin-badge">🛠️ <span data-i18n="adminMode">Chế độ Admin</span></span>
+      <button id="addCreatureBtn" class="btn btn-primary" type="button">＋ <span data-i18n="addCreature">Thêm sinh vật mới</span></button>
+      <button id="mapBgBtn" class="btn" type="button">🖼️ <span data-i18n="changeMapBg">Đổi ảnh nền bản đồ</span></button>
+      <button id="siteEditBtn" class="btn" type="button">✏️ <span data-i18n="editSite">Sửa nội dung trang</span></button>
+      <button id="qbBtn" class="btn" type="button">🎮 <span data-i18n="qbBtn">Quản lý câu hỏi game</span></button>
+      <button id="resetBtn" class="btn btn-danger" type="button">↺ <span data-i18n="resetData">Đặt lại dữ liệu gốc</span></button>
+    </div>
+    <div id="pickHint" class="pick-hint hidden" data-i18n="pickHint">👆 Nhấn vào vị trí trên bản đồ để đặt sinh vật mới…</div>
+
+    <div id="mapWrap" class="map-wrap">
+      <svg id="defaultMap" class="map-svg" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ecff"/><stop offset=".55" stop-color="#d9f7e8"/><stop offset="1" stop-color="#fff3c4"/></linearGradient></defs>
+        <rect width="1000" height="560" fill="url(#sky)"/>
+        <circle cx="880" cy="80" r="46" fill="#ffd93d"/><circle cx="880" cy="80" r="64" fill="#ffd93d" opacity=".25"/>
+        <g fill="#ffffff" opacity=".9"><ellipse cx="150" cy="80" rx="70" ry="26"/><ellipse cx="210" cy="66" rx="52" ry="22"/><ellipse cx="620" cy="60" rx="64" ry="22"/><ellipse cx="520" cy="100" rx="50" ry="18"/></g>
+        <path d="M40 300 Q120 190 260 210 Q340 150 440 220 Q560 160 640 250 Q790 190 860 280 Q950 330 920 420 Q800 500 600 470 Q420 520 240 470 Q60 450 40 300Z" fill="#8fe3b0"/>
+        <path d="M90 330 Q200 260 330 290 Q430 240 520 310 Q660 270 740 340 Q820 400 720 450 Q520 490 320 450 Q120 430 90 330Z" fill="#b8f0c9"/>
+        <path d="M640 300 Q720 250 800 310 Q850 370 780 420 Q680 440 640 380Z" fill="#ffc7d9"/>
+        <path d="M120 430 Q300 390 480 430 Q700 400 920 440 L920 560 L120 560Z" fill="#7dd3fc" opacity=".65"/>
+        <g font-size="30"><text x="240" y="300">🌸</text><text x="430" y="250">🎋</text><text x="700" y="320">🌺</text><text x="150" y="410">🌿</text><text x="820" y="430">🐚</text></g>
+        <g font-size="22" opacity=".8"><text x="90" y="150">✨</text><text x="480" y="120">✨</text><text x="760" y="160">✨</text></g>
+      </svg>
+      <div id="markers" class="markers"></div>
+      <div id="ghostMarker" class="marker ghost hidden"><span class="marker-avatar">❓</span></div>
+    </div>
+    <p class="map-tip" data-i18n="mapTip">Di chuột để sinh vật nhún nhảy · Nhấn vào sinh vật để xem chi tiết</p>
+    <div id="creatureStrip" class="creature-strip"></div>
+  </section>
+
+  <section id="view-encyclopedia" class="view hidden">
+    <div class="game-head">
+      <h2 data-i18n="encyTitle">📚 Thư viện · Tra cứu sinh vật</h2>
+    </div>
+    <p class="game-desc" data-i18n="encyDesc">Tìm nhanh theo tên tiếng Việt, tiếng Trung hoặc pinyin, rồi nhấn vào thẻ để xem chi tiết.</p>
+    <input id="searchInput" type="search" placeholder="🔍 Tìm: Rồng / 龙 / lóng…">
+    <div id="encyGrid" class="ency-grid"></div>
+    <p id="encyEmpty" class="game-desc hidden" style="text-align:center" data-i18n="encyEmpty">Không tìm thấy sinh vật nào phù hợp.</p>
+  </section>
+
+  <section id="view-games" class="view hidden">
+    <h2 class="games-title"><span data-i18n="gamesTitle">🎮 Khu trò chơi ôn tập</span></h2>
+    <p class="game-desc" style="text-align:center" data-i18n="gamesDesc">Chọn một trò trong thanh danh mục bên trái và ôn tập qua 8 trò chơi dễ thương.</p>
+    <div style="text-align:right"><button id="soundToggle" class="btn" type="button">🔊 <span data-i18n="soundOn">Âm thanh: Bật</span></button></div>
+
+    <div class="games-layout">
+      <aside class="game-menu" id="gameMenu">
+        <button class="game-menu-btn active" type="button" data-game="quiz">❓ <span data-i18n="menuQuiz">Trắc nghiệm thành ngữ</span></button>
+        <button class="game-menu-btn" type="button" data-game="match">🎮 <span data-i18n="menuMatch">Ghép cặp tên</span></button>
+        <button class="game-menu-btn" type="button" data-game="guess">🦄 <span data-i18n="menuGuess">Đoán vật</span></button>
+        <button class="game-menu-btn" type="button" data-game="idiom">🪭 <span data-i18n="menuIdiom">Nối thành ngữ</span></button>
+        <button class="game-menu-btn" type="button" data-game="fill">✏️ <span data-i18n="menuFill">Điền chữ thiếu</span></button>
+        <button class="game-menu-btn" type="button" data-game="pinyin">🔤 <span data-i18n="menuPinyin">Đoán pinyin</span></button>
+        <button class="game-menu-btn" type="button" data-game="tf">⚖️ <span data-i18n="menuTF">Đúng hay sai</span></button>
+        <button class="game-menu-btn" type="button" data-game="memory">🧠 <span data-i18n="menuMemory">Lật thẻ trí nhớ</span></button>
+      </aside>
+      <div class="game-panels">
+
+    <div class="game-panel" id="quizPanel" data-panel="quiz">
+      <div class="game-head">
+        <h2 data-i18n="quizTitle">❓ Trắc nghiệm nhanh: Đoán thành ngữ</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="quizScore">0</b>/<span id="quizTotal">0</span></span>
+      </div>
+      <p class="game-desc" data-i18n="quizDesc">Đọc câu hỏi rồi chọn đáp án đúng. Trả lời đúng sẽ có pháo hoa 🎉 chúc mừng!</p>
+      <div id="quizBox">
+        <p id="quizQ" class="quiz-q"></p>
+        <div id="quizOpts" class="quiz-opts"></div>
+        <p id="quizMsg" class="game-msg"></p>
+      </div>
+      <div class="quiz-actions">
+        <button id="quizNext" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button>
+        <button id="quizRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+    </div>
+
+    <div class="game-panel hidden" data-panel="match">
+    <div class="game-head">
+      <h2 data-i18n="matchTitle">🎮 Ghép cặp tên Trung – Việt</h2>
+      <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="matchScore">0</b>/<span id="matchTotal">0</span></span>
+    </div>
+    <p class="game-desc" data-i18n="matchDesc">Chọn một tên tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng. Chọn một tên tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.</p>
+    <div class="match-board">
+      <div id="matchZh" class="match-col"></div><div class="match-vs">⇄</div><div id="matchVi" class="match-col"></div>
+    </div>
+    <p id="matchMsg" class="game-msg"></p>
+    <button id="matchRestart" class="btn btn-primary" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+    </div>
+
+    <div class="game-panel hidden" data-panel="memory">
+    <div class="game-head">
+      <h2 data-i18n="memoryTitle">🧠 Lật thẻ trí nhớ</h2>
+      <span class="score-pill"><span data-i18n="moves">Lượt lật</span>: <b id="memMoves">0</b></span>
+    </div>
+    <p class="game-desc" data-i18n="memoryDesc">Lật hai thẻ giống nhau về cùng một loài sinh vật.</p>
+    <div id="memoryGrid" class="memory-grid"></div>
+    <p id="memoryMsg" class="game-msg"></p>
+    <button id="memoryRestart" class="btn btn-primary" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+    </div>
+
+    <div class="game-panel hidden" data-panel="guess">
+      <div class="game-head">
+        <h2 data-i18n="guessTitle">🦄 Đoán vật qua hình ảnh</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="guessScore">0</b>/<span id="guessTotal">0</span></span>
+      </div>
+      <p class="game-desc" data-i18n="guessDesc">Nhìn avatar và gợi ý, đoán đúng tên loài vật.</p>
+      <div id="guessStage" class="guess-stage"></div>
+      <p id="guessQ" class="quiz-q"></p>
+      <div id="guessOpts" class="quiz-opts"></div>
+      <p id="guessMsg" class="game-msg"></p>
+      <div class="quiz-actions">
+        <button id="guessNext" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button>
+        <button id="guessRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+    </div>
+
+    <div class="game-panel hidden" data-panel="idiom">
+      <div class="game-head">
+        <h2 data-i18n="idiomMatchTitle">🪭 Nối thành ngữ Trung – Việt</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="idiomScore">0</b>/<span id="idiomTotal">0</span></span>
+      </div>
+      <p class="game-desc" data-i18n="idiomMatchDesc">Chọn một thành ngữ tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.</p>
+      <div class="match-board">
+        <div id="idiomZhCol" class="match-col"></div><div class="match-vs">⇄</div><div id="idiomViCol" class="match-col"></div>
+      </div>
+      <p id="idiomMsg" class="game-msg"></p>
+      <button id="idiomRestart" class="btn btn-primary" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+    </div>
+
+    <div class="game-panel hidden" data-panel="fill">
+      <div class="game-head">
+        <h2 data-i18n="fillTitle">✏️ Điền chữ còn thiếu</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="fillScore">0</b>/<span id="fillTotal">0</span></span>
+      </div>
+      <p class="game-desc" data-i18n="fillDesc">Đoán chữ còn thiếu trong thành ngữ tiếng Trung.</p>
+      <p id="fillQ" class="quiz-q"></p>
+      <div id="fillOpts" class="quiz-opts"></div>
+      <p id="fillMsg" class="game-msg"></p>
+      <div class="quiz-actions">
+        <button id="fillNext" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button>
+        <button id="fillRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+    </div>
+
+    <div class="game-panel hidden" data-panel="pinyin">
+      <div class="game-head">
+        <h2 data-i18n="pinyinTitle">🔤 Đoán pinyin</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="pinScore">0</b>/<span id="pinTotal">0</span></span>
+      </div>
+      <p class="game-desc" data-i18n="pinyinDesc">Chọn cách đọc pinyin đúng của tên loài vật.</p>
+      <div id="pinStage" class="guess-stage"></div>
+      <p id="pinQ" class="quiz-q"></p>
+      <div id="pinOpts" class="quiz-opts"></div>
+      <p id="pinMsg" class="game-msg"></p>
+      <div class="quiz-actions">
+        <button id="pinNext" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button>
+        <button id="pinRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+    </div>
+
+    <div class="game-panel hidden" data-panel="tf">
+      <div class="game-head">
+        <h2 data-i18n="tfTitle">⚖️ Đúng hay sai?</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="tfScore">0</b>/<span id="tfTotal">0</span></span>
+      </div>
+      <p class="game-desc" data-i18n="tfDesc">Đọc nhận định về loài vật sau khi xem tên, phán đoán đúng hay sai.</p>
+      <div id="tfStage" class="guess-stage"></div>
+      <p id="tfQ" class="quiz-q"></p>
+      <div id="tfOpts" class="quiz-opts"></div>
+      <p id="tfMsg" class="game-msg"></p>
+      <div class="quiz-actions">
+        <button id="tfNext" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button>
+        <button id="tfRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+    </div>
+
+      </div><!-- /.game-panels -->
+    </div><!-- /.games-layout -->
+  </section>
+</main>
+
+<footer class="footer">🌸 <span class="zh-text" data-site-name>万物会语</span> · <span data-i18n="footer">Học ngôn ngữ qua muôn loài sinh vật</span></footer>
+</div><!-- /#app -->
+
+<!-- ABOUT -->
+<div id="aboutModal" class="overlay hidden">
+  <div class="modal">
+    <button class="close-btn" data-close="aboutModal" type="button">×</button>
+    <h3>🎓 <span data-i18n="aboutBtn">Giới thiệu</span> · <span class="zh-text">介绍</span></h3>
+    <button id="aboutTextEditBtn" class="btn btn-primary hidden" type="button" style="margin:8px 0 4px">✏️ <span data-i18n="editAboutText">Chỉnh sửa nội dung Giới thiệu (Admin)</span></button>
+    <section><h4>🏮 <span data-i18n="aboutIntroTitle">Sản phẩm khóa luận tốt nghiệp</span></h4><p data-i18n="aboutIntro">万物会语 là sản phẩm ứng dụng/demo phục vụ khóa luận tốt nghiệp: nghiên cứu so sánh nội hàm văn hóa, thành ngữ và biểu tượng của các loài động vật trong hai nền văn hóa Trung Hoa và Việt Nam, trình bày dưới dạng trang web tương tác dễ thương.</p></section>
+    <section><h4>🎯 <span data-i18n="aboutGoalTitle">Mục tiêu học thuật</span></h4><p data-i18n="aboutGoal">Hệ thống hóa ý nghĩa biểu tượng của các loài vật tiêu biểu; làm rõ điểm tương đồng và khác biệt trong quan niệm, sắc thái nghĩa (tích cực/tiêu cực) giữa hai nền văn hóa; hỗ trợ học tiếng Trung qua thành ngữ gắn với động vật.</p></section>
+    <section><h4>🔎 <span data-i18n="aboutScopeTitle">Phạm vi nghiên cứu</span></h4><p data-i18n="aboutScope">Các loài vật trong dữ liệu mẫu (rồng, gấu trúc, hạc, mèo, hồ ly, phượng hoàng, chó) cùng văn hóa, truyền thuyết, thành ngữ/tục ngữ liên quan. Phạm vi mở rộng khi Admin bổ sung loài mới ngay trên giao diện.</p></section>
+    <section>
+      <h4>🧭 <span data-i18n="aboutUseTitle">Cách sử dụng trang web</span></h4>
+      <ul class="about-list">
+        <li data-i18n="aboutUseMap">🗺️ Bản đồ (#map): nhấn vào avatar sinh vật trên bản đồ để xem hồ sơ chi tiết.</li>
+        <li data-i18n="aboutUseEncy">📚 Thư viện (#encyclopedia): tra cứu nhanh theo tên Việt/Trung/pinyin rồi mở thẻ để đọc nội dung so sánh.</li>
+        <li data-i18n="aboutUseGames">🎮 Mini-game (#games): trắc nghiệm đoán thành ngữ, ghép cặp tên Trung–Việt và lật thẻ trí nhớ để ôn tập.</li>
+      </ul>
+    </section>
+    <section>
+      <h4>📜 <span data-i18n="thesisInfoTitle">Thông tin khóa luận</span> <span class="zh-text">论文信息</span></h4>
+      <div class="thesis-grid">
+        <div class="thesis-row"><span data-i18n="thTitle">Tên đề tài</span><b id="thValTitle"></b></div>
+        <div class="thesis-row"><span data-i18n="thStudent">Sinh viên thực hiện</span><b id="thValStudent"></b></div>
+        <div class="thesis-row"><span data-i18n="thAdvisor">Giảng viên hướng dẫn</span><b id="thValAdvisor"></b></div>
+        <div class="thesis-row"><span data-i18n="thFaculty">Khoa / Trường</span><b id="thValFaculty"></b></div>
+        <div class="thesis-row"><span data-i18n="thYear">Năm thực hiện</span><b id="thValYear"></b></div>
+      </div>
+      <button id="aboutEditBtn" class="btn btn-primary hidden" type="button" style="margin-top:14px">✏️ <span data-i18n="editThesis">Chỉnh sửa thông tin khóa luận (Admin)</span></button>
+    </section>
+  </div>
+</div>
+
+<div id="thesisModal" class="overlay hidden">
+  <form id="thesisForm" class="modal modal-small">
+    <button class="close-btn" data-close="thesisModal" type="button">×</button>
+    <h3>✏️ <span data-i18n="editThesis">Chỉnh sửa thông tin khóa luận</span></h3>
+    <label><span data-i18n="thTitle">Tên đề tài</span><input id="thTitleInput" required></label>
+    <label><span data-i18n="thStudent">Sinh viên thực hiện</span><input id="thStudentInput"></label>
+    <label><span data-i18n="thAdvisor">Giảng viên hướng dẫn</span><input id="thAdvisorInput"></label>
+    <label><span data-i18n="thFaculty">Khoa / Trường</span><input id="thFacultyInput"></label>
+    <label><span data-i18n="thYear">Năm thực hiện</span><input id="thYearInput"></label>
+    <div class="form-actions">
+      <button class="btn" type="button" data-close="thesisModal"><span data-i18n="cancel">Hủy</span></button>
+      <button class="btn btn-primary" type="submit">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+    </div>
+  </form>
+</div>
+
+<!-- QUESTION BANK (Admin quản lý câu hỏi game) -->
+<div id="qbModal" class="overlay hidden">
+  <div class="modal modal-form">
+    <button class="close-btn" data-close="qbModal" type="button">×</button>
+    <h3>🎮 <span data-i18n="qbTitle">Quản lý câu hỏi trò chơi</span></h3>
+    <p class="hint" data-i18n="qbHint">Thêm, sửa hoặc xóa câu hỏi và đáp án cho các trò trắc nghiệm. Câu hỏi do Admin tạo sẽ được dùng thay cho câu tự sinh trong trò đó.</p>
+    <div class="form-row cols2">
+      <label><span data-i18n="qbFilter">Lọc theo trò chơi</span>
+        <select id="qbFilter">
+          <option value="all" data-i18n="qbAll">Tất cả trò chơi</option>
+          <option value="quiz" data-i18n="menuQuiz">Trắc nghiệm thành ngữ</option>
+          <option value="guess" data-i18n="menuGuess">Đoán vật</option>
+          <option value="fill" data-i18n="menuFill">Điền chữ thiếu</option>
+          <option value="pinyin" data-i18n="menuPinyin">Đoán pinyin</option>
+          <option value="tf" data-i18n="menuTF">Đúng hay sai</option>
+        </select>
+      </label>
+      <div style="display:flex;align-items:flex-end">
+        <button id="qbAddBtn" class="btn btn-primary" type="button">＋ <span data-i18n="qbAdd">Thêm câu hỏi mới</span></button>
+      </div>
+    </div>
+    <div id="qbList"></div>
+    <form id="qbForm" class="hidden">
+      <label><span data-i18n="qbFilter">Trò chơi</span>
+        <select id="qbGame">
+          <option value="quiz" data-i18n="menuQuiz">Trắc nghiệm thành ngữ</option>
+          <option value="guess" data-i18n="menuGuess">Đoán vật</option>
+          <option value="fill" data-i18n="menuFill">Điền chữ thiếu</option>
+          <option value="pinyin" data-i18n="menuPinyin">Đoán pinyin</option>
+          <option value="tf" data-i18n="menuTF">Đúng hay sai</option>
+        </select>
+      </label>
+      <div class="form-row cols2">
+        <label><span data-i18n="qVi">Câu hỏi — Tiếng Việt</span><textarea id="qbQVi" rows="2"></textarea></label>
+        <label><span data-i18n="qZh">Câu hỏi — Tiếng Trung</span><textarea id="qbQZh" rows="2" class="zh-text"></textarea></label>
+      </div>
+      <label><span data-i18n="qbStage">Emoji / icon hiển thị kèm (để trống nếu không dùng)</span><input id="qbStage"></label>
+      <label><span data-i18n="qbCorrect">Phương án (chọn 1 đáp án đúng)</span></label>
+      <div id="qbOptions"></div>
+      <button id="qbOptAdd" class="btn" type="button">＋ <span data-i18n="qbAddOpt">Thêm phương án</span></button>
+      <div class="form-actions">
+        <button id="qbCancel" class="btn" type="button"><span data-i18n="cancel">Hủy</span></button>
+        <button class="btn btn-primary" type="submit">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ABOUT TEXT EDITOR (Admin sửa đoạn giới thiệu) -->
+<div id="aboutEditModal" class="overlay hidden">
+  <form id="aboutEditForm" class="modal modal-form">
+    <button class="close-btn" data-close="aboutEditModal" type="button">×</button>
+    <h3>✏️ <span data-i18n="editAboutText">Chỉnh sửa nội dung Giới thiệu (Admin)</span></h3>
+    <p class="hint" data-i18n="editAboutHint">Sửa các đoạn giới thiệu khóa luận cho cả tiếng Việt và tiếng Trung. Để trống ô nào thì giữ mặc định gốc.</p>
+    <div id="aboutFields"></div>
+    <div class="form-actions">
+      <button class="btn" type="button" data-close="aboutEditModal"><span data-i18n="cancel">Hủy</span></button>
+      <button class="btn btn-primary" type="submit">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+    </div>
+  </form>
+</div>
+
+<!-- SITE EDITOR (Admin sửa mọi nội dung) -->
+<div id="siteModal" class="overlay hidden">
+  <form id="siteForm" class="modal modal-form">
+    <button class="close-btn" data-close="siteModal" type="button">×</button>
+    <h3>✏️ <span data-i18n="editSiteTitle">Chỉnh sửa toàn bộ nội dung trang web</span></h3>
+    <p class="hint" data-i18n="editSiteHint">Sửa chữ hiển thị ở Landing, trang chính, thư viện, game và trang Giới thiệu cho cả VI / ZH. Để trống ô nào thì giữ mặc định gốc. Lưu xong trang cập nhật ngay.</p>
+    <label><span data-i18n="siteNameLabel">Tên trang web / Logo</span><input id="siteNameInput" class="zh-text"></label>
+    <div class="form-row cols2">
+      <label><span data-i18n="siteBadgeLabel">Emoji badge 🌸</span><input id="siteBadgeInput"></label>
+      <label><span data-i18n="siteAnimalsLabel">Thú trên Landing (cách nhau dấu cách)</span><input id="siteAnimalsInput"></label>
+    </div>
+    <div id="siteFields"></div>
+    <div class="form-actions">
+      <button class="btn" type="button" data-close="siteModal"><span data-i18n="cancel">Hủy</span></button>
+      <button class="btn btn-primary" type="submit">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+    </div>
+  </form>
+</div>
+
+<!-- DETAIL -->
+<div id="detailModal" class="overlay hidden">
+  <div class="modal">
+    <button class="close-btn" data-close="detailModal" type="button">×</button>
+    <div class="detail-head">
+      <div id="dAvatar" class="detail-avatar"></div>
+      <div><h2 id="dNameVi" class="vi-text"></h2><h3 id="dNameZh" class="zh-text"></h3><p id="dPinyin" class="pinyin"></p></div>
+    </div>
+    <div class="detail-admin hidden" id="dAdminBar">
+      <button id="dEditBtn" class="btn btn-primary" type="button">✏️ <span data-i18n="edit">Chỉnh sửa</span></button>
+      <button id="dDeleteBtn" class="btn btn-danger" type="button">🗑️ <span data-i18n="remove">Xóa</span></button>
+    </div>
+    <section><h4>🏮 <span data-i18n="culture">Văn hóa</span> <span class="zh-text">文化</span></h4><p id="dCulture"></p></section>
+    <section><h4>📖 <span data-i18n="story">Câu chuyện</span> <span class="zh-text">故事</span></h4><p id="dStory"></p></section>
+    <section>
+      <h4>🪭 <span data-i18n="idioms">Thành ngữ liên quan</span> <span class="zh-text">成语 / 熟语</span></h4>
+      <div id="dIdiomsZh" class="idiom-list"></div><div id="dIdiomsVi" class="idiom-list"></div>
+    </section>
+    <section>
+      <h4>⚖️ <span data-i18n="compare">So sánh Trung – Việt</span> <span class="zh-text">中越对比</span></h4>
+      <div class="compare-grid">
+        <div class="compare-card china"><h5>🇨🇳 <span data-i18n="chinaView">Quan niệm tại Trung Hoa</span></h5><p id="dChina"></p></div>
+        <div class="compare-card vietnam"><h5>🇻🇳 <span data-i18n="vietnamView">Quan niệm tại Việt Nam</span></h5><p id="dVietnam"></p></div>
+        <div class="compare-card same"><h5>🤝 <span data-i18n="similar">Điểm giống nhau</span></h5><p id="dSame"></p></div>
+        <div class="compare-card diff"><h5>🌈 <span data-i18n="different">Điểm khác nhau</span></h5><p id="dDiff"></p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginModal" class="overlay hidden">
+  <form id="loginForm" class="modal modal-small">
+    <button class="close-btn" data-close="loginModal" type="button">×</button>
+    <h3>🔐 <span data-i18n="adminLoginTitle">Đăng nhập Admin</span></h3>
+    <p class="hint" data-i18n="adminHint">Đăng nhập bằng tài khoản Quản trị (Supabase)</p>
+    <label><span data-i18n="adminEmail">Email</span><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+    <label><span data-i18n="password">Mật khẩu</span><input id="adminPassword" type="password" autocomplete="current-password"></label>
+    <p id="loginError" class="error hidden" data-i18n="wrongPassword">Sai mật khẩu, thử lại nhé!</p>
+    <button class="btn btn-primary wide" type="submit" data-i18n="login">Đăng nhập</button>
+  </form>
+</div>
+
+<!-- MAP BG -->
+<div id="bgModal" class="overlay hidden">
+  <div class="modal modal-small">
+    <button class="close-btn" data-close="bgModal" type="button">×</button>
+    <h3>🗺️ <span data-i18n="changeMapBgTitle">Đổi ảnh nền bản đồ</span></h3>
+    <label><span data-i18n="bgUrl">Link ảnh (URL)</span><input id="bgUrlInput" type="text" placeholder="https://…"></label>
+    <label><span data-i18n="bgFile">Hoặc tải ảnh từ máy tính</span><input id="bgFileInput" type="file" accept="image/*"></label>
+    <img id="bgPreview" class="bg-preview hidden" alt="">
+    <div class="form-actions">
+      <button id="bgDefaultBtn" class="btn" type="button">🎨 <span data-i18n="useDefaultBg">Dùng nền mặc định</span></button>
+      <button id="bgSaveBtn" class="btn btn-primary" type="button">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT -->
+<div id="editModal" class="overlay hidden">
+  <form id="editForm" class="modal modal-form">
+    <button class="close-btn" data-close="editModal" type="button">×</button>
+    <h3 id="editTitle">✏️ <span data-i18n="editCreature">Chỉnh sửa sinh vật</span></h3>
+    <div class="form-row avatar-row">
+      <div id="fAvatarPreview" class="detail-avatar small"></div>
+      <div>
+        <label><span data-i18n="avatarUrl">Ảnh đại diện (dán link URL)</span><input id="fAvatarUrl" type="text" placeholder="https://…"></label>
+        <label><span data-i18n="avatarFile">Hoặc tải ảnh từ máy tính</span><input id="fAvatarFile" type="file" accept="image/*"></label>
+        <div class="form-row cols2">
+          <label><span data-i18n="emoji">Emoji dự phòng</span><input id="fEmoji" type="text" maxlength="4"></label>
+          <label><span data-i18n="avatarColor">Màu nền avatar</span><input id="fColor" type="color"></label>
+        </div>
+      </div>
+    </div>
+    <div class="form-row cols2">
+      <label><span data-i18n="nameVi">Tên tiếng Việt</span><input id="fNameVi" required></label>
+      <label><span class="zh-text" data-i18n="nameZh">Tên tiếng Trung</span><input id="fNameZh" class="zh-text" required></label>
+    </div>
+    <label><span data-i18n="pinyin">Pinyin</span><input id="fPinyin"></label>
+    <div class="form-row cols2">
+      <label><span data-i18n="posX">Vị trí X (%)</span><input id="fX" type="number" min="2" max="96" step="0.5"><input id="fXRange" type="range" min="2" max="96" step="0.5"></label>
+      <label><span data-i18n="posY">Vị trí Y (%)</span><input id="fY" type="number" min="8" max="92" step="0.5"><input id="fYRange" type="range" min="8" max="92" step="0.5"></label>
+    </div>
+    <p class="hint" data-i18n="posHint">Mẹo: nhấn nút Thêm rồi nhấn trực tiếp lên bản đồ để chọn vị trí, hoặc dùng thanh trượt ở đây.</p>
+    <div class="form-row cols2">
+      <label><span data-i18n="cultureVi">Văn hóa — Tiếng Việt</span><textarea id="fCultureVi" rows="4"></textarea></label>
+      <label><span data-i18n="cultureZh">Văn hóa — Tiếng Trung</span><textarea id="fCultureZh" rows="4" class="zh-text"></textarea></label>
+      <label><span data-i18n="storyVi">Câu chuyện — Tiếng Việt</span><textarea id="fStoryVi" rows="4"></textarea></label>
+      <label><span data-i18n="storyZh">Câu chuyện — Tiếng Trung</span><textarea id="fStoryZh" rows="4" class="zh-text"></textarea></label>
+    </div>
+    <label><span data-i18n="idiomsZhHint">Thành ngữ tiếng Trung (mỗi dòng: 成语 | pinyin | nghĩa tiếng Việt)</span><textarea id="fIdiomsZh" rows="4" class="zh-text" placeholder="龙马精神 | lóng mǎ jīng shén | Tinh thần khỏe khoắn"></textarea></label>
+    <label><span data-i18n="idiomsViHint">Thành ngữ tiếng Việt (mỗi dòng: Thành ngữ Việt | Thành ngữ Trung tương ứng)</span><textarea id="fIdiomsVi" rows="3" placeholder="Rồng bay phượng múa | 龙飞凤舞"></textarea></label>
+    <div class="form-row cols2">
+      <label><span data-i18n="chinaVi">Tại Trung Hoa — Tiếng Việt</span><textarea id="fChinaVi" rows="3"></textarea></label>
+      <label><span data-i18n="chinaZh">Tại Trung Hoa — Tiếng Trung</span><textarea id="fChinaZh" rows="3" class="zh-text"></textarea></label>
+      <label><span data-i18n="vietnamVi">Tại Việt Nam — Tiếng Việt</span><textarea id="fVietnamVi" rows="3"></textarea></label>
+      <label><span data-i18n="vietnamZh">Tại Việt Nam — Tiếng Trung</span><textarea id="fVietnamZh" rows="3" class="zh-text"></textarea></label>
+      <label><span data-i18n="sameVi">Điểm giống — Tiếng Việt</span><textarea id="fSameVi" rows="3"></textarea></label>
+      <label><span data-i18n="sameZh">Điểm giống — Tiếng Trung</span><textarea id="fSameZh" rows="3" class="zh-text"></textarea></label>
+      <label><span data-i18n="diffVi">Điểm khác — Tiếng Việt</span><textarea id="fDiffVi" rows="3"></textarea></label>
+      <label><span data-i18n="diffZh">Điểm khác — Tiếng Trung</span><textarea id="fDiffZh" rows="3" class="zh-text"></textarea></label>
+    </div>
+    <div class="form-actions">
+      <button class="btn" type="button" data-close="editModal"><span data-i18n="cancel">Hủy</span></button>
+      <button class="btn btn-primary" type="submit">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+    </div>
+  </form>
+</div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LS_C="wanvutho_creatures_v1", LS_BG="wanvutho_mapbg_v1", LS_LANG="wanvutho_lang_v1", LS_THESIS="wanvutho_thesis_v1", LS_SITE="wanvutho_site_v1", LS_QB="wanvutho_questions_v1";
+/* Chỉ còn đăng nhập Admin bằng Supabase Auth (mật khẩu cũ đã xóa) */
+/* ===== Supabase sync: điền 2 giá trị này để bật đồng bộ đám mây ===== */
+const SUPABASE_URL="https://caqjufxgelfxzvreccot.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_hzYQo65-BlHwWcN9zeGWlw_gEDOthec";
+const sbEnabled=()=>SUPABASE_URL.startsWith("http")&&SUPABASE_ANON_KEY.length>20;
+let sbToken=sessionStorage.getItem("wanvutho_sb_token")||"";
+let sbEmail=sessionStorage.getItem("wanvutho_sb_email")||"";
+const sbTimers={};
+function sbUpsert(key,value){
+  if(!sbEnabled())return;
+  clearTimeout(sbTimers[key]);
+  sbTimers[key]=setTimeout(()=>{
+    fetch(`${SUPABASE_URL}/rest/v1/site_data?on_conflict=key`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${sbToken||SUPABASE_ANON_KEY}`,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify([{key,value,updated_at:new Date().toISOString(),updated_by:sbEmail||"web"}])}).catch(()=>{});
+  },700);
+}
+function sbUpsertAll(){
+  if(!sbEnabled())return;
+  sbUpsert("creatures",creatures);sbUpsert("questions",questions);sbUpsert("thesis",thesis);sbUpsert("site",siteData);sbUpsert("mapbg",localStorage.getItem(LS_BG)||"");
+}
+async function sbLoadAll(){
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/site_data?select=key,value`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${sbToken||SUPABASE_ANON_KEY}`}});
+  if(!r.ok)throw new Error("sb load");
+  return r.json();
+}
+function sbSignOut(){
+  if(sbToken&&sbEnabled())fetch(`${SUPABASE_URL}/auth/v1/logout`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${sbToken}`}}).catch(()=>{});
+  sbToken="";sbEmail="";
+  sessionStorage.removeItem("wanvutho_sb_token");sessionStorage.removeItem("wanvutho_sb_email");
+}
+async function sbInitLoad(){
+  if(!sbEnabled())return;
+  try{
+    if(localStorage.getItem(LS_C)&&Date.now()-(+localStorage.getItem("wanvutho_sb_at")||0)<300000)return;
+    const rows=await sbLoadAll();
+    try{localStorage.setItem("wanvutho_sb_at",String(Date.now()))}catch(e){}
+    if(!rows||!rows.length){sbUpsertAll();return}
+    rows.forEach(r=>{
+      if(r.key==="creatures"&&Array.isArray(r.value)&&r.value.length){creatures=normalizeCreatures(r.value);try{localStorage.setItem(LS_C,JSON.stringify(creatures))}catch(e){}}
+      else if(r.key==="questions"&&Array.isArray(r.value)){questions=r.value;try{localStorage.setItem(LS_QB,JSON.stringify(questions))}catch(e){}}
+      else if(r.key==="mapbg"){try{localStorage.setItem(LS_BG,typeof r.value==="string"?r.value:"")}catch(e){}}
+      else if(r.key==="thesis"&&r.value&&r.value.title){thesis={...THESIS_DEFAULT,...r.value};try{localStorage.setItem(LS_THESIS,JSON.stringify(thesis))}catch(e){}}
+      else if(r.key==="site"&&r.value&&r.value.name){siteData={name:r.value.name||SITE_DEFAULT.name,badge:r.value.badge||SITE_DEFAULT.badge,animals:r.value.animals||SITE_DEFAULT.animals,vi:r.value.vi||{},zh:r.value.zh||{}};try{localStorage.setItem(LS_SITE,JSON.stringify(siteData))}catch(e){}}
+    });
+    applyMapBg();renderThesis();applyLang(lang);
+  }catch(e){}
+}
+
+const SEED=[
+{id:"rong",emoji:"🐉",avatar:"",bg:"#ffe29a",x:18,y:36,nameVi:"Rồng",nameZh:"龙",pinyin:"lóng",
+ cultureVi:"Rồng là vua của muôn loài dưới nước, biểu tượng của quyền uy, mưa thuận gió hòa và sức mạnh nam tính. Trong văn hóa Trung Hoa, hoàng đế được gọi là thiên tử, con trời, nên hình tượng rồng gắn liền với ngai vàng. Người Việt cũng tôn rồng là linh vật bảo quốc, gắn với truyền thuyết Lạc Long Quân và sự tích con rồng cháu tiên.",
+ cultureZh:"龙是水中万兽之王，象征权威、风调雨顺与阳刚之气。在中国文化中，皇帝被称为天子，因此龙与皇权紧密相连。越南人同样尊龙为护国灵物，与洛龙君的传说以及龙子仙孙的起源故事相连。",
+ storyVi:"Truyền thuyết kể rằng Lạc Long Quân cưới Âu Cơ, sinh ra trăm trứng nở thành trăm người con, năm mươi người theo cha xuống biển, năm mươi người theo mẹ lên rừng. Người Việt từ đó tự nhận là con Rồng cháu Tiên. Ở Trung Hoa, vua Đại Vũ từng trị thủy nhờ thần龙 trợ giúp, còn trong dân gian, rồng chỉ xuất hiện sau mưa lớn để ban nước cho ruộng đồng.",
+ storyZh:"传说洛龙君娶欧姬，生下一百个蛋，孵化成一百个孩子，五十个随父下海，五十个随母上山。越南人由此自称龙子仙孙。在中国，大禹治水曾得到神龙的帮助，民间也说大雨之后龙会现身，为田野带来甘霖。",
+ idiomsZh:[{zh:"龙马精神",pinyin:"lóng mǎ jīng shén",vi:"Tinh thần rồng ngựa — khỏe khoắn, tràn đầy sức sống",zhMeaning:"精神饱满，充满活力"},{zh:"龙飞凤舞",pinyin:"lóng fēi fèng wǔ",vi:"Rồng bay phượng múa — tả nét chữ đẹp, khí thế",zhMeaning:"形容书法气势雄健，或场面热烈"},{zh:"龙争虎斗",pinyin:"lóng zhēng hǔ dòu",vi:"Rồng tranh hổ đấu — cuộc tranh tài quyết liệt",zhMeaning:"形容强者之间激烈争夺"}],
+ idiomsVi:[{vi:"Rồng bay phượng múa",zh:"龙飞凤舞"},{vi:"Con rồng cháu tiên",zh:"龙子仙孙"},{vi:"Rồng gặp mây",zh:"龙遇云"}],
+ compare:{china:{vi:"Rồng là biểu tượng tối cao của hoàng quyền, chỉ hoàng đế mới được dùng hình rồng năm móng. Rồng ngự trên ngai vàng, bảo vật và long bào.",zh:"龙是皇权的最高象征，只有皇帝才能使用五爪龙。龙盘踞于宝座、宝物与龙袍之上。"},vietnam:{vi:"Rồng gắn với nguồn cội dân tộc và vua chúa phong kiến như nhà Lý, nhà Trần. Rồng Việt thường uốn lượn mềm mại, gắn với sông nước và mùa màng.",zh:"龙与民族起源和封建王朝如李朝、陈朝相连。越南龙常蜿蜒柔美，与江河农事相连。"},same:{vi:"Cả hai đều kính rồng là linh vật mang mưa, may mắn và quyền uy, đều có truyền thuyết nguồn cội liên quan đến rồng.",zh:"两国都尊龙为带来雨水、好运与权威的灵物，都有与龙相关的起源传说。"},diff:{vi:"Rồng Trung Hoa oai vệ, uy nghiêm gắn với hoàng đế; rồng Việt mềm mại, gần gũi, vừa linh thiêng vừa hiền hòa như người mẹ nguồn cội.",zh:"中国龙威严庄重，与皇帝相连；越南龙柔美亲切，既神圣又温和，如源头之母。"}}},
+{id:"gaupanda",emoji:"🐼",avatar:"",bg:"#d9f7e8",x:45,y:28,nameVi:"Gấu trúc",nameZh:"大熊猫",pinyin:"dà xióngmāo",
+ cultureVi:"Gấu trúc là quốc bảo của Trung Hoa, biểu tượng của sự hiền lành, hòa bình và ngoại giao thân thiện. Hình ảnh gấu trúc ôm cây trúc trở thành biểu tượng văn hóa nổi tiếng khắp thế giới. Người Việt yêu quý gấu trúc như một loài vật hiền lành, dễ thương, thường xuất hiện trong các chương trình bảo tồn.",
+ cultureZh:"大熊猫是中国的国宝，象征温顺、和平与友好的外交形象。抱着竹子的大熊猫成为享誉世界的文化象征。越南人喜爱大熊猫，视其为温顺可爱的动物，常出现在保育节目之中。",
+ storyVi:"Tương truyền ngày xưa gấu trúc có bộ lông toàn trắng. Một ngày, bốn con gấu nhỏ bị hổ dữ tấn công, một nàng tiên nữ tốt bụng đã cứu chúng và dệt cho mỗi con một chiếc áo gấm sắc màu. Từ đó gấu trúc có khoang đen trắng như ngày nay. Còn ở Việt Nam, người ta kể vui rằng gấu trúc ăn chay trường chỉ ăn măng trúc nên tính tình hiền khô như ông tiên.",
+ storyZh:"相传从前大熊猫一身白毛。一天，四只小熊猫遭到老虎袭击，一位善良的仙女救了它们，并为每只织了一件花锦衣。从此大熊猫便有了黑白相间的毛色。而在越南，人们常说大熊猫只吃竹笋是素食者，性情温顺得像神仙。",
+ idiomsZh:[{zh:"憨态可掬",pinyin:"hān tài kě jū",vi:"Dáng vẻ ngốc nghếch đáng yêu — rất hợp miêu tả gấu trúc",zhMeaning:"形容天真憨厚、惹人喜爱的样子"},{zh:"独一无二",pinyin:"dú yī wú èr",vi:"Độc nhất vô nhị — quý hiếm như quốc bảo",zhMeaning:"没有相同的，形容极为稀少珍贵"},{zh:"竹报平安",pinyin:"zhú bào píng ān",vi:"Tin trúc báo bình an — như món quà hòa bình",zhMeaning:"报平安的佳音，祝人平安"}],
+ idiomsVi:[{vi:"Hiền như cục bột",zh:"憨态可掬"},{vi:"Quý như vàng mười",zh:"独一无二"}],
+ compare:{china:{vi:"Được tôn là quốc bảo, chỉ Trung Hoa mới có gấu trúc hoang dã, là biểu tượng ngoại giao gấu trúc nổi tiếng toàn cầu.",zh:"被尊为国宝，只有中国才有野生大熊猫，是闻名世界的熊猫外交象征。"},vietnam:{vi:"Không có gấu trúc bản địa, được yêu mến qua sở thú và phim ảnh như biểu tượng của sự hiền lành, ngây thơ.",zh:"越南没有本土大熊猫，人们通过动物园和影像喜爱它，把它看作温顺天真的象征。"},same:{vi:"Đều yêu thích vẻ tròn trĩnh, hiền lành, coi gấu trúc là biểu tượng của hòa bình và may mắn.",zh:"两国都喜爱它圆滚滚、温顺的样子，把它看作和平与好运的象征。"},diff:{vi:"Ở Trung Hoa, gấu trúc là quốc bảo mang ý nghĩa quốc gia; ở Việt Nam, nó gần như một ngôi sao giải trí dễ thương hơn là biểu tượng chính trị.",zh:"在中国，大熊猫是具有国家意义的国宝；在越南，它更像一位可爱的娱乐明星，而非政治象征。"}}},
+{id:"hac",emoji:"🕊️",avatar:"",bg:"#d6f0ff",x:67,y:24,nameVi:"Hạc",nameZh:"鹤",pinyin:"hè",
+ cultureVi:"Hạc là loài chim tiên, biểu tượng của sự thanh cao, trường thọ và phẩm chất quân tử. Trong văn hóa Trung Hoa, hạc được gọi là nhất phẩm điểu, đứng đầu muôn chim, thường xuất hiện bên cạnh tiên ông và trong tranh thủy mặc. Người Việt quý hạc qua hình ảnh tiên hạc trong đình chùa và câu ca dao về sự thanh tao.",
+ cultureZh:"鹤是仙鸟，象征清高、长寿与君子品格。在中国文化中，鹤被称为一品鸟，位居百鸟之首，常出现在仙翁身旁和水墨画中。越南人通过亭寺中的仙鹤形象和歌谣喜爱鹤，赞美它的清雅。",
+ storyVi:"Theo truyền thuyết, tiên ông Lão Tử thường cưỡi hạc trắng vân du khắp nơi. Còn có chuyện chàng trai nghèo được tiên hạc giúp đỡ: hạc ngậm một hạt châu quý tặng ân nhân, sau đó hóa thành tiên nữ xinh đẹp kết duyên cùng chàng. Người Việt còn kể hạc tiên giáng trần ở hồ Hoàn Kiếm, mỗi khi sương sớm phủ mặt hồ là hạc lại bay lên trời.",
+ storyZh:"传说老子常乘白鹤云游四方。还有穷书生得仙鹤相助的故事：鹤衔一颗宝珠赠给恩人，后来化作美丽仙女与他结缘。越南人还讲述仙鹤降临还剑湖的故事，清晨雾起时，鹤便飞向天际。",
+ idiomsZh:[{zh:"鹤立鸡群",pinyin:"hè lì jī qún",vi:"Hạc đứng giữa bầy gà — nổi bật giữa đám đông tầm thường",zhMeaning:"比喻一个人出众，与众不同"},{zh:"鹤发童颜",pinyin:"hè fà tóng yán",vi:"Tóc bạc như hạc mà mặt trẻ như trẻ con — trường thọ khỏe mạnh",zhMeaning:"形容老年人气色好、容颜年轻"},{zh:"闲云野鹤",pinyin:"xián yún yě hè",vi:"Mây nhàn hạc hoang — sống tự do, không màng danh lợi",zhMeaning:"比喻悠闲自在、无拘无束的生活"}],
+ idiomsVi:[{vi:"Hạc giữa bầy gà",zh:"鹤立鸡群"},{vi:"Tiên hạc giáng trần",zh:"仙鹤下凡"}],
+ compare:{china:{vi:"Hạc là nhất phẩm điểu, biểu tượng của phẩm cấp quan lại và sự thanh cao của quân tử trong triều đình và tranh vẽ.",zh:"鹤是一品鸟，是朝廷与绘画中官品清高和君子品格的象征。"},vietnam:{vi:"Hạc gắn với tiên cảnh, sự trường thọ và thanh tao trong đời sống tâm linh, ít gắn với quan chế hơn.",zh:"在越南，鹤与仙境、长寿和生活中的清雅相连，与官制关联较少。"},same:{vi:"Đều tôn hạc là chim tiên, biểu tượng trường thọ, thanh cao và may mắn.",zh:"两国都尊鹤为仙鸟，是长寿、清高与好运的象征。"},diff:{vi:"Trung Hoa nhấn hạc trong hệ thống phẩm cấp và hình tượng quân tử; Việt Nam nhấn hạc trong tín ngưỡng tiên cảnh và đời sống thanh nhàn.",zh:"中国强调鹤在品级制度与君子形象中的地位；越南强调鹤在仙境信仰和闲适生活中的形象。"}}},
+{id:"meo",emoji:"🐱",avatar:"",bg:"#ffeef6",x:83,y:52,nameVi:"Mèo",nameZh:"猫",pinyin:"māo",
+ cultureVi:"Mèo là người bạn thân thiết trong nhà, biểu tượng của sự lanh lợi, tò mò và một chút bí ẩn. Trong văn hóa Trung Hoa, mèo được thờ như nữ thần bắt chuột. Người Việt yêu mèo qua câu chuyện thần mèo giữ kho thóc cho dân làng, mèo trở thành thành viên không thể thiếu trong mỗi gia đình.",
+ cultureZh:"猫是家中的亲密朋友，象征机灵、好奇与一点神秘。在中国文化里，猫被供奉为捉鼠女神。越南人通过神猫为村民守护谷仓的故事喜爱猫，猫成为每个家庭不可或缺的一员。",
+ storyVi:"Truyền thuyết kể ngày xưa thần tiên giao cho mèo việc giữ kho thóc. Mèo mải chơi bị chuột cắn trộm lúa gạo nên từ đó mèo thề bắt chuột đời đời. Người Việt lại kể chuyện chú mèo đen biết giữ nhà, có lần đuổi được rắn độc cứu cả nhà nên được dân làng lập miếu thờ. Đến nay nhiều người vẫn tin mèo kêu vào ban đêm là báo hiệu khách quý sắp đến.",
+ storyZh:"传说从前神仙把看守谷仓的任务交给猫。猫贪玩，粮食被老鼠偷吃，于是猫发誓世世代代捉鼠。越南人还讲述一只黑猫守家、赶走毒蛇救了全家的故事，村民因此为它建庙供奉。至今许多人仍相信，夜里猫叫是贵客将至的预兆。",
+ idiomsZh:[{zh:"猫哭耗子",pinyin:"māo kū hàozi",vi:"Mèo khóc chuột — giả vờ thương tiếc (diễn kịch)",zhMeaning:"比喻假装同情，虚伪作态"},{zh:"照猫画虎",pinyin:"zhào māo huà hǔ",vi:"Nhìn mèo vẽ hổ — bắt chước không đúng bản chất",zhMeaning:"比喻照搬模仿，不理解实质"},{zh:"猫鼠同眠",pinyin:"māo shǔ tóng mián",vi:"Mèo chuột cùng ngủ — cấu kết với nhau làm điều xấu",zhMeaning:"比喻与坏人勾结，狼狈为奸"}],
+ idiomsVi:[{vi:"Giả mèo khóc chuột",zh:"猫哭耗子"},{vi:"Mèo mả gà đồng",zh:"猫鼠同眠"},{vi:"Chín mạng như mèo",zh:"猫有九条命"}],
+ compare:{china:{vi:"Trong văn hóa Trung Hoa, mèo từng được thờ như thần bắt chuột, biểu tượng của sự bảo vệ mùa màng và một chút ma quái kỳ bí.",zh:"在中国文化中，猫曾被供奉为捉鼠之神，是保护庄稼和略带神秘色彩的象征。"},vietnam:{vi:"Người Việt coi mèo là thành viên trong nhà, vừa giữ nhà bắt chuột vừa mang lại may mắn, được yêu thương như em út.",zh:"越南人把猫当作家庭成员，既能守家捉鼠又带来好运，像小弟妹一样受到宠爱。"},same:{vi:"Đều yêu mèo vì bắt chuột giỏi, lanh lợi và đáng yêu, đều có thành ngữ giả mèo khóc chuột.",zh:"两国都因猫捉鼠能干、机灵可爱而喜爱它，都有猫哭耗子这一类成语。"},diff:{vi:"Trung Hoa có truyền thống thờ thần mèo mang màu sắc tín ngưỡng thần thoại; Việt Nam thiên về tình cảm gia đình, mèo là bạn đồng hành thân thiết.",zh:"中国有供奉猫神的神话信仰传统；越南更偏重家庭情感，猫是亲密的伙伴。"}}},
+{id:"ho-ly",emoji:"🦊",avatar:"",bg:"#ffe3c2",x:32,y:72,nameVi:"Hồ ly (Cáo)",nameZh:"狐狸",pinyin:"húli",
+ cultureVi:"Hồ ly là loài vật thông minh, tinh ranh và đầy bí ẩn trong văn hóa Trung Hoa, gắn với hình tượng hồ ly tinh tu luyện ngàn năm, vừa quyến rũ vừa nguy hiểm. Người Việt vừa sợ vừa mê hồ ly qua các câu chuyện cáo tinh trong dân gian, đồng thời dùng hồ ly để ví người tinh quái, khéo léo.",
+ cultureZh:"狐狸在中国文化中是聪明、狡黠而神秘的动物，与修炼千年的狐狸精形象相连，既妩媚又危险。越南人对狐狸又怕又迷，民间故事里常有狐狸精，同时用狐狸比喻精明、狡猾的人。",
+ storyVi:"Tương truyền hồ ly tu luyện trăm năm thành tinh, biết biến thành mỹ nữ đi hại người. Có câu chuyện chàng thư sinh bị hồ ly quyến rũ, may nhờ đạo sĩ trừ tà mới thoát nạn. Nhưng cũng có chuyện hồ ly tốt bụng tu thành tiên, giúp dân làng trừ yêu quái. Người Việt hay nhắc câu cáo mượn oai hùm để cười những kẻ mượn thế lực người khác hù dọa thiên hạ.",
+ storyZh:"相传狐狸修炼百年成精，会变成美女害人。有书生被狐狸迷惑，多亏道士除邪才脱险的故事。但也有善良的狐狸修炼成仙，帮助村民除妖。越南人常说狐假虎威，嘲笑那些借他人势力吓唬人的人。",
+ idiomsZh:[{zh:"狐假虎威",pinyin:"hú jiǎ hǔ wēi",vi:"Cáo mượn oai hùm — mượn thế lực người khác để dọa người",zhMeaning:"比喻依仗别人的势力欺压人"},{zh:"狐狸尾巴",pinyin:"húli wěiba",vi:"Đuôi cáo — sơ hở bị lộ ra cuối cùng",zhMeaning:"比喻隐藏的破绽终于露出来"},{zh:"千里送鹅毛",pinyin:"qiān lǐ sòng é máo",vi:"Nghĩa gốc trong ngàn dặm đưa lông ngỗng — ít mà quý",zhMeaning:"比喻礼物虽轻，情意很重"}],
+ idiomsVi:[{vi:"Cáo mượn oai hùm",zh:"狐假虎威"},{vi:"Lòi đuôi cáo",zh:"狐狸尾巴露出来"}],
+ compare:{china:{vi:"Hồ ly gắn với hồ ly tinh chín đuôi, tu luyện thành tiên hoặc thành yêu, là biểu tượng vừa trí tuệ vừa nguy hiểm trong thần thoại.",zh:"狐狸与九尾狐狸精相连，可修炼成仙也可成妖，是神话中既聪明又危险的象征。"},vietnam:{vi:"Hồ ly trong dân gian Việt ít đậm màu thần thoại chín đuôi, chủ yếu là hình tượng cáo tinh gian xảo, hay được dùng để ví người.",zh:"越南民间的狐狸神话色彩较淡，多是狡猾狐狸精的形象，常用来比喻人。"},same:{vi:"Đều coi hồ ly là loài thông minh tinh quái, gắn với thành ngữ cáo mượn oai hùm.",zh:"两国都视狐狸为聪明狡黠的动物，都有狐假虎威的故事。"},diff:{vi:"Trung Hoa có hệ thống hồ ly tinh chín đuôi phong phú trong tiểu thuyết thần thoại; Việt Nam lấy hồ ly làm hình tượng châm biếm trong đời thường nhiều hơn.",zh:"中国神话小说中有丰富的九尾狐狸精体系；越南更多把狐狸当作日常生活中的讽刺形象。"}}},
+{id:"phuong",emoji:"🦚",avatar:"",bg:"#ffd6f2",x:58,y:68,nameVi:"Phượng hoàng",nameZh:"凤凰",pinyin:"fènghuáng",
+ cultureVi:"Phượng hoàng là vua của muôn chim, biểu tượng của hòa bình, phồn vinh, hôn nhân hạnh phúc và sự tái sinh. Trong văn hóa Trung Hoa, phượng hoàng cùng rồng tượng trưng cho hoàng đế và hoàng hậu, là cặp đôi hài hòa âm dương. Người Việt yêu phượng hoàng qua hình ảnh phượng múa trong ca trù và các lễ hội truyền thống.",
+ cultureZh:"凤凰是百鸟之王，象征和平、繁荣、幸福婚姻与重生。在中国文化里，凤凰与龙一起象征皇帝与皇后，是阴阳和谐的一对。越南人通过歌筹中的凤舞和传统节日喜爱凤凰。",
+ storyVi:"Truyền thuyết kể phượng hoàng sau năm trăm năm sẽ tự đốt mình rồi tái sinh từ tro tàn, càng chết càng trẻ đẹp. Ở Trung Hoa, khi phượng hoàng xuất hiện là điềm nước thịnh trị, muôn chim cùng bay về triều bái. Việt Nam kể chuyện phượng hoàng bay qua hồ Hoàn Kiếm, lông vũ rơi xuống hóa thành hoa sen thơm ngát mặt hồ.",
+ storyZh:"传说凤凰每五百年会自焚重生，从灰烬中复活，越死越美丽。在中国，凤凰出现是国家昌盛的吉兆，百鸟都会飞来朝拜。越南讲述凤凰飞过还剑湖，羽毛落下化作湖面香莲的故事。",
+ idiomsZh:[{zh:"龙飞凤舞",pinyin:"lóng fēi fèng wǔ",vi:"Rồng bay phượng múa — khí thế, thư pháp đẹp",zhMeaning:"形容书法气势雄健，或场面热烈"},{zh:"凤毛麟角",pinyin:"fèng máo lín jiǎo",vi:"Lông phượng sừng kỳ lân — thứ hiếm có, quý giá",zhMeaning:"比喻稀少而珍贵的人或物"},{zh:"百鸟朝凤",pinyin:"bǎi niǎo cháo fèng",vi:"Trăm chim chầu phượng — kéo theo kẻ tài giỏi",zhMeaning:"比喻许多人仰慕追随杰出者"}],
+ idiomsVi:[{vi:"Phượng múa rồng bay",zh:"龙飞凤舞"},{vi:"Hiếm như lông phượng",zh:"凤毛麟角"}],
+ compare:{china:{vi:"Phượng hoàng là biểu tượng của hoàng hậu, của hòa bình và phồn vinh, thường đi đôi với rồng trong cung đình và nghệ thuật.",zh:"凤凰象征皇后、和平与繁荣，常与龙在宫廷与艺术中成对出现。"},vietnam:{vi:"Phượng hoàng gắn với sự thanh cao, may mắn trong lễ hội và nghệ thuật dân gian, cũng tượng trưng cho người phụ nữ quyền quý.",zh:"在越南节日与民间艺术中，凤凰象征清高与好运，也象征尊贵的女性。"},same:{vi:"Đều tôn phượng hoàng là vua muôn chim, biểu tượng tốt lành, tái sinh và phồn vinh.",zh:"两国都尊凤凰为百鸟之王，是吉祥、重生与繁荣的象征。"},diff:{vi:"Trung Hoa nhấn phượng hoàng trong hệ thống hoàng quyền âm dương với rồng; Việt Nam nhấn phượng hoàng trong nghệ thuật dân gian và vẻ đẹp thanh tao.",zh:"中国强调凤凰与龙在皇权阴阳体系中的地位；越南强调民间艺术中的凤凰与清雅之美。"}}},
+{id:"gou",emoji:"🐶",avatar:"",bg:"#ffe9b8",x:86,y:80,nameVi:"Chó",nameZh:"狗",pinyin:"gǒu",
+ cultureVi:"Chó là người bạn trung thành nhất của con người, biểu tượng của sự canh giữ, biết ơn và tận tụy. Trong văn hóa Trung Hoa, chó gắn với phúc lộc và khả năng trừ tà canh cổng, cũng là một trong mười hai con giáp. Người Việt xem chó là bạn giữ nhà, gắn bó như thành viên trong gia đình; câu tục ngữ chó giữ nhà, mèo giữ chuột đã thành hình ảnh quen thuộc.",
+ cultureZh:"狗是人类最忠诚的朋友，象征看守、感恩与尽责。在中国文化中，狗与福禄、看门辟邪有关，也是十二生肖之一。越南人把狗看作守家的伙伴，如家庭成员；狗看家、猫捉鼠的俗语已成为熟悉的形象。",
+ storyVi:"Tương truyền có chú chó vàng theo chủ lên núi hái thuốc, gặp hổ dữ liền liều mình lao ra chắn cho chủ chạy thoát, rồi được thần tiên cảm động hóa kiếp thành thần giữ cửa. Người Việt kể chuyện chú chó mực biết sủa báo trộm ban đêm, có lần còn phát hiện rắn độc cứu cả nhà, từ đó được dân làng yêu quý đặt tên là Cụ Mực. Đến nay nhiều nhà vẫn tin chó sủa vào giờ linh là điềm có khách quý.",
+ storyZh:"相传有一只黄狗随主人上山采药，遇见老虎便拼死冲出替主人挡路，后来感动神仙，化作守门之神。越南人讲述一只黑狗夜间吠叫报警、还发现毒蛇救了全家的故事，村民因此喜爱地称它为墨爷。至今许多人家仍相信，灵时狗叫是贵客将至的预兆。",
+ idiomsZh:[{zh:"狗仗人势",pinyin:"gǒu zhàng rén shì",vi:"Chó cậy thế người — dựa vào thế lực kẻ khác để bắt nạt",zhMeaning:"比喻依仗别人的势力欺压人"},{zh:"犬马之劳",pinyin:"quǎn mǎ zhī láo",vi:"Công khuyển mã — tận lực cống hiến như chó ngựa",zhMeaning:"谦称自己出力效劳"},{zh:"狗急跳墙",pinyin:"gǒu jí tiào qiáng",vi:"Chó gấp nhảy tường — cùng đường liều lĩnh",zhMeaning:"比喻被逼到绝路时不顾一切"}],
+ idiomsVi:[{vi:"Chó cậy gần nhà, gà cậy gần chuồng",zh:"狗仗人势"},{vi:"Chó giữ nhà, mèo giữ chuột",zh:"狗看家，猫捉鼠"}],
+ compare:{china:{vi:"Chó trong văn hóa Trung Hoa vừa là biểu tượng phúc lộc, canh cổng trừ tà, vừa xuất hiện trong nhiều thành ngữ với sắc thái trung thành hoặc mỉa mai.",zh:"在中国文化中，狗既是福禄、看门辟邪的象征，也出现在许多成语中，带有忠诚或讽刺的双重色彩。"},vietnam:{vi:"Người Việt nhấn mạnh chó như bạn giữ nhà trung thành, gắn bó tình cảm trong đời sống nông thôn và gia đình.",zh:"越南人强调狗是守家伙伴，在乡村与家庭生活中感情深厚、忠诚可靠。"},same:{vi:"Đều xem chó là loài trung thành, biết ơn, canh giữ nhà cửa và mang lại cảm giác an toàn.",zh:"两国都视狗为忠诚、知恩、守家护院、带来安全感的动物。"},diff:{vi:"Trung Hoa gắn chó với hệ thống phúc lộc và mười hai con giáp cùng nhiều thành ngữ châm biếm; Việt Nam thiên về hình ảnh chó nhà gần gũi, thân tình.",zh:"中国把狗与福禄、十二生肖及许多讽刺成语相连；越南更偏重亲近温情的家犬形象。"}}}
+];
+
+const I18N={
+vi:{subtitle:"Vạn Vật Hội Ngữ · Gặp gỡ muôn loài",heroTitle:"Khám phá sinh vật qua văn hóa Trung – Việt",heroDesc:"Chạm vào các người bạn trên bản đồ để nghe chuyện kể, học thành ngữ và so sánh hình tượng của loài vật ở hai nền văn hóa.",tabMap:"Bản đồ sinh vật",tabMatch:"Ghép cặp Trung – Việt",tabMemory:"Lật thẻ trí nhớ",adminMode:"Chế độ Admin",addCreature:"Thêm sinh vật mới",changeMapBg:"Đổi ảnh nền bản đồ",resetData:"Đặt lại dữ liệu gốc",pickHint:"👆 Nhấn vào vị trí trên bản đồ để đặt sinh vật mới…",mapTip:"Di chuột để sinh vật nhún nhảy · Nhấn vào sinh vật để xem chi tiết",matchTitle:"🎮 Ghép cặp tên Trung – Việt",score:"Điểm",matchDesc:"Chọn một tên tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.",playAgain:"Chơi lại",memoryTitle:"🧠 Lật thẻ trí nhớ",moves:"Lượt lật",memoryDesc:"Lật hai thẻ giống nhau về cùng một loài sinh vật.",footer:"Học ngôn ngữ qua muôn loài sinh vật",landSub:"Nghiên cứu so sánh nội hàm văn hóa động vật Trung - Việt",landDesc:"Nghiên cứu so sánh nội hàm văn hóa của các loài động vật trong văn hóa Trung Quốc và Việt Nam",startExplore:"🚀 Bắt đầu khám phá / 开始探索",startVi:"Bắt đầu khám phá",startZh:"开始探索",landHint:"Hứa Thị Thanh Hoa - Cute Đáng Yêu Số 1 Thế Giới",backHome:"Trang chào mừng",tabEncy:"Thư viện tra cứu",tabGames:"Trò chơi ôn tập",encyTitle:"📚 Thư viện · Tra cứu sinh vật",encyDesc:"Tìm nhanh theo tên tiếng Việt, tiếng Trung hoặc pinyin, rồi nhấn vào thẻ để xem chi tiết.",encyEmpty:"Không tìm thấy sinh vật nào phù hợp 🐾",searchPh:"🔍 Tìm: Rồng / lóng…",gamesTitle:"🎮 Khu trò chơi ôn tập",gamesDesc:"Chọn một trò trong thanh danh mục bên trái và ôn tập qua 8 trò chơi dễ thương.",quizTitle:"❓ Trắc nghiệm nhanh: Đoán thành ngữ",quizDesc:"Đọc câu hỏi rồi chọn đáp án đúng. Trả lời đúng sẽ có 🎉 chúc mừng!",nextQ:"Câu tiếp theo",quizCorrect:"🎉 Đúng rồi! Bạn giỏi quá!",quizWrong:"Chưa đúng rồi, xem đáp án đúng nhé 💪",quizDone:"🏆 Hoàn thành trắc nghiệm! Bấm Chơi lại để thử tiếp.",viewDetail:"Xem chi tiết",menuQuiz:"Trắc nghiệm thành ngữ",menuMatch:"Ghép cặp tên",menuMemory:"Lật thẻ trí nhớ",menuGuess:"Đoán vật",menuIdiom:"Nối thành ngữ",menuFill:"Điền chữ thiếu",menuPinyin:"Đoán pinyin",menuTF:"Đúng hay sai",guessTitle:"🦄 Đoán vật qua hình ảnh",guessDesc:"Nhìn avatar và gợi ý, đoán đúng tên loài vật.",guessQ:"Đây là con vật nào?",idiomMatchTitle:"🪭 Nối thành ngữ Trung – Việt",idiomMatchDesc:"Chọn một thành ngữ tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.",fillTitle:"✏️ Điền chữ còn thiếu",fillDesc:"Đoán chữ còn thiếu trong thành ngữ tiếng Trung.",pinyinTitle:"🔤 Đoán pinyin",pinyinDesc:"Chọn cách đọc pinyin đúng của tên loài vật.",pinyinQ:"Cách đọc pinyin đúng là?",tfTitle:"⚖️ Đúng hay sai?",tfDesc:"Đọc nhận định về loài vật sau khi xem tên, phán đoán đúng hay sai.",tfQ:"Nhận định này đúng hay sai?",trueBtn:"✓ Đúng",falseBtn:"✗ Sai",soundOn:"Âm thanh: Bật",soundOff:"Âm thanh: Tắt",qbBtn:"Quản lý câu hỏi game",qbTitle:"Quản lý câu hỏi trò chơi",qbHint:"Toàn bộ câu hỏi trò chơi nằm tại đây và do Admin quản lý. Thêm, sửa hoặc xóa tùy ý — game chỉ chơi các câu trong danh sách này, không còn tự sinh câu hỏi.",qbFilter:"Lọc theo trò chơi",qbAll:"Tất cả trò chơi",qbAdd:"Thêm câu hỏi mới",qbAddOpt:"Thêm phương án",qVi:"Câu hỏi — Tiếng Việt",qZh:"Câu hỏi — Tiếng Trung",qbStage:"Emoji / icon hiển thị kèm (để trống nếu không dùng)",qbCorrect:"Phương án (chọn 1 đáp án đúng)",qbEmpty:"Chưa có câu hỏi tùy chỉnh nào. Bấm “Thêm câu hỏi mới” để tạo.",qbDeleteConfirm:"Xóa câu hỏi này?",editAboutText:"Chỉnh sửa nội dung Giới thiệu (Admin)",editAboutHint:"Sửa các đoạn giới thiệu khóa luận cho cả tiếng Việt và tiếng Trung. Để trống ô nào thì giữ mặc định gốc.",aboutBtn:"Giới thiệu",aboutIntroTitle:"Sản phẩm khóa luận tốt nghiệp",aboutIntro:"万物会语 là sản phẩm ứng dụng/demo phục vụ khóa luận tốt nghiệp: nghiên cứu so sánh nội hàm văn hóa, thành ngữ và biểu tượng của các loài động vật trong hai nền văn hóa Trung Hoa và Việt Nam, trình bày dưới dạng trang web tương tác dễ thương.",aboutGoalTitle:"Mục tiêu học thuật",aboutGoal:"Hệ thống hóa ý nghĩa biểu tượng của các loài vật tiêu biểu; làm rõ điểm tương đồng và khác biệt trong quan niệm, sắc thái nghĩa (tích cực/tiêu cực) giữa hai nền văn hóa; hỗ trợ học tiếng Trung qua thành ngữ gắn với động vật.",aboutScopeTitle:"Phạm vi nghiên cứu",aboutScope:"Các loài vật trong dữ liệu mẫu (rồng, gấu trúc, hạc, mèo, hồ ly, phượng hoàng, chó) cùng văn hóa, truyền thuyết, thành ngữ/tục ngữ liên quan. Phạm vi mở rộng khi Admin bổ sung loài mới ngay trên giao diện.",aboutUseTitle:"Cách sử dụng trang web",aboutUseMap:"🗺️ Bản đồ (#map): nhấn vào avatar sinh vật trên bản đồ để xem hồ sơ chi tiết.",aboutUseEncy:"📚 Thư viện (#encyclopedia): tra cứu nhanh theo tên Việt/Trung/pinyin rồi mở thẻ để đọc nội dung so sánh.",aboutUseGames:"🎮 Mini-game (#games): trắc nghiệm đoán thành ngữ, ghép cặp tên Trung–Việt và lật thẻ trí nhớ để ôn tập.",thesisInfoTitle:"Thông tin khóa luận",thTitle:"Tên đề tài",thStudent:"Sinh viên thực hiện",thAdvisor:"Giảng viên hướng dẫn",thFaculty:"Khoa / Trường",thYear:"Năm thực hiện",editThesis:"Chỉnh sửa thông tin khóa luận",editSite:"Sửa nội dung trang",editSiteTitle:"Chỉnh sửa toàn bộ nội dung trang web",editSiteHint:"Sửa chữ hiển thị ở Landing, trang chính, thư viện, game và trang Giới thiệu cho cả VI / ZH. Để trống ô nào thì giữ mặc định gốc. Lưu xong trang cập nhật ngay.",siteNameLabel:"Tên trang web / Logo",siteBadgeLabel:"Emoji badge 🌸",siteAnimalsLabel:"Thú trên Landing (cách nhau dấu cách)",adminEmail:"Email",adminLogin:"Đăng nhập Admin",adminLogout:"Thoát Admin",culture:"Văn hóa",story:"Câu chuyện",idioms:"Thành ngữ liên quan",compare:"So sánh Trung – Việt",chinaView:"Quan niệm tại Trung Hoa",vietnamView:"Quan niệm tại Việt Nam",similar:"Điểm giống nhau",different:"Điểm khác nhau",edit:"Chỉnh sửa",remove:"Xóa",adminLoginTitle:"Đăng nhập Admin",adminHint:"Đăng nhập bằng tài khoản Quản trị (Supabase)",password:"Mật khẩu",wrongPassword:"Sai mật khẩu, thử lại nhé!",login:"Đăng nhập",changeMapBgTitle:"Đổi ảnh nền bản đồ",bgUrl:"Link ảnh (URL)",bgFile:"Hoặc tải ảnh từ máy tính",useDefaultBg:"Dùng nền mặc định",save:"Lưu thay đổi",editCreature:"Chỉnh sửa sinh vật",addCreatureTitle:"Thêm sinh vật mới",avatarUrl:"Ảnh đại diện (dán link URL)",avatarFile:"Hoặc tải ảnh từ máy tính",emoji:"Emoji dự phòng",avatarColor:"Màu nền avatar",nameVi:"Tên tiếng Việt",nameZh:"Tên tiếng Trung",pinyin:"Pinyin",posX:"Vị trí X (%)",posY:"Vị trí Y (%)",posHint:"Mẹo: nhấn nút Thêm rồi nhấn trực tiếp lên bản đồ để chọn vị trí, hoặc dùng thanh trượt ở đây.",cultureVi:"Văn hóa — Tiếng Việt",cultureZh:"Văn hóa — Tiếng Trung",storyVi:"Câu chuyện — Tiếng Việt",storyZh:"Câu chuyện — Tiếng Trung",idiomsZhHint:"Thành ngữ tiếng Trung (mỗi dòng: 成语 | pinyin | nghĩa tiếng Việt | nghĩa tiếng Trung)",idiomsViHint:"Thành ngữ tiếng Việt (mỗi dòng: Thành ngữ Việt | Thành ngữ Trung tương ứng)",chinaVi:"Tại Trung Hoa — Tiếng Việt",chinaZh:"Tại Trung Hoa — Tiếng Trung",vietnamVi:"Tại Việt Nam — Tiếng Việt",vietnamZh:"Tại Việt Nam — Tiếng Trung",sameVi:"Điểm giống — Tiếng Việt",sameZh:"Điểm giống — Tiếng Trung",diffVi:"Điểm khác — Tiếng Việt",diffZh:"Điểm khác — Tiếng Trung",cancel:"Hủy",confirmDelete:"Bạn chắc chắn muốn xóa sinh vật này?",confirmReset:"Khôi phục dữ liệu gốc? Mọi chỉnh sửa sẽ mất.",matchWin:"🎉 Chúc mừng! Bạn ghép cặp đúng hết rồi!",memoryWin:"🎉 Tuyệt vời! Bạn đã thắng trò trí nhớ!",needCreatures:"Cần ít nhất 2 sinh vật để chơi."},
+zh:{subtitle:"万物会语 · 结识万千生灵",heroTitle:"通过中越文化探索生灵",heroDesc:"点击地图上的小伙伴，聆听故事、学习成语、比较动物在两种文化中的形象。",tabMap:"生物地图",tabMatch:"中越配对",tabMemory:"记忆翻牌",adminMode:"管理员模式",addCreature:"添加新生物",changeMapBg:"更换地图背景",resetData:"恢复默认数据",pickHint:"👆 点击地图上的位置来放置新生物…",mapTip:"鼠标悬停时生物会跳跃 · 点击生物查看详情",matchTitle:"🎮 中越名称配对",score:"得分",matchDesc:"先选择一个中文名称，再选择对应的拼音。",playAgain:"再玩一次",memoryTitle:"🧠 记忆翻牌",moves:"翻牌次数",memoryDesc:"翻开两张相同的生物卡片。",footer:"通过万千生灵学习语言",landSub:"中越两国动物文化内涵的比较研究",landDesc:"比较研究中国文化与越南文化中动物的文化内涵",startExplore:"🚀 开始探索 / Bắt đầu khám phá",startVi:"Bắt đầu khám phá",startZh:"开始探索",landHint:"Hứa Thị Thanh Hoa - 可爱程度世界第一",backHome:"欢迎页",tabEncy:"资料库",tabGames:"复习游戏",encyTitle:"📚 资料库 · 生物检索",encyDesc:"按越南语、中文或拼音快速查找，点击卡片查看详情。",encyEmpty:"没有找到合适的生物 🐾",searchPh:"🔍 搜索：龙 / lóng…",gamesTitle:"🎮 游戏复习区",gamesDesc:"在左侧游戏菜单中选择一款，通过8个可爱的游戏复习文化内涵与成语。",quizTitle:"❓ 快速测验：猜成语",quizDesc:"读题后选择正确答案，答对会有 🎉 祝贺！",nextQ:"下一题",quizCorrect:"🎉 答对了！太棒了！",quizWrong:"还没答对，正确答案在下方 💪",quizDone:"🏆 测验完成！点击再玩一次继续挑战。",viewDetail:"查看详情",menuQuiz:"成语选择题",menuMatch:"名称配对",menuMemory:"记忆翻牌",menuGuess:"猜动物",menuIdiom:"成语连线",menuFill:"填缺字",menuPinyin:"猜拼音",menuTF:"判断对错",guessTitle:"🦄 看图猜动物",guessDesc:"看头像和提示，猜出动物的名字。",guessQ:"这是哪种动物？",idiomMatchTitle:"🪭 中越成语连线",idiomMatchDesc:"先选择一个中文成语，再选择对应的中文释义。",fillTitle:"✏️ 填缺少的字",fillDesc:"猜出中文成语中缺少的一个字。",pinyinTitle:"🔤 猜拼音",pinyinDesc:"选择动物名称的正确拼音读法。",pinyinQ:"正确拼音是？",tfTitle:"⚖️ 对还是错？",tfDesc:"看动物名字后，判断下面的说法对还是错。",tfQ:"这个说法对还是错？",trueBtn:"✓ 对",falseBtn:"✗ 错",soundOn:"声音：开",soundOff:"声音：关",qbBtn:"游戏题库管理",qbTitle:"游戏题目管理",qbHint:"这里列出游戏的全部题目，由管理员管理。可随意添加、编辑或删除——游戏只使用这里的题目，不再自动生成题目。",qbFilter:"按游戏筛选",qbAll:"全部游戏",qbAdd:"添加新题目",qbAddOpt:"添加选项",qVi:"题目 — 越南语",qZh:"题目 — 中文",qbStage:"显示的Emoji/图标（留空则不使用）",qbCorrect:"选项（选一个正确答案）",qbEmpty:"还没有自定义题目。点击“添加新题目”创建。",qbDeleteConfirm:"删除这道题？",editAboutText:"编辑介绍内容（管理员）",editAboutHint:"编辑毕业论文介绍的中越文段落。留空则使用默认原文。",aboutBtn:"介绍",aboutIntroTitle:"毕业论文产品",aboutIntro:"万物会语是服务于毕业论文的应用/演示产品：比较研究中华与越南两种文化中动物的文化内涵、成语与象征，以可爱的交互网页形式呈现。",aboutGoalTitle:"学术目标",aboutGoal:"系统化典型动物的象征意义；阐明两种文化在观念与义项色彩（积极/消极）上的异同；通过与动物相关的成语辅助中文学习。",aboutScopeTitle:"研究范围",aboutScope:"示例数据中的动物（龙、大熊猫、鹤、猫、狐狸、凤凰、狗）及其相关文化、传说、成语/俗语。管理员在界面添加新物种即可扩大范围。",aboutUseTitle:"使用指南",aboutUseMap:"🗺️ 地图（#map）：点击地图上的生物头像查看详细档案。",aboutUseEncy:"📚 资料库（#encyclopedia）：按越南语/中文/拼音快速检索，打开卡片阅读对比内容。",aboutUseGames:"🎮 小游戏（#games）：猜成语测验、中越名称配对与记忆翻牌，学后复习。",thesisInfoTitle:"论文信息",thTitle:"论文题目",thStudent:"完成学生",thAdvisor:"指导教师",thFaculty:"院系 / 学校",thYear:"完成年份",editThesis:"编辑论文信息",editSite:"编辑网页内容",editSiteTitle:"编辑网页全部内容",editSiteHint:"编辑着陆页、主页、资料库、游戏与介绍页的中越显示文字。留空则使用默认原文。保存后立即生效。",siteNameLabel:"网站名称 / Logo",siteBadgeLabel:"徽章 Emoji 🌸",siteAnimalsLabel:"着陆页动物（以空格分隔）",adminEmail:"邮箱",adminLogin:"管理员登录",adminLogout:"退出管理员",culture:"文化",story:"故事",idioms:"相关成语",compare:"中越对比",chinaView:"在中国文化中的观念",vietnamView:"在越南文化中的观念",similar:"相同点",different:"不同点",edit:"编辑",remove:"删除",adminLoginTitle:"管理员登录",adminHint:"使用管理员账号（Supabase）登录",password:"密码",wrongPassword:"密码错误，请重试！",login:"登录",changeMapBgTitle:"更换地图背景",bgUrl:"图片链接（URL）",bgFile:"或从电脑上传图片",useDefaultBg:"使用默认背景",save:"保存更改",editCreature:"编辑生物",addCreatureTitle:"添加新生物",avatarUrl:"头像（粘贴图片链接）",avatarFile:"或从电脑上传图片",emoji:"备用表情",avatarColor:"头像背景色",nameVi:"越南语名称",nameZh:"中文名称",pinyin:"拼音",posX:"位置 X（%）",posY:"位置 Y（%）",posHint:"提示：点击「添加」后直接点击地图选择位置，或使用这里的滑杆。",cultureVi:"文化 — 越南语",cultureZh:"文化 — 中文",storyVi:"故事 — 越南语",storyZh:"故事 — 中文",idiomsZhHint:"中文成语（每行：成语 | 拼音 | 越南语含义 | 中文释义）",idiomsViHint:"越南成语（每行：越南成语 | 对应的中文成语）",chinaVi:"在中国 — 越南语",chinaZh:"在中国 — 中文",vietnamVi:"在越南 — 越南语",vietnamZh:"在越南 — 中文",sameVi:"相同点 — 越南语",sameZh:"相同点 — 中文",diffVi:"不同点 — 越南语",diffZh:"不同点 — 中文",cancel:"取消",confirmDelete:"确定要删除这个生物吗？",confirmReset:"恢复默认数据？所有修改都会消失。",matchWin:"🎉 恭喜！全部配对成功！",memoryWin:"🎉 太棒了！你赢得了记忆游戏！",needCreatures:"至少需要2个生物才能开始游戏。"}
+};
+const SITE_DEFAULT={name:"万物会语",badge:"🌸",animals:"🐉 🐼 🕊️ 🐱 🦊 🐶 🦚",vi:{},zh:{}};
+function loadSite(){try{const r=JSON.parse(localStorage.getItem(LS_SITE)); if(r&&r.name)return{name:r.name||SITE_DEFAULT.name,badge:r.badge||SITE_DEFAULT.badge,animals:r.animals||SITE_DEFAULT.animals,vi:r.vi||{},zh:r.zh||{}}}catch(e){} return{name:SITE_DEFAULT.name,badge:SITE_DEFAULT.badge,animals:SITE_DEFAULT.animals,vi:{},zh:{}}}
+let siteData=loadSite();
+function t(k){return (siteData[lang]&&siteData[lang][k])||(I18N[lang]&&I18N[lang][k])||I18N.vi[k]||k}
+function renderSiteBranding(){
+  $$("[data-site-name]").forEach(el=>{
+    if(el.classList.contains("land-title")) el.innerHTML=`<span class="land-deco deco-l" aria-hidden="true">✦</span>`+[...siteData.name].map((ch,i)=>`<span class="land-char c${i+1}">${esc(ch)}</span>`).join("")+`<span class="land-deco deco-r" aria-hidden="true">♥</span>`;
+    else el.textContent=siteData.name;
+  });
+  $$("[data-site-badge]").forEach(el=>el.textContent=siteData.badge);
+  const la=$("#landAnimals"); if(la)la.innerHTML=String(siteData.animals||"").split(/\s+/).filter(Boolean).map(a=>`<span>${esc(a)}</span>`).join("");
+  document.title=lang==="zh"?siteData.name:siteData.name+" · Vạn Vật Hội Ngữ";
+}
+function pick(o){return o?((lang==="zh"&&o.zh)||o.vi||o.zh||""):""}
+function normalizeCreatures(arr){
+  arr.forEach(c=>{if(!c.culture&&(c.cultureVi!==undefined||c.cultureZh!==undefined))c.culture={vi:c.cultureVi||"",zh:c.cultureZh||""};if(!c.story&&(c.storyVi!==undefined||c.storyZh!==undefined))c.story={vi:c.storyVi||"",zh:c.storyZh||""}});
+  return arr;
+}
+function loadCreatures(){
+  let arr=null;
+  try{const r=localStorage.getItem(LS_C);if(r){const a=JSON.parse(r);if(Array.isArray(a)&&a.length)arr=a}}catch(e){}
+  if(!arr)arr=JSON.parse(JSON.stringify(SEED));
+  return normalizeCreatures(arr);
+}
+function persist(){try{localStorage.setItem(LS_C,JSON.stringify(creatures))}catch(e){alert(lang==="zh"?"存储空间不足，请换用更小的图片。":"Hết chỗ lưu localStorage — hãy dùng ảnh nhỏ hơn.")}sbUpsert("creatures",creatures)}
+let creatures=loadCreatures();
+let lang=localStorage.getItem(LS_LANG)==="zh"?"zh":"vi";
+let isAdmin=sessionStorage.getItem("wanvutho_admin")==="1";
+let currentId=null, editingId=null, picking=false, formAvatar="", bgPending="";
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function avatarHTML(c,cls){return c.avatar?`<img src="${esc(c.avatar)}" alt="">`:esc(c.emoji||"🐾")}
+function show(id){$("#"+id).classList.remove("hidden")}
+function hide(id){$("#"+id).classList.add("hidden")}
+
+/* Language */
+function applyLang(l){
+  lang=l==="zh"?"zh":"vi"; localStorage.setItem(LS_LANG,lang);
+  document.documentElement.lang=lang==="zh"?"zh":"vi";
+  document.body.classList.toggle("lang-vi",lang==="vi"); document.body.classList.toggle("lang-zh",lang==="zh");
+  $("#btnVi").classList.toggle("active",lang==="vi"); $("#btnZh").classList.toggle("active",lang==="zh");
+  const lv=$("#landVi"),lz=$("#landZh"); if(lv){lv.classList.toggle("active",lang==="vi");lz.classList.toggle("active",lang==="zh")}
+  const si=$("#searchInput"); if(si)si.placeholder=t("searchPh");
+  $$("[data-i18n]").forEach(el=>{const k=el.dataset.i18n; const v=(siteData[lang]&&siteData[lang][k])||(I18N[lang]&&I18N[lang][k]); if(v)el.textContent=v});
+  renderSiteBranding(); updateSoundBtn();
+  updateAdminUI(); renderAll();
+  if(!$("#view-games").classList.contains("hidden")) showGame(document.querySelector(".game-menu-btn.active")?.dataset.game||"quiz");
+  if(currentId && !$("#detailModal").classList.contains("hidden")) openDetail(currentId,true);
+}
+$("#btnVi").onclick=()=>applyLang("vi");
+$("#btnZh").onclick=()=>applyLang("zh");
+
+/* Admin */
+function updateAdminUI(){
+  document.body.classList.toggle("is-admin",isAdmin);
+  $("#adminBar").classList.toggle("hidden",!isAdmin);
+  $("#dAdminBar").classList.toggle("hidden",!isAdmin);
+  const ab=$("#aboutEditBtn"); if(ab)ab.classList.toggle("hidden",!isAdmin);
+  const ate=$("#aboutTextEditBtn"); if(ate)ate.classList.toggle("hidden",!isAdmin);
+  $("#adminToggle").classList.toggle("on",isAdmin);
+  $("#adminToggleText").textContent=isAdmin?t("adminLogout"):t("adminLogin");
+}
+$("#adminToggle").onclick=()=>{
+  if(isAdmin){sbSignOut();isAdmin=false;sessionStorage.removeItem("wanvutho_admin");picking=false;$("#pickHint").classList.add("hidden");$("#ghostMarker").classList.add("hidden");updateAdminUI();renderAll();return}
+  $("#loginError").classList.add("hidden"); show("loginModal"); setTimeout(()=>$("#adminPassword").focus(),50);
+};
+$("#loginForm").onsubmit=async e=>{
+  e.preventDefault();
+  const pw=$("#adminPassword").value, em=$("#adminEmail").value.trim();
+  let ok=false;
+  if(sbEnabled()){
+    if(em){try{
+      const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:em,password:pw})});
+      if(r.ok){const d=await r.json();sbToken=d.access_token;sbEmail=em;sessionStorage.setItem("wanvutho_sb_token",sbToken);sessionStorage.setItem("wanvutho_sb_email",sbEmail);ok=true}
+    }catch(err){}}
+  }
+  if(ok){isAdmin=true;sessionStorage.setItem("wanvutho_admin","1");$("#adminPassword").value="";hide("loginModal");updateAdminUI();renderAll();sbUpsertAll()}
+  else $("#loginError").classList.remove("hidden");
+};
+$$("[data-close]").forEach(b=>b.onclick=()=>{hide(b.dataset.close); if(b.dataset.close==="editModal"){picking=false;$("#pickHint").classList.add("hidden");$("#ghostMarker").classList.add("hidden")}});
+$$(".overlay").forEach(o=>o.addEventListener("mousedown",e=>{if(e.target===o)hide(o.id)}));
+
+/* Map background */
+function applyMapBg(){
+  const bg=localStorage.getItem(LS_BG)||"";
+  const w=$("#mapWrap");
+  if(bg){w.classList.add("has-bg");w.style.backgroundImage=`url("${bg.replace(/"/g,"%22")}")`;$("#defaultMap").style.display="none"}
+  else{w.classList.remove("has-bg");w.style.backgroundImage="";$("#defaultMap").style.display=""}
+}
+function readDownscaled(file,maxW,cb){
+  const img=new Image(), url=URL.createObjectURL(file);
+  img.onload=()=>{const s=Math.min(1,maxW/img.width);const cv=document.createElement("canvas");cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);cb(cv.toDataURL("image/jpeg",.82))};
+  img.src=url;
+}
+$("#mapBgBtn").onclick=()=>{bgPending=localStorage.getItem(LS_BG)||""; const inp=$("#bgUrlInput"); inp.value=bgPending.startsWith("data:")?"":bgPending; const pv=$("#bgPreview"); if(bgPending){pv.src=bgPending;pv.classList.remove("hidden")}else pv.classList.add("hidden"); show("bgModal")};
+$("#bgUrlInput").addEventListener("input",e=>{bgPending=e.target.value.trim(); const pv=$("#bgPreview"); if(bgPending&&!bgPending.startsWith("data:")){pv.src=bgPending;pv.classList.remove("hidden")}else if(!bgPending)pv.classList.add("hidden")});
+$("#bgFileInput").addEventListener("change",e=>{const f=e.target.files[0]; if(!f)return; readDownscaled(f,1200,d=>{bgPending=d;$("#bgUrlInput").value="";const pv=$("#bgPreview");pv.src=d;pv.classList.remove("hidden")})});
+$("#bgSaveBtn").onclick=()=>{if(bgPending)localStorage.setItem(LS_BG,bgPending);else localStorage.removeItem(LS_BG); sbUpsert("mapbg",bgPending||""); applyMapBg(); hide("bgModal")};
+$("#bgDefaultBtn").onclick=()=>{localStorage.removeItem(LS_BG); sbUpsert("mapbg",""); bgPending=""; $("#bgUrlInput").value=""; $("#bgFileInput").value=""; $("#bgPreview").classList.add("hidden"); applyMapBg(); hide("bgModal")};
+
+/* Rendering */
+function renderMarkers(){
+  const box=$("#markers"); box.innerHTML="";
+  creatures.forEach((c,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="marker";
+    b.style.left=c.x+"%"; b.style.top=c.y+"%"; b.style.animationDelay=(i*90+250)+"ms";
+    b.innerHTML=`<span class="mini-actions"></span><span class="marker-avatar" style="background:${esc(c.bg||"#ffe29a")}">${avatarHTML(c)}</span><span class="marker-label ${lang==="zh"?"zh-text":"vi-text"}">${esc(lang==="zh"?c.nameZh:c.nameVi)}</span>`;
+    b.onclick=e=>{if(e.target.closest(".mini-actions"))return; openDetail(c.id)};
+    if(isAdmin){
+      const acts=b.querySelector(".mini-actions");
+      const ed=document.createElement("button"); ed.type="button"; ed.className="mini-edit"; ed.textContent="✏️"; ed.title=t("edit");
+      const del=document.createElement("button"); del.type="button"; del.className="mini-del"; del.textContent="✕"; del.title=t("remove");
+      ed.onclick=e=>{e.stopPropagation(); openEdit(c.id)}; del.onclick=e=>{e.stopPropagation(); deleteCreature(c.id)};
+      acts.append(ed,del);
+    }
+    box.appendChild(b);
+  });
+}
+function renderStrip(){
+  const strip=$("#creatureStrip"); strip.innerHTML="";
+  creatures.forEach((c,i)=>{
+    const d=document.createElement("button"); d.type="button"; d.className="strip-card";
+    d.style.animationDelay=(i*70+350)+"ms";
+    d.innerHTML=`<span class="marker-avatar" style="background:${esc(c.bg||"#ffe29a")}">${avatarHTML(c)}</span><b class="${lang==="zh"?"zh-text":"vi-text"}">${esc(lang==="zh"?c.nameZh:c.nameVi)}</b><span class="zh-text">${esc(c.nameZh)}</span> · <span>${esc(c.pinyin)}</span>`;
+    d.onclick=()=>openDetail(c.id); strip.appendChild(d);
+  });
+}
+function renderAll(){renderMarkers();renderStrip();renderEncy()}
+function openDetail(id,keep){
+  const c=creatures.find(x=>x.id===id); if(!c)return; currentId=id;
+  const av=$("#dAvatar"); av.style.background=c.bg||"#ffe29a"; av.innerHTML=avatarHTML(c);
+  $("#dNameVi").textContent=c.nameVi; $("#dNameZh").textContent=c.nameZh; $("#dPinyin").textContent=c.pinyin||"";
+  $("#dCulture").textContent=pick(c.culture); $("#dStory").textContent=pick(c.story);
+  $("#dIdiomsZh").innerHTML=(c.idiomsZh||[]).map(i=>{const m=lang==="zh"?(i.zhMeaning||i.vi):i.vi;return `<div class="idiom"><b class="zh-text">${esc(i.zh)}</b><span class="py">${esc(i.pinyin||"")}</span>${m?`<span class="mean">${esc(m)}</span>`:""}</div>`}).join("")||`<p class="hint">—</p>`;
+  $("#dIdiomsVi").innerHTML=(c.idiomsVi||[]).map(i=>{const p=lang==="zh"?(i.zh||i.vi):i.vi,s=lang==="zh"?i.vi:i.zh;return `<div class="idiom"><b>&bull; ${esc(p)}</b>${s?` <span class="bi-sec">→ ${esc(s)}</span>`:""}</div>`}).join("");
+  const cmp=c.compare||{};
+  $("#dChina").textContent=pick(cmp.china); $("#dVietnam").textContent=pick(cmp.vietnam);
+  $("#dSame").textContent=pick(cmp.same); $("#dDiff").textContent=pick(cmp.diff);
+  $("#dAdminBar").classList.toggle("hidden",!isAdmin);
+  if(!keep) show("detailModal");
+}
+$("#dEditBtn").onclick=()=>{if(currentId){hide("detailModal");openEdit(currentId)}};
+$("#dDeleteBtn").onclick=()=>{if(currentId)deleteCreature(currentId)};
+function deleteCreature(id){
+  if(!confirm(t("confirmDelete")))return;
+  creatures=creatures.filter(c=>c.id!==id); persist(); hide("detailModal"); currentId=null;
+  renderAll(); initMatch(); initMemory();
+}
+
+/* Tabs + hash routing (#map / #encyclopedia / #games) + Landing */
+const VIEWS=["map","encyclopedia","games"];
+function showView(v){
+  if(!VIEWS.includes(v))v="map";
+  $$(".game-tab").forEach(x=>x.classList.toggle("active",x.dataset.view===v));
+  VIEWS.forEach(x=>$("#view-"+x).classList.toggle("hidden",x!==v));
+  if(v==="games")showGame(document.querySelector(".game-menu-btn.active")?.dataset.game||"quiz");
+  if(v==="encyclopedia")renderEncy();
+}
+$$(".game-tab").forEach(b=>b.onclick=()=>{location.hash=b.dataset.view;showView(b.dataset.view)});
+window.addEventListener("hashchange",()=>{if(!$("#app").classList.contains("hidden"))showView(location.hash.slice(1))});
+$("#landVi").onclick=()=>applyLang("vi");
+$("#landZh").onclick=()=>applyLang("zh");
+function petalBurst(x,y){
+  const box=document.createElement("div"); box.className="petal-burst";
+  const colors=["#ffb7d5","#ff8fbc","#ffd6f2","#fff1f6","#ffe29a","#ffc2d9"];
+  [""," r2"].forEach(cls=>{
+    const ring=document.createElement("span"); ring.className="burst-ring"+cls;
+    ring.style.left=x+"px"; ring.style.top=y+"px"; box.appendChild(ring);
+  });
+  for(let i=0;i<48;i++){
+    const p=document.createElement("span"); p.className="petal";
+    const a=Math.random()*Math.PI*2, d=160+Math.random()*300;
+    const size=20+Math.random()*24;
+    p.style.left=x+"px"; p.style.top=y+"px";
+    p.style.width=size+"px"; p.style.height=Math.round(size*.72)+"px";
+    if(i%5===4){ p.classList.add("petal-spark"); p.textContent="✦"; p.style.fontSize=size+"px"; p.style.lineHeight="1"; }
+    else p.style.background=colors[i%colors.length];
+    p.style.setProperty("--dx",Math.round(Math.cos(a)*d)+"px");
+    p.style.setProperty("--dy",Math.round(Math.sin(a)*d+190)+"px");
+    p.style.setProperty("--rot",Math.round(Math.random()*640-320)+"deg");
+    p.style.animation=`petalFly ${1.3+Math.random()*1.1}s ease-out forwards`;
+    box.appendChild(p);
+  }
+  document.body.appendChild(box); setTimeout(()=>box.remove(),2600);
+}
+$("#startBtn").onclick=()=>{
+  const h=(location.hash||"").slice(1);
+  showView(VIEWS.includes(h)?h:"map");
+  const r=$("#startBtn").getBoundingClientRect();
+  petalBurst(r.left+r.width/2,r.top+r.height/2);
+  $("#landing").classList.add("leaving");
+  setTimeout(()=>{
+    $("#landing").classList.add("hidden"); $("#app").classList.remove("hidden"); window.scrollTo(0,0);
+    document.body.classList.add("just-entered");
+    setTimeout(()=>document.body.classList.remove("just-entered"),2000);
+  },620);
+};
+$("#backLandingBtn").onclick=()=>{
+  $("#app").classList.add("hidden");
+  const l=$("#landing"); l.classList.remove("hidden"); void l.offsetWidth; l.classList.remove("leaving");
+};
+
+/* Match game */
+let matchSel=null, matchDone=0;
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1])}
+function initMatch(){
+  const zh=$("#matchZh"), vi=$("#matchVi"); zh.innerHTML=""; vi.innerHTML=""; matchSel=null; matchDone=0;
+  $("#matchScore").textContent="0"; $("#matchTotal").textContent=creatures.length; $("#matchMsg").textContent="";
+  if(creatures.length<2){zh.innerHTML=`<p>${esc(t("needCreatures"))}</p>`; return}
+  creatures.forEach(c=>{
+    const b=document.createElement("button"); b.type="button"; b.className="match-btn zh-text"; b.textContent=c.nameZh; b.dataset.id=c.id;
+    b.onclick=()=>{$$("#matchZh .match-btn").forEach(x=>x.classList.remove("selected")); b.classList.add("selected"); matchSel=c.id};
+    zh.appendChild(b);
+  });
+  shuffle(creatures).forEach(c=>{
+    const b=document.createElement("button"); b.type="button"; b.className="match-btn"; b.textContent=lang==="zh"?(c.pinyin||""):c.nameVi; b.dataset.id=c.id;
+    b.onclick=()=>{
+      if(!matchSel)return;
+      if(matchSel===c.id){
+        soundCorrect(); b.classList.add("done");
+        const zb=zh.querySelector(`[data-id="${CSS.escape(c.id)}"]`); if(zb){zb.classList.add("done");zb.classList.remove("selected")}
+        matchSel=null; matchDone++; $("#matchScore").textContent=matchDone;
+        if(matchDone===creatures.length)$("#matchMsg").textContent=t("matchWin");
+      }else{
+        soundWrong(); b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"),400);
+      }
+    };
+    vi.appendChild(b);
+  });
+}
+$("#matchRestart").onclick=initMatch;
+
+/* Memory game */
+let memFirst=null, memLock=false, memMoves=0, memMatched=0, memTotal=0;
+function initMemory(){
+  const grid=$("#memoryGrid"); grid.innerHTML=""; memFirst=null; memLock=false; memMoves=0; memMatched=0; $("#memMoves").textContent="0"; $("#memoryMsg").textContent="";
+  if(creatures.length<2){grid.innerHTML=`<p>${esc(t("needCreatures"))}</p>`; return}
+  const chosen=shuffle(creatures).slice(0,Math.min(4,creatures.length)); memTotal=chosen.length;
+  const deck=shuffle([...chosen,...chosen]);
+  deck.forEach(c=>{
+    const b=document.createElement("button"); b.type="button"; b.className="mem-card"; b.dataset.id=c.id; b.innerHTML="🌸";
+    b.onclick=()=>{
+      if(memLock||b.classList.contains("flipped"))return;
+      b.classList.add("flipped"); soundFlip();
+      b.innerHTML=`<span><span style="font-size:44px">${c.avatar?`<img src="${esc(c.avatar)}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle">`:esc(c.emoji)}</span><span class="mem-name ${lang==="zh"?"zh-text":""}">${esc(lang==="zh"?c.nameZh:c.nameVi)}</span></span>`;
+      if(!memFirst){memFirst=b;return}
+      memMoves++; $("#memMoves").textContent=memMoves;
+      if(memFirst.dataset.id===b.dataset.id){
+        soundCorrect(); memFirst.classList.add("matched"); b.classList.add("matched"); memFirst=null; memMatched++;
+        if(memMatched===memTotal)$("#memoryMsg").textContent=t("memoryWin");
+      }else{
+        soundWrong(); memLock=true; const f=memFirst; memFirst=null;
+        setTimeout(()=>{f.classList.remove("flipped");f.innerHTML="🌸";b.classList.remove("flipped");b.innerHTML="🌸";memLock=false},750);
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+$("#memoryRestart").onclick=initMemory;
+
+/* Add: click map to pick position */
+$("#addCreatureBtn").onclick=()=>{
+  picking=true; show("editModal"); openEdit(null,true);
+  $("#pickHint").classList.remove("hidden");
+  const g=$("#ghostMarker"); g.classList.remove("hidden"); g.style.left="50%"; g.style.top="50%";
+};
+$("#mapWrap").addEventListener("click",e=>{
+  if(!picking || e.target.closest(".marker") || e.target.closest(".mini-actions"))return;
+  const r=e.currentTarget.getBoundingClientRect();
+  const x=Math.min(96,Math.max(2,(e.clientX-r.left)/r.width*100));
+  const y=Math.min(92,Math.max(8,(e.clientY-r.top)/r.height*100));
+  $("#fX").value=x.toFixed(1); $("#fY").value=y.toFixed(1); $("#fXRange").value=x; $("#fYRange").value=y;
+  const g=$("#ghostMarker"); g.style.left=x+"%"; g.style.top=y+"%"; g.classList.remove("hidden");
+  picking=false; $("#pickHint").classList.add("hidden");
+  show("editModal");
+});
+$("#fXRange").addEventListener("input",e=>$("#fX").value=e.target.value);
+$("#fYRange").addEventListener("input",e=>$("#fY").value=e.target.value);
+$("#fX").addEventListener("input",e=>$("#fXRange").value=e.target.value);
+$("#fY").addEventListener("input",e=>$("#fYRange").value=e.target.value);
+
+/* Edit form */
+function idiomsZhText(a){return (a||[]).map(i=>[i.zh,i.pinyin||"",i.vi||"",i.zhMeaning||""].filter((v,ix)=>ix<3||v).join(" | ")).join("\n")}
+function idiomsViText(a){return (a||[]).map(i=>[i.vi,i.zh||""].join(" | ")).join("\n")}
+function parseZh(txt){return txt.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const p=s.split("|").map(x=>x.trim());return{zh:p[0]||"",pinyin:p[1]||"",vi:p[2]||"",zhMeaning:p[3]||""}}).filter(i=>i.zh)}
+function parseVi(txt){return txt.split("\n").map(s=>s.trim()).filter(Boolean).map(s=>{const p=s.split("|").map(x=>x.trim());return{vi:p[0]||"",zh:p[1]||""}}).filter(i=>i.vi)}
+function setPreview(){const p=$("#fAvatarPreview"); p.style.background=$("#fColor").value||"#ffe29a"; const url=$("#fAvatarUrl").value.trim(); if(formAvatar)p.innerHTML=`<img src="${formAvatar}" alt="">`; else if(url)p.innerHTML=`<img src="${esc(url)}" alt="">`; else p.textContent=$("#fEmoji").value||"🐾"}
+function openEdit(id,keepOpen){
+  editingId=id;
+  const c=id?creatures.find(x=>x.id===id):{emoji:"🦄",avatar:"",bg:"#ffd6f2",x:50,y:50,nameVi:"",nameZh:"",pinyin:"",culture:{vi:"",zh:""},story:{vi:"",zh:""},idiomsZh:[],idiomsVi:[],compare:{china:{vi:"",zh:""},vietnam:{vi:"",zh:""},same:{vi:"",zh:""},diff:{vi:"",zh:""}}};
+  formAvatar=c.avatar&&c.avatar.startsWith("data:")?c.avatar:"";
+  $("#editTitle").innerHTML=(id?"✏️ ":"＋ ")+esc(id?t("editCreature"):t("addCreatureTitle"));
+  $("#fEmoji").value=c.emoji||""; $("#fColor").value=c.bg&&/^#[0-9a-f]{6}$/i.test(c.bg)?c.bg:"#ffe29a";
+  $("#fAvatarUrl").value=c.avatar&&!c.avatar.startsWith("data:")?c.avatar:"";
+  $("#fNameVi").value=c.nameVi||""; $("#fNameZh").value=c.nameZh||""; $("#fPinyin").value=c.pinyin||"";
+  $("#fX").value=c.x??50; $("#fY").value=c.y??50; $("#fXRange").value=c.x??50; $("#fYRange").value=c.y??50;
+  $("#fCultureVi").value=c.culture?.vi||""; $("#fCultureZh").value=c.culture?.zh||"";
+  $("#fStoryVi").value=c.story?.vi||""; $("#fStoryZh").value=c.story?.zh||"";
+  $("#fIdiomsZh").value=idiomsZhText(c.idiomsZh); $("#fIdiomsVi").value=idiomsViText(c.idiomsVi);
+  const cmp=c.compare||{};
+  $("#fChinaVi").value=cmp.china?.vi||""; $("#fChinaZh").value=cmp.china?.zh||"";
+  $("#fVietnamVi").value=cmp.vietnam?.vi||""; $("#fVietnamZh").value=cmp.vietnam?.zh||"";
+  $("#fSameVi").value=cmp.same?.vi||""; $("#fSameZh").value=cmp.same?.zh||"";
+  $("#fDiffVi").value=cmp.diff?.vi||""; $("#fDiffZh").value=cmp.diff?.zh||"";
+  setPreview();
+  if(!keepOpen)hide("detailModal");
+  show("editModal");
+}
+["fEmoji","fColor","fAvatarUrl"].forEach(id=>$("#"+id).addEventListener("input",setPreview));
+$("#fAvatarFile").addEventListener("change",e=>{const f=e.target.files[0]; if(!f)return; readDownscaled(f,400,d=>{formAvatar=d;$("#fAvatarUrl").value="";setPreview()})});
+$("#editForm").onsubmit=e=>{
+  e.preventDefault();
+  const data={
+    emoji:$("#fEmoji").value.trim()||"🐾",
+    avatar:formAvatar||$("#fAvatarUrl").value.trim(),
+    bg:$("#fColor").value,
+    nameVi:$("#fNameVi").value.trim(), nameZh:$("#fNameZh").value.trim(), pinyin:$("#fPinyin").value.trim(),
+    x:Math.min(96,Math.max(2,parseFloat($("#fX").value)||50)), y:Math.min(92,Math.max(8,parseFloat($("#fY").value)||50)),
+    culture:{vi:$("#fCultureVi").value.trim(),zh:$("#fCultureZh").value.trim()},
+    story:{vi:$("#fStoryVi").value.trim(),zh:$("#fStoryZh").value.trim()},
+    idiomsZh:parseZh($("#fIdiomsZh").value), idiomsVi:parseVi($("#fIdiomsVi").value),
+    compare:{china:{vi:$("#fChinaVi").value.trim(),zh:$("#fChinaZh").value.trim()},vietnam:{vi:$("#fVietnamVi").value.trim(),zh:$("#fVietnamZh").value.trim()},same:{vi:$("#fSameVi").value.trim(),zh:$("#fSameZh").value.trim()},diff:{vi:$("#fDiffVi").value.trim(),zh:$("#fDiffZh").value.trim()}}
+  };
+  if(editingId){const i=creatures.findIndex(c=>c.id===editingId); if(i>=0)creatures[i]={...creatures[i],...data}}
+  else{data.id="c"+Date.now().toString(36); creatures.push(data); editingId=data.id}
+  persist(); hide("editModal"); picking=false; $("#pickHint").classList.add("hidden"); $("#ghostMarker").classList.add("hidden");
+  renderAll(); initMatch(); initMemory(); openDetail(editingId);
+};
+
+/* Reset */
+$("#resetBtn").onclick=()=>{
+  if(!confirm(t("confirmReset")))return;
+  localStorage.removeItem(LS_C); localStorage.removeItem(LS_BG); localStorage.removeItem(LS_THESIS); localStorage.removeItem(LS_SITE);
+  creatures=loadCreatures(); thesis={...THESIS_DEFAULT}; siteData=loadSite(); questions=buildDefaultQuestions(); persistQB(); sbUpsertAll(); renderThesis(); applyMapBg(); hide("detailModal");
+  applyLang(lang); renderAll(); initMatch(); initMemory(); initQuiz();
+};
+
+/* Encyclopedia */
+function renderEncy(){
+  const grid=$("#encyGrid"); if(!grid)return;
+  const q=($("#searchInput").value||"").trim().toLowerCase();
+  const list=creatures.filter(c=>!q||(c.nameVi+" "+c.nameZh+" "+(c.pinyin||"")).toLowerCase().includes(q));
+  grid.innerHTML="";
+  list.forEach(c=>{
+    const art=document.createElement("article"); art.className="ency-card";
+    art.innerHTML=`<div class="ency-admin"></div><span class="marker-avatar" style="background:${esc(c.bg||"#ffe29a")}">${avatarHTML(c)}</span><h3 class="${lang==="zh"?"zh-text":"vi-text"}">${esc(lang==="zh"?c.nameZh:c.nameVi)}</h3><div class="${lang==="zh"?"zh-text":""}">${lang==="zh"?esc(c.nameZh)+" · ":""}<span class="py">${esc(c.pinyin||"")}</span></div><p>${esc((pick(c.culture)||"").slice(0,120))}</p>`;
+    const btn=document.createElement("button"); btn.type="button"; btn.className="btn btn-primary"; btn.textContent="🔍 "+t("viewDetail");
+    btn.onclick=()=>openDetail(c.id); art.appendChild(btn);
+    if(isAdmin){
+      const box=art.querySelector(".ency-admin");
+      const ed=document.createElement("button"); ed.type="button"; ed.textContent="✏️"; ed.style.background="#ffe29a"; ed.onclick=()=>openEdit(c.id);
+      const del=document.createElement("button"); del.type="button"; del.textContent="✕"; del.style.background="#ffadad"; del.onclick=()=>deleteCreature(c.id);
+      box.append(ed,del);
+    }
+    grid.appendChild(art);
+  });
+  $("#encyEmpty").classList.toggle("hidden",list.length>0);
+}
+$("#searchInput").addEventListener("input",renderEncy);
+
+/* Quiz game: đoán thành ngữ / nội hàm */
+let quizPool=[],quizIdx=0,quizScoreN=0,quizAnswered=false;
+function initQuiz(){
+  quizPool=shuffle(bankFor("quiz").map(it=>({bank:it})));
+  quizIdx=0; quizScoreN=0; quizAnswered=false;
+  $("#quizScore").textContent="0"; $("#quizTotal").textContent=quizPool.length;
+  $("#quizMsg").textContent=""; $("#quizNext").classList.add("hidden");
+  if(!quizPool.length){$("#quizQ").textContent=t("needCreatures");$("#quizOpts").innerHTML="";return}
+  nextQuiz();
+}
+function nextQuiz(){
+  const opts=$("#quizOpts"); opts.innerHTML=""; $("#quizMsg").textContent=""; $("#quizNext").classList.add("hidden"); quizAnswered=false;
+  if(quizIdx>=quizPool.length){
+    $("#quizQ").innerHTML=`🏆 ${quizScoreN}/${quizPool.length} · ${esc(t("quizDone"))}`;
+    $("#quizMsg").innerHTML=`<span class="celebrate">🎊🐾🎉</span>`; return;
+  }
+  const {c,i,bank}=quizPool[quizIdx]; let options=[];
+  if(bank){const bb=bankBuild(bank);$("#quizQ").innerHTML=bb.q;options=bb.options;}
+  else if(quizIdx%2===0){
+    $("#quizQ").textContent=lang==="zh"?`成语“${i.zh}”（${i.pinyin}）是什么意思？`:`Thành ngữ “${i.zh}” (${i.pinyin}) có nghĩa là gì?`;
+    const meaningOf=e=>{const m=lang==="zh"?(e.i.zhMeaning||e.i.vi):e.i.vi;return m||""};
+    const correctText=meaningOf({i});
+    const wrong=shuffle(quizPool.filter(e=>{const m=meaningOf(e);return m&&m!==correctText&&e.i.zh!==i.zh})).map(meaningOf).filter((v,ix,a)=>a.indexOf(v)===ix).slice(0,3);
+    options=shuffle([{text:correctText,ok:true},...wrong.map(text=>({text,ok:false}))]);
+  }else{
+    $("#quizQ").innerHTML=lang==="zh"?`成语“<span class="zh-text">${esc(i.zh)}</span>”与哪种动物有关？`:`Thành ngữ “<span class="zh-text">${esc(i.zh)}</span>” gắn với con vật nào?`;
+    const wrong=shuffle(creatures.filter(x=>x.id!==c.id)).slice(0,3);
+    options=shuffle([{text:lang==="zh"?c.nameZh:c.nameVi,ok:true},...wrong.map(x=>({text:lang==="zh"?x.nameZh:x.nameVi,ok:false}))]);
+  }
+  options.forEach(o=>{
+    const b=document.createElement("button"); b.type="button"; b.className="quiz-opt"; b.textContent=o.text; b.dataset.ok=o.ok?"1":"0";
+    b.onclick=()=>{
+      if(quizAnswered)return; quizAnswered=true;
+      const rightBtn=[...opts.children].find(x=>x.dataset.ok==="1");
+      if(rightBtn)rightBtn.classList.add("right");
+      if(o.ok){soundCorrect();quizScoreN++;$("#quizScore").textContent=quizScoreN;$("#quizMsg").innerHTML=`<span class="celebrate">🎉</span> ${esc(t("quizCorrect"))}`}
+      else{soundWrong();b.classList.add("wrong-opt");$("#quizMsg").textContent=t("quizWrong")}
+      $("#quizNext").classList.remove("hidden"); $("#quizNext").focus();
+    };
+    opts.appendChild(b);
+  });
+}
+$("#quizNext").onclick=()=>{quizIdx++;nextQuiz()};
+$("#quizRestart").onclick=initQuiz;
+
+/* Thesis info (About) — Admin-editable, localStorage */
+const THESIS_DEFAULT={title:"Nghiên cứu so sánh nội hàm văn hóa động vật hai nước Trung - Việt / 中越两国动物文化内涵的比较研究",student:"[Tên sinh viên thực hiện]",advisor:"[Tên giảng viên hướng dẫn]",faculty:"[Khoa / Trường Đại học]",year:"2026"};
+function loadThesis(){try{const r=JSON.parse(localStorage.getItem(LS_THESIS)); if(r&&r.title)return{...THESIS_DEFAULT,...r}}catch(e){} return{...THESIS_DEFAULT}}
+let thesis=loadThesis();
+function renderThesis(){
+  $("#thValTitle").textContent=thesis.title||""; $("#thValStudent").textContent=thesis.student||"";
+  $("#thValAdvisor").textContent=thesis.advisor||""; $("#thValFaculty").textContent=thesis.faculty||""; $("#thValYear").textContent=thesis.year||"";
+}
+function openAbout(){renderThesis();show("aboutModal")}
+$("#aboutBtnNav").onclick=openAbout;
+$("#aboutEditBtn").onclick=()=>{
+  $("#thTitleInput").value=thesis.title||""; $("#thStudentInput").value=thesis.student||"";
+  $("#thAdvisorInput").value=thesis.advisor||""; $("#thFacultyInput").value=thesis.faculty||""; $("#thYearInput").value=thesis.year||"";
+  show("thesisModal");
+};
+$("#thesisForm").onsubmit=e=>{
+  e.preventDefault();
+  thesis={title:$("#thTitleInput").value.trim(),student:$("#thStudentInput").value.trim(),advisor:$("#thAdvisorInput").value.trim(),faculty:$("#thFacultyInput").value.trim(),year:$("#thYearInput").value.trim()};
+  try{localStorage.setItem(LS_THESIS,JSON.stringify(thesis))}catch(err){alert(lang==="zh"?"存储空间不足":"Hết chỗ lưu trữ")}
+  sbUpsert("thesis",thesis);
+  renderThesis(); hide("thesisModal");
+};
+
+/* Site editor — Admin sửa mọi chữ hiển thị (VI/ZH overrides lưu localStorage) */
+const SITE_KEYS=[
+["landSub","Phụ đề Landing","着陆页副标题"],["landHint","Gợi ý dưới nút Landing","按钮下方提示"],["startVi","Nút Bắt đầu (tiếng Việt)","越南语开始按钮"],["startZh","Nút Bắt đầu (tiếng Trung)","中文开始按钮"],
+["subtitle","Phụ đề header","页眉副标题"],["heroTitle","Tiêu đề trang chính","主页标题"],["heroDesc","Mô tả trang chính","主页描述"],
+["tabMap","Tab Bản đồ","地图标签"],["tabEncy","Tab Thư viện","资料库标签"],["tabGames","Tab Trò chơi","游戏标签"],["mapTip","Ghi chú dưới bản đồ","地图下方提示"],
+["encyTitle","Tiêu đề Thư viện","资料库标题"],["encyDesc","Mô tả Thư viện","资料库描述"],["searchPh","Ô tìm kiếm (placeholder)","搜索框占位"],["encyEmpty","Thư viện trống","资料库空提示"],
+["gamesTitle","Tiêu đề khu Game","游戏区标题"],["gamesDesc","Mô tả khu Game","游戏区描述"],["quizTitle","Tiêu đề Trắc nghiệm","测验标题"],["quizDesc","Mô tả Trắc nghiệm","测验描述"],["nextQ","Nút Câu tiếp theo","下一题按钮"],
+["matchTitle","Tiêu đề Ghép cặp","配对标题"],["matchDesc","Mô tả Ghép cặp","配对描述"],["memoryTitle","Tiêu đề Lật thẻ","记忆游戏标题"],["memoryDesc","Mô tả Lật thẻ","记忆游戏描述"],
+["playAgain","Nút Chơi lại","再玩按钮"],["score","Nhãn Điểm","得分标签"],["moves","Nhãn Lượt lật","翻牌次数标签"],["viewDetail","Nút Xem chi tiết","查看详情按钮"],["backHome","Nút Trang chào mừng","欢迎页按钮"],["footer","Chân trang","页脚"],
+["aboutIntroTitle","About: tiêu đề mở đầu","介绍首段标题"],["aboutIntro","About: đoạn mở đầu","介绍首段"],["aboutGoalTitle","About: tiêu đề Mục tiêu","目标标题"],["aboutGoal","About: Mục tiêu","学术目标"],
+["aboutScopeTitle","About: tiêu đề Phạm vi","范围标题"],["aboutScope","About: Phạm vi","研究范围"],["aboutUseTitle","About: tiêu đề Cách dùng","使用指南标题"],
+["aboutUseMap","About: dòng Bản đồ","地图说明"],["aboutUseEncy","About: dòng Thư viện","资料库说明"],["aboutUseGames","About: dòng Game","游戏说明"],
+["culture","Modal chi tiết: Văn hóa","详情：文化"],["story","Modal chi tiết: Câu chuyện","详情：故事"],["idioms","Modal chi tiết: Thành ngữ","详情：成语"],["compare","Modal chi tiết: So sánh","详情：对比"],
+["chinaView","So sánh: Tại Trung Hoa","对比：中国观点"],["vietnamView","So sánh: Tại Việt Nam","对比：越南观点"],["similar","So sánh: Điểm giống","对比：相同点"],["different","So sánh: Điểm khác","对比：不同点"],
+["edit","Nút Chỉnh sửa","编辑按钮"],["remove","Nút Xóa","删除按钮"],["quizCorrect","Quiz: báo đúng","测验：答对提示"],["quizWrong","Quiz: báo sai","测验：答错提示"],["quizDone","Quiz: hoàn thành","测验：完成提示"],
+["confirmDelete","Hộp thoại: xác nhận xóa","确认删除提示"],["confirmReset","Hộp thoại: xác nhận reset","确认重置提示"],["matchWin","Ghép cặp: thắng","配对：胜利提示"],["memoryWin","Lật thẻ: thắng","记忆：胜利提示"],["needCreatures","Game: thiếu dữ liệu","游戏：数据不足提示"],["wrongPassword","Đăng nhập: sai mật khẩu","登录：密码错误提示"],
+["guessTitle","Game Đoán vật: tiêu đề","猜动物标题"],["guessDesc","Game Đoán vật: mô tả","猜动物描述"],["idiomMatchTitle","Game Nối thành ngữ: tiêu đề","成语连线标题"],["idiomMatchDesc","Game Nối thành ngữ: mô tả","成语连线描述"],
+["fillTitle","Game Điền chữ: tiêu đề","填字标题"],["fillDesc","Game Điền chữ: mô tả","填字描述"],["pinyinTitle","Game Pinyin: tiêu đề","拼音标题"],["pinyinDesc","Game Pinyin: mô tả","拼音描述"],
+["tfTitle","Game Đúng/Sai: tiêu đề","判断标题"],["tfDesc","Game Đúng/Sai: mô tả","判断描述"],["trueBtn","Nút Đúng","对按钮"],["falseBtn","Nút Sai","错按钮"],
+["qbBtn","Nút Quản lý câu hỏi","题库按钮"],["qbTitle","Quản lý câu hỏi: tiêu đề","题库标题"],["qbHint","Quản lý câu hỏi: ghi chú","题库说明"]];
+function openSiteEditor(){
+  $("#siteNameInput").value=siteData.name; $("#siteBadgeInput").value=siteData.badge; $("#siteAnimalsInput").value=siteData.animals;
+  $("#siteFields").innerHTML=SITE_KEYS.map(([k,lv,lz])=>`<div class="site-field"><b>${esc(lang==="zh"?lz:lv)}</b><span class="sf-lang">VI Tiếng Việt</span><textarea rows="2" data-sk="${k}" data-sl="vi" placeholder="${esc(I18N.vi[k]||"")}">${esc(siteData.vi[k]||"")}</textarea><span class="sf-lang">ZH 中文</span><textarea rows="2" class="zh-text" data-sk="${k}" data-sl="zh" placeholder="${esc(I18N.zh[k]||"")}">${esc(siteData.zh[k]||"")}</textarea></div>`).join("");
+  SITE_KEYS.forEach(([k])=>pairAutoTranslate(document.querySelector(`#siteFields textarea[data-sk="${k}"][data-sl="vi"]`),document.querySelector(`#siteFields textarea[data-sk="${k}"][data-sl="zh"]`),"vi","zh-CN"));
+  show("siteModal");
+}
+$("#siteEditBtn").onclick=openSiteEditor;
+$("#siteForm").onsubmit=e=>{
+  e.preventDefault();
+  const vi={},zh={};
+  $$("#siteFields textarea").forEach(txa=>{const v=txa.value.trim(); if(v)(txa.dataset.sl==="vi"?vi:zh)[txa.dataset.sk]=v});
+  siteData={name:$("#siteNameInput").value.trim()||SITE_DEFAULT.name,badge:$("#siteBadgeInput").value.trim()||SITE_DEFAULT.badge,animals:$("#siteAnimalsInput").value.trim()||SITE_DEFAULT.animals,vi,zh};
+  try{localStorage.setItem(LS_SITE,JSON.stringify(siteData))}catch(err){alert(lang==="zh"?"存储空间不足":"Hết chỗ lưu trữ")}
+  sbUpsert("site",siteData);
+  hide("siteModal"); applyLang(lang);
+};
+
+/* Games mới + thanh danh mục */
+function setScore(sid,tid,s,t){const a=document.getElementById(sid),b=document.getElementById(tid);if(a)a.textContent=s;if(b)b.textContent=t}
+function renderOpts(el,options,cb){el.innerHTML="";options.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="quiz-opt";b.textContent=o.text;b.dataset.ok=o.ok?"1":"0";b.onclick=()=>cb(o,b);el.appendChild(b)})}
+function markPicked(el,picked,ok){[...el.children].forEach(x=>{if(x.dataset.ok==="1")x.classList.add("right")});if(!ok)picked.classList.add("wrong-opt")}
+function seqGame(s,stage,makePool,build){return{s,stage,makePool,build,idx:0,score:0,pool:[]}}
+function seqNext(g){
+  const optsEl=$("#"+g.s+"Opts"),msgEl=$("#"+g.s+"Msg"),nextEl=$("#"+g.s+"Next"),qEl=$("#"+g.s+"Q");
+  msgEl.textContent="";nextEl.classList.add("hidden");optsEl.innerHTML="";
+  if(g.stage)$("#"+g.stage).innerHTML="";
+  if(g.idx>=g.pool.length){qEl.innerHTML=`🏆 ${g.score}/${g.pool.length}`;msgEl.innerHTML=`<span class="celebrate">🎊🐾🎉</span> ${esc(t("quizDone"))}`;return}
+  const r=g.build(g.pool[g.idx],g.idx);
+  qEl.innerHTML=r.q;
+  if(g.stage&&r.stage)$("#"+g.stage).innerHTML=r.stage;
+  setScore(g.s+"Score",g.s+"Total",g.score,g.pool.length);
+  renderOpts(optsEl,r.options,(o,b)=>{
+    markPicked(optsEl,b,o.ok);
+    if(o.ok){soundCorrect();g.score++;setScore(g.s+"Score",g.s+"Total",g.score,g.pool.length);msgEl.innerHTML=`<span class="celebrate">🎉</span> ${esc(t("quizCorrect"))}`}
+    else{soundWrong();msgEl.textContent=t("quizWrong")}
+    nextEl.classList.remove("hidden");
+  });
+}
+function seqInit(g){
+  g.pool=g.makePool();g.idx=0;g.score=0;
+  $("#"+g.s+"Next").onclick=()=>{g.idx++;seqNext(g)};
+  $("#"+g.s+"Restart").onclick=()=>seqInit(g);
+  if(!g.pool.length){$("#"+g.s+"Q").textContent=t("needCreatures");$("#"+g.s+"Opts").innerHTML="";setScore(g.s+"Score",g.s+"Total",0,0);return}
+  seqNext(g);
+}
+function nameOf(c){return lang==="zh"?c.nameZh:c.nameVi}
+function others4(list,cur){return shuffle(list.filter(x=>x!==cur)).slice(0,3)}
+function initGuess(){seqInit(seqBankGame("guess","guessStage",bankFor("guess")));return;/* tự sinh đã tắt: chỉ dùng ngân hàng câu hỏi */seqInit(seqGame("guess","guessStage",()=>shuffle(creatures),c=>{
+  const hint=(pick(c.culture)||"").slice(0,44);
+  return{stage:`<div class="marker-avatar" style="background:${esc(c.bg||"#ffe29a")}">${avatarHTML(c)}</div><p class="hint">${esc(c.pinyin||"")} · ${esc(hint)}…</p>`,
+    q:esc(t("guessQ")),
+    options:shuffle([{text:nameOf(c),ok:true},...others4(creatures,c).map(x=>({text:nameOf(x),ok:false}))])};
+}))}
+function initFill(){seqInit(seqBankGame("fill",null,bankFor("fill")));return;/* bank-only */seqInit(seqGame("fill",null,()=>shuffle(creatures.flatMap(c=>(c.idiomsZh||[]).map(i=>({c,i})))).filter(e=>e.i.zh.length>=3),e=>{
+  const zh=e.i.zh;let pos=1+Math.floor(Math.random()*(zh.length-1));if(pos>zh.length-1)pos=zh.length-1;
+  const masked=zh.slice(0,pos)+"□"+zh.slice(pos+1);
+  const pool=[...new Set(creatures.flatMap(x=>(x.idiomsZh||[]).flatMap(y=>[...y.zh])))].filter(ch=>ch!==zh[pos]);
+  return{q:(lang==="zh"?`缺少一个字的成语：`:`Thành ngữ còn thiếu một chữ:`)+` <span class="zh-text">${esc(masked)}</span> <span style="color:#b0698a">(${esc(e.i.pinyin||"")})</span>`,
+    options:shuffle([{text:zh[pos],ok:true},...shuffle(pool).slice(0,3).map(ch=>({text:ch,ok:false}))])};
+}))}
+function initPinyin(){seqInit(seqBankGame("pin","pinStage",bankFor("pinyin")));return;/* bank-only */seqInit(seqGame("pin","pinStage",()=>shuffle(creatures),c=>({
+  stage:`<div class="zh-big zh-text">${esc(c.nameZh)}</div>`,
+  q:esc(t("pinyinQ")),
+  options:shuffle([{text:c.pinyin||"",ok:true},...others4(creatures,c).map(x=>({text:x.pinyin||"",ok:false}))])
+})))}
+function initTF(){seqInit(seqBankGame("tf","tfStage",bankFor("tf")));return;/* bank-only */seqInit(seqGame("tf","tfStage",()=>shuffle(creatures),(c,idx)=>{
+  const isTrue=idx%2===0;
+  const other=creatures.find(x=>x.id!==c.id)||c;
+  const text=pick((isTrue?c:other).compare?.china)||"";
+  return{stage:`<div class="marker-avatar" style="background:${esc(c.bg||"#ffe29a")}">${avatarHTML(c)}</div><p class="hint" style="font-size:18px;color:#257a4a">${esc(nameOf(c))}</p>`,
+    q:`“${esc(text)}”<br><span class="hint">${esc(t("tfQ"))}</span>`,
+    options:shuffle([{text:t("trueBtn"),ok:isTrue},{text:t("falseBtn"),ok:!isTrue}])};
+}))}
+let idiomSel=null,idiomDone=0;
+function initIdiomMatch(){
+  const entries=creatures.flatMap(c=>(c.idiomsZh||[]).map(i=>({zh:i.zh,vi:i.vi||"",zhMeaning:i.zhMeaning||""}))).filter(e=>e.zh&&(e.vi||e.zhMeaning));
+  const zhCol=$("#idiomZhCol"),viCol=$("#idiomViCol");
+  zhCol.innerHTML="";viCol.innerHTML="";idiomSel=null;idiomDone=0;
+  setScore("idiomScore","idiomTotal",0,entries.length);$("#idiomMsg").textContent="";
+  if(entries.length<2){zhCol.innerHTML=`<p>${esc(t("needCreatures"))}</p>`;return}
+  entries.forEach((e,i)=>{
+    const b=document.createElement("button");b.type="button";b.className="match-btn zh-text";b.textContent=e.zh;b.dataset.k=i;
+    b.onclick=()=>{[...zhCol.children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");idiomSel=i};
+    zhCol.appendChild(b);
+  });
+  shuffle(entries.map((e,i)=>i)).forEach(i=>{
+    const b=document.createElement("button");b.type="button";b.className="match-btn";b.textContent=lang==="zh"?(entries[i].zhMeaning||entries[i].vi):entries[i].vi;b.dataset.k=i;
+    b.onclick=()=>{
+      if(idiomSel===null)return;
+      if(idiomSel===i){soundCorrect();b.classList.add("done");const zb=zhCol.querySelector(`[data-k="${i}"]`);if(zb){zb.classList.add("done");zb.classList.remove("selected")}idiomSel=null;idiomDone++;setScore("idiomScore","idiomTotal",idiomDone,entries.length);if(idiomDone===entries.length)$("#idiomMsg").textContent=t("matchWin")}
+      else{soundWrong();b.classList.add("wrong");setTimeout(()=>b.classList.remove("wrong"),400)}
+    };
+    viCol.appendChild(b);
+  });
+}
+$("#idiomRestart").onclick=initIdiomMatch;
+function showGame(name){
+  const F={quiz:initQuiz,match:initMatch,memory:initMemory,guess:initGuess,idiom:initIdiomMatch,fill:initFill,pinyin:initPinyin,tf:initTF};
+  if(!F[name])name="quiz";
+  $$(".game-menu-btn").forEach(b=>b.classList.toggle("active",b.dataset.game===name));
+  $$(".game-panel[data-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==name));
+  F[name]();
+}
+$$(".game-menu-btn").forEach(b=>b.onclick=()=>showGame(b.dataset.game));
+
+/* Tự dịch 2 chiều cho cặp ô VI/ZH (Google GTX, dự phòng MyMemory) */
+function chunkText(s){
+  const parts=s.match(/[^。！？.!?\n]+[。！？.!?]?/g)||[s];
+  const out=[];let cur="";
+  for(const p of parts){if((cur+p).length>400){if(cur)out.push(cur);cur=p}else cur+=p}
+  if(cur)out.push(cur);
+  return out;
+}
+async function translateChunk(text,from,to){
+  try{
+    const r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`);
+    if(!r.ok)throw new Error("gtx");
+    const j=await r.json();
+    return ((j&&j[0])||[]).map(x=>x[0]).join("");
+  }catch(e){
+    const r2=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+    const j2=await r2.json();
+    return (j2&&j2.responseData&&j2.responseData.translatedText)||"";
+  }
+}
+function pairAutoTranslate(a,b,la,lb){
+  if(!a||!b||a._pairWired)return;
+  a._pairWired=true;
+  let tokA=0,tokB=0,autoA="",autoB="",timerA=null,timerB=null,setting=false;
+  async function apply(src,dst,from,to,isA){
+    const text=src.value.trim();
+    if(text.length<2)return;
+    const my=isA?++tokA:++tokB;
+    let out="";
+    try{for(const ch of chunkText(text))out+=await translateChunk(ch,from,to)}catch(e){return}
+    if(!out||(isA?tokA:tokB)!==my)return;
+    const curAuto=isA?autoB:autoA;
+    if(dst.value.trim()&&dst.value!==curAuto)return;
+    setting=true;dst.value=out;dst.dispatchEvent(new Event("input",{bubbles:true}));setting=false;
+    if(isA)autoB=out;else autoA=out;
+  }
+  function wire(src,dst,from,to,isA){
+    const schedule=()=>{const t=setTimeout(()=>apply(src,dst,from,to,isA),650);if(isA){clearTimeout(timerA);timerA=t}else{clearTimeout(timerB);timerB=t}};
+    src.addEventListener("input",e=>{if(setting||e.isComposing)return;schedule()});
+    src.addEventListener("compositionend",()=>{if(!setting)schedule()});
+  }
+  wire(a,b,la,lb,true);
+  wire(b,a,lb,la,false);
+}
+
+pairAutoTranslate(document.getElementById("qbQVi"),document.getElementById("qbQZh"),"vi","zh-CN");
+[["fNameVi","fNameZh"],["fCultureVi","fCultureZh"],["fStoryVi","fStoryZh"],["fChinaVi","fChinaZh"],["fVietnamVi","fVietnamZh"],["fSameVi","fSameZh"],["fDiffVi","fDiffZh"]].forEach(p=>pairAutoTranslate(document.getElementById(p[0]),document.getElementById(p[1]),"vi","zh-CN"));
+
+/* Ngân hàng câu hỏi (Admin CRUD, localStorage) */
+function loadQB(){try{const a=JSON.parse(localStorage.getItem(LS_QB));if(Array.isArray(a))return a}catch(e){}return[]}
+let questions=loadQB();
+function persistQB(){try{localStorage.setItem(LS_QB,JSON.stringify(questions))}catch(e){alert(lang==="zh"?"存储空间不足":"Hết chỗ lưu trữ")}sbUpsert("questions",questions)}
+function bankFor(g){return questions.filter(q=>q.game===g)}
+function bankBuild(it){
+  const qq=lang==="zh"?(it.qZh||it.qVi):(it.qVi||it.qZh);
+  return{q:esc(qq||""),stage:it.stage?`<div style="font-size:84px;line-height:1.25">${esc(it.stage)}</div>`:"",options:shuffle((it.options||[]).map(o=>({text:lang==="zh"?(o.zh||o.vi):(o.vi||o.zh),ok:!!o.ok})))};
+}
+function seqBankGame(s,stageId,items){return seqGame(s,stageId,()=>shuffle(items),it=>bankBuild(it))}
+function buildDefaultQuestions(){
+  const out=[];let n=0;
+  const nid=()=>"q"+(++n).toString(36)+Date.now().toString(36);
+  const cyc=(arr,i)=>[arr[(i+1)%arr.length],arr[(i+2)%arr.length],arr[(i+3)%arr.length]];
+  creatures.forEach((c,i)=>{
+    out.push({id:nid(),game:"guess",qVi:"Đây là con vật nào?",qZh:"这是哪种动物？",stage:c.emoji||"",options:[{vi:c.nameVi,zh:c.nameZh,ok:true},...cyc(creatures,i).map(x=>({vi:x.nameVi,zh:x.nameZh,ok:false}))]});
+    out.push({id:nid(),game:"pinyin",qVi:"Cách đọc pinyin đúng là?",qZh:"正确拼音是？",stage:c.nameZh,options:[{vi:c.pinyin||"",zh:c.pinyin||"",ok:true},...cyc(creatures,i).map(x=>({vi:x.pinyin||"",zh:x.pinyin||"",ok:false}))]});
+    const nx=creatures[(i+1)%creatures.length];
+    out.push({id:nid(),game:"tf",qVi:`“${c.compare?.china?.vi||""}” — Nhận định này đúng hay sai?`,qZh:`“${c.compare?.china?.zh||""}” — 这个说法对还是错？`,stage:c.emoji||"",options:[{vi:"✓ Đúng",zh:"✓ 对",ok:true},{vi:"✗ Sai",zh:"✗ 错",ok:false}]});
+    out.push({id:nid(),game:"tf",qVi:`“${nx.compare?.china?.vi||""}” — Nhận định này đúng hay sai?`,qZh:`“${nx.compare?.china?.zh||""}” — 这个说法对还是错？`,stage:c.emoji||"",options:[{vi:"✓ Đúng",zh:"✓ 对",ok:false},{vi:"✗ Sai",zh:"✗ 错",ok:true}]});
+  });
+  const entries=creatures.flatMap(c=>(c.idiomsZh||[]).map(i=>({c,i})));
+  entries.forEach((e,ix)=>{
+    const others=cyc(entries,ix).filter(o=>o.i.zh!==e.i.zh);
+    out.push({id:nid(),game:"quiz",qVi:`Thành ngữ “${e.i.zh}” (${e.i.pinyin}) có nghĩa là gì?`,qZh:`成语“${e.i.zh}”（${e.i.pinyin}）是什么意思？`,stage:"",options:[{vi:e.i.vi||"",zh:e.i.zhMeaning||e.i.vi||"",ok:true},...others.slice(0,3).map(o=>({vi:o.i.vi||"",zh:o.i.zhMeaning||o.i.vi||"",ok:false}))]});
+    const zh=e.i.zh||"";
+    if(zh.length>=3){
+      const pos=1+(ix%(zh.length-1));
+      const masked=zh.slice(0,pos)+"□"+zh.slice(pos+1);
+      const charPool=[...new Set(entries.flatMap(o=>[...(o.i.zh||"")]))].filter(ch=>ch!==zh[pos]);
+      const fillOpts=[{vi:zh[pos],zh:zh[pos],ok:true},...charPool.filter((_,ci)=>ci%5===ix%5).slice(0,3).map(ch=>({vi:ch,zh:ch,ok:false}))];
+      while(fillOpts.length<4){const ch=charPool.find(x=>!fillOpts.some(o=>o.vi===x));if(!ch)break;fillOpts.push({vi:ch,zh:ch,ok:false})}
+      out.push({id:nid(),game:"fill",qVi:`Thành ngữ còn thiếu một chữ: ${masked} (${e.i.pinyin})`,qZh:`缺少一个字的成语：${masked}（${e.i.pinyin}）`,stage:"",options:fillOpts});
+    }
+  });
+  creatures.forEach((c,i)=>{
+    const first=(c.idiomsZh||[])[0];if(!first)return;
+    out.push({id:nid(),game:"quiz",qVi:`Thành ngữ “${first.zh}” gắn với con vật nào？`.replace("？","?"),qZh:`成语“${first.zh}”与哪种动物有关？`,stage:"",options:[{vi:c.nameVi,zh:c.nameZh,ok:true},...cyc(creatures,i).map(x=>({vi:x.nameVi,zh:x.nameZh,ok:false}))]});
+  });
+  return out;
+}
+function seedQBIfNeeded(){
+  if(localStorage.getItem(LS_QB)!==null)return;
+  questions=buildDefaultQuestions();persistQB();
+}
+seedQBIfNeeded();
+let qbEditingId=null;
+function qbGameName(g){return t({quiz:"menuQuiz",guess:"menuGuess",fill:"menuFill",pinyin:"menuPinyin",tf:"menuTF"}[g]||"menuQuiz")}
+function renderQBList(){
+  const f=$("#qbFilter").value;
+  const list=f==="all"?questions:questions.filter(q=>q.game===f);
+  const box=$("#qbList");box.innerHTML="";
+  if(!list.length){box.innerHTML=`<p class="hint">${esc(t("qbEmpty"))}</p>`;return}
+  list.forEach(it=>{
+    const q=lang==="zh"?(it.qZh||it.qVi):(it.qVi||it.qZh);
+    const row=document.createElement("div");row.className="qb-item";
+    row.innerHTML=`<span class="qb-badge">${esc(qbGameName(it.game))}</span><span class="qb-q" style="flex:1;min-width:170px">${esc(q||"—")}</span><span class="hint">${(it.options||[]).length} ✓</span>`;
+    const ed=document.createElement("button");ed.type="button";ed.className="btn btn-primary";ed.textContent="✏️ "+t("edit");
+    const del=document.createElement("button");del.type="button";del.className="btn btn-danger";del.textContent="🗑️ "+t("remove");
+    ed.onclick=()=>qbOpenForm(it);
+    del.onclick=()=>{if(!confirm(t("qbDeleteConfirm")))return;questions=questions.filter(x=>x.id!==it.id);persistQB();renderQBList()};
+    row.append(ed,del);box.appendChild(row);
+  });
+}
+function qbOptRow(o,checked){
+  o=o||{};
+  const row=document.createElement("div");row.className="qb-opt-row";
+  row.innerHTML=`<input type="radio" name="qbCorrect" ${checked?"checked":""} aria-label="✓"><input class="qb-opt-vi" placeholder="VI" value="${esc(o.vi||"")}"><input class="qb-opt-zh zh-text" placeholder="ZH" value="${esc(o.zh||"")}"><button type="button" class="btn btn-danger qb-opt-del">✕</button>`;
+  row.querySelector(".qb-opt-del").onclick=()=>{if(document.querySelectorAll(".qb-opt-row").length>2)row.remove()};
+  pairAutoTranslate(row.querySelector(".qb-opt-vi"),row.querySelector(".qb-opt-zh"),"vi","zh-CN");
+  return row;
+}
+function qbOpenForm(item){
+  qbEditingId=item?item.id:null;
+  $("#qbGame").value=item?item.game:"quiz";
+  if($("#qbFilter").value!=="all"&&!item)$("#qbGame").value=$("#qbFilter").value;
+  $("#qbQVi").value=item?item.qVi||"":"";
+  $("#qbQZh").value=item?item.qZh||"":"";
+  $("#qbStage").value=item?item.stage||"":"";
+  const box=$("#qbOptions");box.innerHTML="";
+  const opts=item&&item.options&&item.options.length?item.options:[{vi:"",zh:"",ok:true},{vi:"",zh:"",ok:false},{vi:"",zh:"",ok:false},{vi:"",zh:"",ok:false}];
+  const hasOk=opts.some(o=>o.ok);
+  opts.forEach((o,i)=>box.appendChild(qbOptRow(o,!!o.ok||(i===0&&!hasOk))));
+  $("#qbForm").classList.remove("hidden");
+  $("#qbForm").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("#qbBtn").onclick=()=>{renderQBList();$("#qbForm").classList.add("hidden");show("qbModal")};
+$("#qbFilter").onchange=renderQBList;
+$("#qbAddBtn").onclick=()=>qbOpenForm(null);
+$("#qbCancel").onclick=()=>$("#qbForm").classList.add("hidden");
+$("#qbOptAdd").onclick=()=>{if(document.querySelectorAll(".qb-opt-row").length<6)$("#qbOptions").appendChild(qbOptRow({},false))};
+$("#qbForm").onsubmit=e=>{
+  e.preventDefault();
+  const rows=[...document.querySelectorAll(".qb-opt-row")];
+  const opts=rows.map(r=>({vi:r.querySelector(".qb-opt-vi").value.trim(),zh:r.querySelector(".qb-opt-zh").value.trim(),ok:r.querySelector("input[type=radio]").checked})).filter(o=>o.vi||o.zh);
+  if(opts.length<2)return;
+  if(!opts.some(o=>o.ok))opts[0].ok=true;
+  const item={id:qbEditingId||"q"+Date.now().toString(36),game:$("#qbGame").value,qVi:$("#qbQVi").value.trim(),qZh:$("#qbQZh").value.trim(),stage:$("#qbStage").value.trim(),options:opts};
+  if(qbEditingId){const ix=questions.findIndex(q=>q.id===qbEditingId);if(ix>=0)questions[ix]=item}
+  else questions.push(item);
+  persistQB();renderQBList();$("#qbForm").classList.add("hidden");
+  if(!$("#view-games").classList.contains("hidden"))showGame(document.querySelector(".game-menu-btn.active")?.dataset.game||"quiz");
+};
+
+/* Âm thanh game (WebAudio, không cần file nhạc) */
+let soundOn=localStorage.getItem("wanvutho_sound_v1")!=="0";
+let audioCtx=null;
+function ac(){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tone(freq,start,dur,type,gain){
+  try{
+    const ctx=ac(),o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+start;
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain||.14,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+.05);
+  }catch(e){}
+}
+function soundCorrect(){if(!soundOn)return;tone(880,0,.18,"sine",.13);tone(1174.66,.07,.2,"sine",.13);tone(1567.98,.14,.34,"triangle",.11)}
+function soundWrong(){if(!soundOn)return;tone(329.63,0,.16,"sine",.10);tone(233.08,.12,.28,"sine",.10)}
+function soundFlip(){if(!soundOn)return;tone(1318.5,0,.06,"sine",.04)}
+function updateSoundBtn(){
+  const btn=$("#soundToggle");if(!btn)return;
+  btn.firstChild.textContent=soundOn?"🔊 ":"🔇 ";
+  btn.querySelector("span").textContent=t(soundOn?"soundOn":"soundOff");
+}
+$("#soundToggle").onclick=()=>{
+  soundOn=!soundOn;
+  try{localStorage.setItem("wanvutho_sound_v1",soundOn?"1":"0")}catch(e){}
+  updateSoundBtn();
+  if(soundOn)soundCorrect();
+};
+updateSoundBtn();
+
+/* Admin sửa nội dung Giới thiệu (lưu vào siteData như trình sửa nội dung trang) */
+const ABOUT_KEYS=["aboutIntroTitle","aboutIntro","aboutGoalTitle","aboutGoal","aboutScopeTitle","aboutScope","aboutUseTitle","aboutUseMap","aboutUseEncy","aboutUseGames"];
+function openAboutEditor(){
+  const box=$("#aboutFields");box.innerHTML="";
+  ABOUT_KEYS.forEach(k=>{
+    const meta=SITE_KEYS.find(x=>x[0]===k);
+    const label=meta?(lang==="zh"?meta[2]:meta[1]):k;
+    const rows=k.includes("Title")?1:3;
+    const div=document.createElement("div");div.className="site-field";
+    div.innerHTML=`<b>${esc(label)}</b><span class="sf-lang">VI Tiếng Việt</span><textarea rows="${rows}" data-abk="${k}" data-absl="vi" placeholder="${esc(I18N.vi[k]||"")}">${esc(siteData.vi[k]||"")}</textarea><span class="sf-lang">ZH 中文</span><textarea rows="${rows}" class="zh-text" data-abk="${k}" data-absl="zh" placeholder="${esc(I18N.zh[k]||"")}">${esc(siteData.zh[k]||"")}</textarea>`;
+    box.appendChild(div);
+    pairAutoTranslate(div.querySelector('[data-absl="vi"]'),div.querySelector('[data-absl="zh"]'),"vi","zh-CN");
+  });
+  show("aboutEditModal");
+}
+$("#aboutTextEditBtn").onclick=openAboutEditor;
+$("#aboutEditForm").onsubmit=e=>{
+  e.preventDefault();
+  ABOUT_KEYS.forEach(k=>{
+    const vi=document.querySelector(`#aboutFields textarea[data-abk="${k}"][data-absl="vi"]`);
+    const zh=document.querySelector(`#aboutFields textarea[data-abk="${k}"][data-absl="zh"]`);
+    if(vi){const v=vi.value.trim();if(v)siteData.vi[k]=v;else delete siteData.vi[k]}
+    if(zh){const v=zh.value.trim();if(v)siteData.zh[k]=v;else delete siteData.zh[k]}
+  });
+  try{localStorage.setItem(LS_SITE,JSON.stringify(siteData))}catch(err){alert(lang==="zh"?"存储空间不足":"Hết chỗ lưu trữ")}
+  sbUpsert("site",siteData);
+  hide("aboutEditModal");applyLang(lang);
+};
+
+/* Init */
+if(sbEnabled()&&!sbToken){isAdmin=false;sessionStorage.removeItem("wanvutho_admin")}
+applyMapBg(); updateAdminUI(); applyLang(lang); renderThesis(); sbInitLoad();
+</script>
+</body>
+</html>
