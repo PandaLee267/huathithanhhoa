@@ -173,7 +173,7 @@ input[type=range]{accent-color:#e75480;padding:0;border:0}
 .ency-card .marker-avatar{margin:auto}
 .ency-card h3{margin:10px 0 2px;font-size:21px}
 .ency-card .py{color:#b0698a;font-style:italic}
-.ency-card p{color:#6d5c4d;font-size:15px;line-height:1.5;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ency-card p{color:#6d5c4d;font-size:15px;line-height:1.5;margin:8px 0 12px;display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #searchInput{max-width:520px;margin:14px auto 0;display:block;border-radius:999px;text-align:center;font-size:17px}
 .ency-admin{position:absolute;top:10px;right:10px;display:none;gap:4px}
 body.is-admin .ency-admin{display:flex}
@@ -205,6 +205,28 @@ body.is-admin .ency-admin{display:flex}
 .site-field .sf-lang{font-size:13px;font-weight:800;color:#b0698a;margin-top:8px;display:block}
 /* Chống mồ côi chữ: chia dòng đều nhau cho đoạn chữ căn giữa */
 .land-sub,.land-desc,.hero p{text-wrap:balance}
+/* ===== Nâng cấp game: chữ lớn dễ đọc + marker lớn khi hover/chạm ===== */
+main{font-size:18.5px}
+.hero h1{font-size:clamp(27px,4.4vw,44px)}
+.hero p{font-size:20px}
+.game-tab{font-size:19px;padding:13px 24px}
+.game-desc{font-size:19px}
+.quiz-q{font-size:24px;line-height:1.55}
+.quiz-opt,.match-btn{font-size:20px;padding:16px;min-height:56px}
+.game-msg{font-size:21px}
+.btn{font-size:18px;padding:12px 22px;min-height:48px}
+.score-pill{font-size:18px;padding:9px 18px}
+.game-menu-btn{font-size:19px;padding:15px 18px;min-height:56px}
+.modal p{font-size:19px}
+.idiom{font-size:18px}
+.marker{transition:transform .25s ease}
+.marker-avatar{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.marker:hover{z-index:20}
+.marker:hover .marker-avatar{transform:scale(1.65);box-shadow:0 14px 28px rgba(0,0,0,.28),0 0 0 4px var(--pink);animation:none}
+.marker:hover .marker-label{transform:scale(1.18)}
+.marker-label{transition:transform .25s}
+.marker.big .marker-avatar{transform:scale(1.65);box-shadow:0 14px 28px rgba(0,0,0,.28),0 0 0 4px var(--pink)}
+@media(max-width:640px){.quiz-q{font-size:21px}.quiz-opt,.match-btn{font-size:18px}.game-desc{font-size:18px}.modal p{font-size:18px}}
 /* Ngân hàng câu hỏi Admin */
 select{width:100%;padding:10px 12px;border:2px solid #f3c6d9;border-radius:14px;font-size:16px;background:#fff;margin-top:4px;color:var(--ink)}
 .qb-item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid #ffe3ef;border-radius:16px;padding:10px 12px;margin:8px 0}
@@ -231,6 +253,50 @@ body.lang-vi #dNameZh,body.lang-zh #dNameVi{display:none}
 .guess-stage .marker-avatar img{width:100%;height:100%;object-fit:cover}
 .guess-stage .zh-big{font-size:56px;font-weight:900;color:#d14d7e;line-height:1.25}
 .guess-stage .hint{margin-top:6px}
+/* ===== Thám hiểm / Con giáp / Cho thú ăn ===== */
+.adv-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0;font-size:15px;font-weight:800}
+.adv-badges span{background:#fff;border:2px solid #ffe3ef;border-radius:999px;padding:5px 12px}
+.adv-badges span.locked{opacity:.45;filter:grayscale(1)}
+.adv-zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.adv-zone{border-radius:22px;border:4px solid #fff;padding:14px;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.adv-zone.locked{opacity:.65;filter:grayscale(.6)}
+.adv-zone h4{margin:.1em 0 .5em;font-size:19px}
+.adv-animals{display:flex;flex-wrap:wrap;gap:10px}
+.adv-animal{width:74px;text-align:center;background:none;border:0;padding:4px;border-radius:16px;transition:.2s}
+.adv-animal:hover{transform:scale(1.12)}
+.adv-animal .emoji{font-size:44px;display:block;line-height:1.2}
+.adv-animal .nm{font-size:14px;font-weight:800;display:block}
+.adv-animal.sleep .emoji{filter:grayscale(1);opacity:.55}
+.adv-animal .badge-ic{font-size:15px}
+.zodiac-circles{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:10px auto}
+.z-circle{position:relative;width:min(320px,44vw);aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle,#fff 0 26%,#fff8ec 27% 100%);border:4px solid #ffd6f2;box-shadow:inset 0 0 0 6px #fff,0 8px 20px rgba(214,90,132,.15)}
+.z-slot{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px dashed #f3a8c8;display:grid;place-items:center;font-weight:800;font-size:clamp(12px,2.2vw,17px);color:#b23a6b;transition:.2s}
+.z-slot.filled{border-style:solid;background:#eafff3;color:#14532d}
+.z-slot.drag-over{background:#ffeef6;transform:translate(-50%,-50%) scale(1.15)}
+.z-slot.diff-click{cursor:pointer}
+.z-slot.diff-click:hover{background:#fff3cd}
+.z-slot.diff-found{background:linear-gradient(135deg,#ffe29a,#ffb7d5);border-color:#ff8fbc;color:#7a3b12;box-shadow:0 0 0 4px #ffeef6,0 6px 14px rgba(214,90,132,.35)}
+.z-tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;min-height:64px}
+.z-card{background:linear-gradient(135deg,#ffeef6,#eafff3);border:3px solid #fff;border-radius:16px;padding:10px 14px;font-size:19px;font-weight:800;box-shadow:0 4px 0 #f3a8c8;cursor:grab;touch-action:none;user-select:none}
+.z-card.selected{outline:4px solid #ffd93d;background:#fff3cd}
+.drag-ghost{position:fixed;z-index:300;pointer-events:none;opacity:.92;transform:translate(-50%,-50%) rotate(-4deg) scale(1.1)}
+.z-diff-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.feed-animals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px}
+.feed-animal{background:rgba(255,255,255,.9);border:4px solid #ffeef6;border-radius:22px;padding:14px 10px 12px;text-align:center;min-height:190px}
+.feed-animal.drop-ok{border-color:#8fe3b0;background:#eafff3}
+.feed-animal .femoji{font-size:72px;display:block;line-height:1.2}
+.feed-animal.hungry .femoji{animation:feedHungry 1s ease-in-out infinite}
+.feed-animal.dropping .femoji{animation:feedEat .5s ease-in-out 3}
+.feed-animal.happy .femoji{animation:feedHappy .7s ease-in-out infinite}
+.feed-animal.sad .femoji{animation:feedShake .45s ease-in-out 2}
+@keyframes feedHungry{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.08)}}
+@keyframes feedEat{0%,100%{transform:scale(1)}50%{transform:scale(.82) translateY(6px)}}
+@keyframes feedHappy{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg) scale(1.1)}}
+@keyframes feedShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px) rotate(-5deg)}75%{transform:translateX(9px) rotate(5deg)}}
+.feed-head{background:#fff8ec;border:2px dashed #f3a8c8;border-radius:14px;padding:9px 10px;margin-top:6px;font-size:19px;font-weight:800;min-height:52px;display:grid;place-items:center}
+.feed-bubble{background:#fff;border:2px solid #b8ecff;border-radius:14px;padding:8px 10px;margin-top:8px;font-size:16px;min-height:64px;display:grid;place-items:center}
+.feed-card{border-radius:16px;padding:12px 16px;font-size:21px;min-width:92px}
+@media(max-width:640px){.zodiac-circles{grid-template-columns:1fr}.z-circle{width:min(300px,80vw)}}
 @media(max-width:760px){.games-layout{grid-template-columns:1fr}.game-menu{flex-direction:row;overflow-x:auto;position:static;padding-bottom:6px}.game-menu-btn{white-space:nowrap;text-align:center}.game-menu-btn:hover{transform:translateY(2px)}}
 /* Hiệu ứng chuyển cảnh khi bắt đầu khám phá */
 .land-inner{transition:transform .65s ease,filter .65s ease,opacity .65s ease}
@@ -376,6 +442,7 @@ body.just-entered .marker{animation:markerIn .55s cubic-bezier(.34,1.56,.64,1) b
       <button id="mapBgBtn" class="btn" type="button">🖼️ <span data-i18n="changeMapBg">Đổi ảnh nền bản đồ</span></button>
       <button id="siteEditBtn" class="btn" type="button">✏️ <span data-i18n="editSite">Sửa nội dung trang</span></button>
       <button id="qbBtn" class="btn" type="button">🎮 <span data-i18n="qbBtn">Quản lý câu hỏi game</span></button>
+      <button id="gamePackBtn" class="btn" type="button">🗺️ <span data-i18n="gamePackBtn">Quản lý game mới</span></button>
       <button id="resetBtn" class="btn btn-danger" type="button">↺ <span data-i18n="resetData">Đặt lại dữ liệu gốc</span></button>
     </div>
     <div id="pickHint" class="pick-hint hidden" data-i18n="pickHint">👆 Nhấn vào vị trí trên bản đồ để đặt sinh vật mới…</div>
@@ -419,12 +486,11 @@ body.just-entered .marker{animation:markerIn .55s cubic-bezier(.34,1.56,.64,1) b
       <aside class="game-menu" id="gameMenu">
         <button class="game-menu-btn active" type="button" data-game="quiz">❓ <span data-i18n="menuQuiz">Trắc nghiệm thành ngữ</span></button>
         <button class="game-menu-btn" type="button" data-game="match">🎮 <span data-i18n="menuMatch">Ghép cặp tên</span></button>
-        <button class="game-menu-btn" type="button" data-game="guess">🦄 <span data-i18n="menuGuess">Đoán vật</span></button>
         <button class="game-menu-btn" type="button" data-game="idiom">🪭 <span data-i18n="menuIdiom">Nối thành ngữ</span></button>
-        <button class="game-menu-btn" type="button" data-game="fill">✏️ <span data-i18n="menuFill">Điền chữ thiếu</span></button>
-        <button class="game-menu-btn" type="button" data-game="pinyin">🔤 <span data-i18n="menuPinyin">Đoán pinyin</span></button>
-        <button class="game-menu-btn" type="button" data-game="tf">⚖️ <span data-i18n="menuTF">Đúng hay sai</span></button>
         <button class="game-menu-btn" type="button" data-game="memory">🧠 <span data-i18n="menuMemory">Lật thẻ trí nhớ</span></button>
+        <button class="game-menu-btn" type="button" data-game="adventure">🗺️ <span data-i18n="menuAdventure">Thám hiểm bản đồ</span></button>
+        <button class="game-menu-btn" type="button" data-game="zodiac">🐲 <span data-i18n="menuZodiac">12 con giáp</span></button>
+        <button class="game-menu-btn" type="button" data-game="feed">🍎 <span data-i18n="menuFeed">Cho thú ăn</span></button>
       </aside>
       <div class="game-panels">
 
@@ -467,6 +533,94 @@ body.just-entered .marker{animation:markerIn .55s cubic-bezier(.34,1.56,.64,1) b
     <div id="memoryGrid" class="memory-grid"></div>
     <p id="memoryMsg" class="game-msg"></p>
     <button id="memoryRestart" class="btn btn-primary" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+    </div>
+
+    <div class="game-panel hidden adv-panel" data-panel="adventure">
+      <div class="game-head">
+        <h2 data-i18n="advTitle">🗺️ THÁM HIỂM BẢN ĐỒ – 探索动物岛</h2>
+        <span class="score-pill" id="advProgress">0/0</span>
+      </div>
+      <p class="game-desc" data-i18n="advDesc">Thám hiểm hòn đảo, giải cứu các loài vật qua thử thách thành ngữ và văn hóa.</p>
+      <div id="advBadges" class="adv-badges"></div>
+      <div id="advZones" class="adv-zones"></div>
+      <div id="advStage" class="hidden">
+        <p id="advQ" class="quiz-q"></p>
+        <div id="advStageEmoji" style="text-align:center;font-size:88px;line-height:1.25"></div>
+        <div id="advOpts" class="quiz-opts"></div>
+        <p id="advMsg" class="game-msg"></p>
+        <p id="advExplain" class="hint" style="text-align:center;font-size:18px"></p>
+        <div class="quiz-actions">
+          <button id="advNext" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button>
+          <button id="advBack" class="btn" type="button">🗺️ <span data-i18n="advBack">Về đảo</span></button>
+        </div>
+      </div>
+      <div class="quiz-actions">
+        <button id="advNotebookBtn" class="btn" type="button">📓 <span data-i18n="notebook">Sổ tay kiến thức</span></button>
+        <button id="advRestart" class="btn btn-primary" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+      <div id="advNotebook" class="hidden"></div>
+    </div>
+
+    <div class="game-panel hidden" data-panel="zodiac">
+      <div class="game-head">
+        <h2 data-i18n="zodiacTitle">🐲 12 CON GIÁP ĐỐI CHIẾU – 中越生肖大比拼</h2>
+        <span class="score-pill" id="zodiacStagePill">1/3</span>
+      </div>
+      <p class="game-desc" data-i18n="zodiacDesc">Xếp vòng con giáp, tìm điểm khác biệt và trả lời nhanh.</p>
+      <div class="quiz-actions" style="margin-bottom:12px">
+        <button class="btn zodiac-stage-btn btn-primary" type="button" data-zstage="1">1️⃣ <span data-i18n="zStage1">Xếp vòng</span></button>
+        <button class="btn zodiac-stage-btn" type="button" data-zstage="2">2️⃣ <span data-i18n="zStage2">Điểm khác biệt</span></button>
+        <button class="btn zodiac-stage-btn" type="button" data-zstage="3">3️⃣ <span data-i18n="zStage3">Trả lời nhanh</span></button>
+        <button id="zodiacRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+      <div id="zodiacStage1">
+        <p id="zMsg1" class="game-msg"></p>
+        <div class="zodiac-circles">
+          <div><h3 style="text-align:center;color:#d14d7e">🇨🇳 <span data-i18n="zChina">Trung Quốc</span></h3><div id="zCircleCN" class="z-circle"></div></div>
+          <div><h3 style="text-align:center;color:#257a4a">🇻🇳 <span data-i18n="zVietnam">Việt Nam</span></h3><div id="zCircleVN" class="z-circle"></div></div>
+        </div>
+        <p class="hint" style="text-align:center" data-i18n="zHint1">Kéo thẻ vào vòng tròn, hoặc chạm chọn thẻ rồi chạm vào vị trí.</p>
+        <div id="zTray" class="z-tray"></div>
+      </div>
+      <div id="zodiacStage2" class="hidden">
+        <p class="game-desc" data-i18n="zHint2">Bấm vào ô mà bạn cho là khác biệt giữa Trung Quốc và Việt Nam.</p>
+        <div id="zDiffGrid" class="z-diff-grid"></div>
+        <p id="zMsg2" class="game-msg"></p>
+        <div id="zExplain" class="hint" style="font-size:17px;line-height:1.6"></div>
+      </div>
+      <div id="zodiacStage3" class="hidden">
+        <p id="zQ3" class="quiz-q"></p>
+        <div id="zOpts3" class="quiz-opts"></div>
+        <p id="zMsg3" class="game-msg"></p>
+        <div class="quiz-actions"><button id="zNext3" class="btn btn-primary hidden" type="button">➡️ <span data-i18n="nextQ">Câu tiếp theo</span></button></div>
+      </div>
+      <div id="zodiacBirth" style="margin-top:18px;background:#fff8ec;border-radius:18px;padding:14px 16px">
+        <h4 style="margin:.2em 0;color:#257a4a">🎂 <span data-i18n="zBirthTitle">Xem con giáp theo năm sinh</span></h4>
+        <div class="form-row" style="grid-template-columns:1fr auto;align-items:end;gap:10px">
+          <label><span data-i18n="zBirthLabel">Ngày sinh</span><input id="zBirthInput" type="date"></label>
+          <button id="zBirthBtn" class="btn btn-primary" type="button">🔍 <span data-i18n="zCheck">Tra cứu</span></button>
+        </div>
+        <p id="zBirthResult" class="hint" style="font-size:18px"></p>
+      </div>
+      <p id="zodiacMsg" class="game-msg"></p>
+    </div>
+
+    <div class="game-panel hidden" data-panel="feed">
+      <div class="game-head">
+        <h2 data-i18n="feedTitle">🍎 CHO THÚ ĂN – 喂小动物</h2>
+        <span class="score-pill"><span data-i18n="score">Điểm</span>: <b id="feedScore">0</b> · <span id="feedProgress">0/9</span></span>
+      </div>
+      <p class="game-desc" data-i18n="feedDesc">Kéo nửa sau thành ngữ cho đúng con vật đang há miệng chờ.</p>
+      <div class="quiz-actions" style="margin-bottom:12px">
+        <button class="btn feed-lang-btn" type="button" data-flang="zh">中文</button>
+        <button class="btn feed-lang-btn btn-primary" type="button" data-flang="vi">Tiếng Việt</button>
+        <button id="feedStart" class="btn btn-primary" type="button">▶ <span data-i18n="feedStart">Bắt đầu</span></button>
+        <button id="feedRestart" class="btn" type="button">↺ <span data-i18n="playAgain">Chơi lại</span></button>
+      </div>
+      <div id="feedAnimals" class="feed-animals"></div>
+      <div id="feedTray" class="z-tray"></div>
+      <p id="feedMsg" class="game-msg"></p>
+      <div id="feedSummary" class="hidden" style="background:#fff8ec;border-radius:18px;padding:14px 16px"></div>
     </div>
 
     <div class="game-panel hidden" data-panel="guess">
@@ -662,6 +816,33 @@ body.just-entered .marker{animation:markerIn .55s cubic-bezier(.34,1.56,.64,1) b
   </form>
 </div>
 
+<!-- GAME PACK ADMIN -->
+<div id="gamePackModal" class="overlay hidden">
+  <div class="modal modal-form">
+    <button class="close-btn" data-close="gamePackModal" type="button">×</button>
+    <h3>🗺️ <span data-i18n="gamePackTitle">Quản lý game mới &amp; Lật thẻ</span></h3>
+    <p class="hint" data-i18n="gamePackHint">Quản lý khu vực/con vật/thử thách Thám hiểm, điểm khác biệt con giáp, bộ câu hỏi Cho thú ăn và bộ thẻ Lật thẻ. Lưu thay đổi sẽ đồng bộ lên Supabase.</p>
+    <label><span data-i18n="gpTab">Mục quản lý</span>
+      <select id="gpTab">
+        <option value="memory">🧠 Lật thẻ trí nhớ</option>
+        <option value="adventureAnimals">🗺️ Con vật Thám hiểm</option>
+        <option value="adventureZones">🌿 Khu vực đảo</option>
+        <option value="adventureChallenges">⚔️ Thử thách con vật</option>
+        <option value="zodiacDiffs">🐲 Điểm khác biệt con giáp</option>
+        <option value="feedSets">🍎 Cho thú ăn</option>
+      </select>
+    </label>
+    <div id="gpList"></div>
+    <form id="gpForm" class="hidden">
+      <div id="gpFields"></div>
+      <div class="form-actions">
+        <button id="gpCancel" class="btn" type="button"><span data-i18n="cancel">Hủy</span></button>
+        <button class="btn btn-primary" type="submit">💾 <span data-i18n="save">Lưu thay đổi</span></button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- SITE EDITOR (Admin sửa mọi nội dung) -->
 <div id="siteModal" class="overlay hidden">
   <form id="siteForm" class="modal modal-form">
@@ -811,7 +992,7 @@ function sbUpsert(key,value){
 }
 function sbUpsertAll(){
   if(!sbEnabled())return;
-  sbUpsert("creatures",creatures);sbUpsert("questions",questions);sbUpsert("thesis",thesis);sbUpsert("site",siteData);sbUpsert("mapbg",localStorage.getItem(LS_BG)||"");
+  sbUpsert("creatures",creatures);sbUpsert("questions",questions);sbUpsert("thesis",thesis);sbUpsert("site",siteData);sbUpsert("gamepack",gamePack);sbUpsert("mapbg",localStorage.getItem(LS_BG)||"");
 }
 async function sbLoadAll(){
   const r=await fetch(`${SUPABASE_URL}/rest/v1/site_data?select=key,value`,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${sbToken||SUPABASE_ANON_KEY}`}});
@@ -835,6 +1016,7 @@ async function sbInitLoad(){
       else if(r.key==="questions"&&Array.isArray(r.value)){questions=r.value;try{localStorage.setItem(LS_QB,JSON.stringify(questions))}catch(e){}}
       else if(r.key==="mapbg"){try{localStorage.setItem(LS_BG,typeof r.value==="string"?r.value:"")}catch(e){}}
       else if(r.key==="thesis"&&r.value&&r.value.title){thesis={...THESIS_DEFAULT,...r.value};try{localStorage.setItem(LS_THESIS,JSON.stringify(thesis))}catch(e){}}
+      else if(r.key==="gamepack"&&r.value&&r.value.adventure){gamePack=r.value;try{localStorage.setItem(LS_GAME,JSON.stringify(gamePack))}catch(e){}}
       else if(r.key==="site"&&r.value&&r.value.name){siteData={name:r.value.name||SITE_DEFAULT.name,badge:r.value.badge||SITE_DEFAULT.badge,animals:r.value.animals||SITE_DEFAULT.animals,vi:r.value.vi||{},zh:r.value.zh||{}};try{localStorage.setItem(LS_SITE,JSON.stringify(siteData))}catch(e){}}
     });
     applyMapBg();renderThesis();applyLang(lang);
@@ -901,8 +1083,8 @@ const SEED=[
 ];
 
 const I18N={
-vi:{subtitle:"Vạn Vật Hội Ngữ · Gặp gỡ muôn loài",heroTitle:"Khám phá sinh vật qua văn hóa Trung – Việt",heroDesc:"Chạm vào các người bạn trên bản đồ để nghe chuyện kể, học thành ngữ và so sánh hình tượng của loài vật ở hai nền văn hóa.",tabMap:"Bản đồ sinh vật",tabMatch:"Ghép cặp Trung – Việt",tabMemory:"Lật thẻ trí nhớ",adminMode:"Chế độ Admin",addCreature:"Thêm sinh vật mới",changeMapBg:"Đổi ảnh nền bản đồ",resetData:"Đặt lại dữ liệu gốc",pickHint:"👆 Nhấn vào vị trí trên bản đồ để đặt sinh vật mới…",mapTip:"Di chuột để sinh vật nhún nhảy · Nhấn vào sinh vật để xem chi tiết",matchTitle:"🎮 Ghép cặp tên Trung – Việt",score:"Điểm",matchDesc:"Chọn một tên tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.",playAgain:"Chơi lại",memoryTitle:"🧠 Lật thẻ trí nhớ",moves:"Lượt lật",memoryDesc:"Lật hai thẻ giống nhau về cùng một loài sinh vật.",footer:"Học ngôn ngữ qua muôn loài sinh vật",landSub:"Nghiên cứu so sánh nội hàm văn hóa động vật Trung - Việt",landDesc:"Nghiên cứu so sánh nội hàm văn hóa của các loài động vật trong văn hóa Trung Quốc và Việt Nam",startExplore:"🚀 Bắt đầu khám phá / 开始探索",startVi:"Bắt đầu khám phá",startZh:"开始探索",landHint:"Hứa Thị Thanh Hoa - Cute Đáng Yêu Số 1 Thế Giới",backHome:"Trang chào mừng",tabEncy:"Thư viện tra cứu",tabGames:"Trò chơi ôn tập",encyTitle:"📚 Thư viện · Tra cứu sinh vật",encyDesc:"Tìm nhanh theo tên tiếng Việt, tiếng Trung hoặc pinyin, rồi nhấn vào thẻ để xem chi tiết.",encyEmpty:"Không tìm thấy sinh vật nào phù hợp 🐾",searchPh:"🔍 Tìm: Rồng / lóng…",gamesTitle:"🎮 Khu trò chơi ôn tập",gamesDesc:"Chọn một trò trong thanh danh mục bên trái và ôn tập qua 8 trò chơi dễ thương.",quizTitle:"❓ Trắc nghiệm nhanh: Đoán thành ngữ",quizDesc:"Đọc câu hỏi rồi chọn đáp án đúng. Trả lời đúng sẽ có 🎉 chúc mừng!",nextQ:"Câu tiếp theo",quizCorrect:"🎉 Đúng rồi! Bạn giỏi quá!",quizWrong:"Chưa đúng rồi, xem đáp án đúng nhé 💪",quizDone:"🏆 Hoàn thành trắc nghiệm! Bấm Chơi lại để thử tiếp.",viewDetail:"Xem chi tiết",menuQuiz:"Trắc nghiệm thành ngữ",menuMatch:"Ghép cặp tên",menuMemory:"Lật thẻ trí nhớ",menuGuess:"Đoán vật",menuIdiom:"Nối thành ngữ",menuFill:"Điền chữ thiếu",menuPinyin:"Đoán pinyin",menuTF:"Đúng hay sai",guessTitle:"🦄 Đoán vật qua hình ảnh",guessDesc:"Nhìn avatar và gợi ý, đoán đúng tên loài vật.",guessQ:"Đây là con vật nào?",idiomMatchTitle:"🪭 Nối thành ngữ Trung – Việt",idiomMatchDesc:"Chọn một thành ngữ tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.",fillTitle:"✏️ Điền chữ còn thiếu",fillDesc:"Đoán chữ còn thiếu trong thành ngữ tiếng Trung.",pinyinTitle:"🔤 Đoán pinyin",pinyinDesc:"Chọn cách đọc pinyin đúng của tên loài vật.",pinyinQ:"Cách đọc pinyin đúng là?",tfTitle:"⚖️ Đúng hay sai?",tfDesc:"Đọc nhận định về loài vật sau khi xem tên, phán đoán đúng hay sai.",tfQ:"Nhận định này đúng hay sai?",trueBtn:"✓ Đúng",falseBtn:"✗ Sai",soundOn:"Âm thanh: Bật",soundOff:"Âm thanh: Tắt",qbBtn:"Quản lý câu hỏi game",qbTitle:"Quản lý câu hỏi trò chơi",qbHint:"Toàn bộ câu hỏi trò chơi nằm tại đây và do Admin quản lý. Thêm, sửa hoặc xóa tùy ý — game chỉ chơi các câu trong danh sách này, không còn tự sinh câu hỏi.",qbFilter:"Lọc theo trò chơi",qbAll:"Tất cả trò chơi",qbAdd:"Thêm câu hỏi mới",qbAddOpt:"Thêm phương án",qVi:"Câu hỏi — Tiếng Việt",qZh:"Câu hỏi — Tiếng Trung",qbStage:"Emoji / icon hiển thị kèm (để trống nếu không dùng)",qbCorrect:"Phương án (chọn 1 đáp án đúng)",qbEmpty:"Chưa có câu hỏi tùy chỉnh nào. Bấm “Thêm câu hỏi mới” để tạo.",qbDeleteConfirm:"Xóa câu hỏi này?",editAboutText:"Chỉnh sửa nội dung Giới thiệu (Admin)",editAboutHint:"Sửa các đoạn giới thiệu khóa luận cho cả tiếng Việt và tiếng Trung. Để trống ô nào thì giữ mặc định gốc.",aboutBtn:"Giới thiệu",aboutIntroTitle:"Sản phẩm khóa luận tốt nghiệp",aboutIntro:"万物会语 là sản phẩm ứng dụng/demo phục vụ khóa luận tốt nghiệp: nghiên cứu so sánh nội hàm văn hóa, thành ngữ và biểu tượng của các loài động vật trong hai nền văn hóa Trung Hoa và Việt Nam, trình bày dưới dạng trang web tương tác dễ thương.",aboutGoalTitle:"Mục tiêu học thuật",aboutGoal:"Hệ thống hóa ý nghĩa biểu tượng của các loài vật tiêu biểu; làm rõ điểm tương đồng và khác biệt trong quan niệm, sắc thái nghĩa (tích cực/tiêu cực) giữa hai nền văn hóa; hỗ trợ học tiếng Trung qua thành ngữ gắn với động vật.",aboutScopeTitle:"Phạm vi nghiên cứu",aboutScope:"Các loài vật trong dữ liệu mẫu (rồng, gấu trúc, hạc, mèo, hồ ly, phượng hoàng, chó) cùng văn hóa, truyền thuyết, thành ngữ/tục ngữ liên quan. Phạm vi mở rộng khi Admin bổ sung loài mới ngay trên giao diện.",aboutUseTitle:"Cách sử dụng trang web",aboutUseMap:"🗺️ Bản đồ (#map): nhấn vào avatar sinh vật trên bản đồ để xem hồ sơ chi tiết.",aboutUseEncy:"📚 Thư viện (#encyclopedia): tra cứu nhanh theo tên Việt/Trung/pinyin rồi mở thẻ để đọc nội dung so sánh.",aboutUseGames:"🎮 Mini-game (#games): trắc nghiệm đoán thành ngữ, ghép cặp tên Trung–Việt và lật thẻ trí nhớ để ôn tập.",thesisInfoTitle:"Thông tin khóa luận",thTitle:"Tên đề tài",thStudent:"Sinh viên thực hiện",thAdvisor:"Giảng viên hướng dẫn",thFaculty:"Khoa / Trường",thYear:"Năm thực hiện",editThesis:"Chỉnh sửa thông tin khóa luận",editSite:"Sửa nội dung trang",editSiteTitle:"Chỉnh sửa toàn bộ nội dung trang web",editSiteHint:"Sửa chữ hiển thị ở Landing, trang chính, thư viện, game và trang Giới thiệu cho cả VI / ZH. Để trống ô nào thì giữ mặc định gốc. Lưu xong trang cập nhật ngay.",siteNameLabel:"Tên trang web / Logo",siteBadgeLabel:"Emoji badge 🌸",siteAnimalsLabel:"Thú trên Landing (cách nhau dấu cách)",adminEmail:"Email",adminLogin:"Đăng nhập Admin",adminLogout:"Thoát Admin",culture:"Văn hóa",story:"Câu chuyện",idioms:"Thành ngữ liên quan",compare:"So sánh Trung – Việt",chinaView:"Quan niệm tại Trung Hoa",vietnamView:"Quan niệm tại Việt Nam",similar:"Điểm giống nhau",different:"Điểm khác nhau",edit:"Chỉnh sửa",remove:"Xóa",adminLoginTitle:"Đăng nhập Admin",adminHint:"Đăng nhập bằng tài khoản Quản trị (Supabase)",password:"Mật khẩu",wrongPassword:"Sai mật khẩu, thử lại nhé!",login:"Đăng nhập",changeMapBgTitle:"Đổi ảnh nền bản đồ",bgUrl:"Link ảnh (URL)",bgFile:"Hoặc tải ảnh từ máy tính",useDefaultBg:"Dùng nền mặc định",save:"Lưu thay đổi",editCreature:"Chỉnh sửa sinh vật",addCreatureTitle:"Thêm sinh vật mới",avatarUrl:"Ảnh đại diện (dán link URL)",avatarFile:"Hoặc tải ảnh từ máy tính",emoji:"Emoji dự phòng",avatarColor:"Màu nền avatar",nameVi:"Tên tiếng Việt",nameZh:"Tên tiếng Trung",pinyin:"Pinyin",posX:"Vị trí X (%)",posY:"Vị trí Y (%)",posHint:"Mẹo: nhấn nút Thêm rồi nhấn trực tiếp lên bản đồ để chọn vị trí, hoặc dùng thanh trượt ở đây.",cultureVi:"Văn hóa — Tiếng Việt",cultureZh:"Văn hóa — Tiếng Trung",storyVi:"Câu chuyện — Tiếng Việt",storyZh:"Câu chuyện — Tiếng Trung",idiomsZhHint:"Thành ngữ tiếng Trung (mỗi dòng: 成语 | pinyin | nghĩa tiếng Việt | nghĩa tiếng Trung)",idiomsViHint:"Thành ngữ tiếng Việt (mỗi dòng: Thành ngữ Việt | Thành ngữ Trung tương ứng)",chinaVi:"Tại Trung Hoa — Tiếng Việt",chinaZh:"Tại Trung Hoa — Tiếng Trung",vietnamVi:"Tại Việt Nam — Tiếng Việt",vietnamZh:"Tại Việt Nam — Tiếng Trung",sameVi:"Điểm giống — Tiếng Việt",sameZh:"Điểm giống — Tiếng Trung",diffVi:"Điểm khác — Tiếng Việt",diffZh:"Điểm khác — Tiếng Trung",cancel:"Hủy",confirmDelete:"Bạn chắc chắn muốn xóa sinh vật này?",confirmReset:"Khôi phục dữ liệu gốc? Mọi chỉnh sửa sẽ mất.",matchWin:"🎉 Chúc mừng! Bạn ghép cặp đúng hết rồi!",memoryWin:"🎉 Tuyệt vời! Bạn đã thắng trò trí nhớ!",needCreatures:"Cần ít nhất 2 sinh vật để chơi."},
-zh:{subtitle:"万物会语 · 结识万千生灵",heroTitle:"通过中越文化探索生灵",heroDesc:"点击地图上的小伙伴，聆听故事、学习成语、比较动物在两种文化中的形象。",tabMap:"生物地图",tabMatch:"中越配对",tabMemory:"记忆翻牌",adminMode:"管理员模式",addCreature:"添加新生物",changeMapBg:"更换地图背景",resetData:"恢复默认数据",pickHint:"👆 点击地图上的位置来放置新生物…",mapTip:"鼠标悬停时生物会跳跃 · 点击生物查看详情",matchTitle:"🎮 中越名称配对",score:"得分",matchDesc:"先选择一个中文名称，再选择对应的拼音。",playAgain:"再玩一次",memoryTitle:"🧠 记忆翻牌",moves:"翻牌次数",memoryDesc:"翻开两张相同的生物卡片。",footer:"通过万千生灵学习语言",landSub:"中越两国动物文化内涵的比较研究",landDesc:"比较研究中国文化与越南文化中动物的文化内涵",startExplore:"🚀 开始探索 / Bắt đầu khám phá",startVi:"Bắt đầu khám phá",startZh:"开始探索",landHint:"Hứa Thị Thanh Hoa - 可爱程度世界第一",backHome:"欢迎页",tabEncy:"资料库",tabGames:"复习游戏",encyTitle:"📚 资料库 · 生物检索",encyDesc:"按越南语、中文或拼音快速查找，点击卡片查看详情。",encyEmpty:"没有找到合适的生物 🐾",searchPh:"🔍 搜索：龙 / lóng…",gamesTitle:"🎮 游戏复习区",gamesDesc:"在左侧游戏菜单中选择一款，通过8个可爱的游戏复习文化内涵与成语。",quizTitle:"❓ 快速测验：猜成语",quizDesc:"读题后选择正确答案，答对会有 🎉 祝贺！",nextQ:"下一题",quizCorrect:"🎉 答对了！太棒了！",quizWrong:"还没答对，正确答案在下方 💪",quizDone:"🏆 测验完成！点击再玩一次继续挑战。",viewDetail:"查看详情",menuQuiz:"成语选择题",menuMatch:"名称配对",menuMemory:"记忆翻牌",menuGuess:"猜动物",menuIdiom:"成语连线",menuFill:"填缺字",menuPinyin:"猜拼音",menuTF:"判断对错",guessTitle:"🦄 看图猜动物",guessDesc:"看头像和提示，猜出动物的名字。",guessQ:"这是哪种动物？",idiomMatchTitle:"🪭 中越成语连线",idiomMatchDesc:"先选择一个中文成语，再选择对应的中文释义。",fillTitle:"✏️ 填缺少的字",fillDesc:"猜出中文成语中缺少的一个字。",pinyinTitle:"🔤 猜拼音",pinyinDesc:"选择动物名称的正确拼音读法。",pinyinQ:"正确拼音是？",tfTitle:"⚖️ 对还是错？",tfDesc:"看动物名字后，判断下面的说法对还是错。",tfQ:"这个说法对还是错？",trueBtn:"✓ 对",falseBtn:"✗ 错",soundOn:"声音：开",soundOff:"声音：关",qbBtn:"游戏题库管理",qbTitle:"游戏题目管理",qbHint:"这里列出游戏的全部题目，由管理员管理。可随意添加、编辑或删除——游戏只使用这里的题目，不再自动生成题目。",qbFilter:"按游戏筛选",qbAll:"全部游戏",qbAdd:"添加新题目",qbAddOpt:"添加选项",qVi:"题目 — 越南语",qZh:"题目 — 中文",qbStage:"显示的Emoji/图标（留空则不使用）",qbCorrect:"选项（选一个正确答案）",qbEmpty:"还没有自定义题目。点击“添加新题目”创建。",qbDeleteConfirm:"删除这道题？",editAboutText:"编辑介绍内容（管理员）",editAboutHint:"编辑毕业论文介绍的中越文段落。留空则使用默认原文。",aboutBtn:"介绍",aboutIntroTitle:"毕业论文产品",aboutIntro:"万物会语是服务于毕业论文的应用/演示产品：比较研究中华与越南两种文化中动物的文化内涵、成语与象征，以可爱的交互网页形式呈现。",aboutGoalTitle:"学术目标",aboutGoal:"系统化典型动物的象征意义；阐明两种文化在观念与义项色彩（积极/消极）上的异同；通过与动物相关的成语辅助中文学习。",aboutScopeTitle:"研究范围",aboutScope:"示例数据中的动物（龙、大熊猫、鹤、猫、狐狸、凤凰、狗）及其相关文化、传说、成语/俗语。管理员在界面添加新物种即可扩大范围。",aboutUseTitle:"使用指南",aboutUseMap:"🗺️ 地图（#map）：点击地图上的生物头像查看详细档案。",aboutUseEncy:"📚 资料库（#encyclopedia）：按越南语/中文/拼音快速检索，打开卡片阅读对比内容。",aboutUseGames:"🎮 小游戏（#games）：猜成语测验、中越名称配对与记忆翻牌，学后复习。",thesisInfoTitle:"论文信息",thTitle:"论文题目",thStudent:"完成学生",thAdvisor:"指导教师",thFaculty:"院系 / 学校",thYear:"完成年份",editThesis:"编辑论文信息",editSite:"编辑网页内容",editSiteTitle:"编辑网页全部内容",editSiteHint:"编辑着陆页、主页、资料库、游戏与介绍页的中越显示文字。留空则使用默认原文。保存后立即生效。",siteNameLabel:"网站名称 / Logo",siteBadgeLabel:"徽章 Emoji 🌸",siteAnimalsLabel:"着陆页动物（以空格分隔）",adminEmail:"邮箱",adminLogin:"管理员登录",adminLogout:"退出管理员",culture:"文化",story:"故事",idioms:"相关成语",compare:"中越对比",chinaView:"在中国文化中的观念",vietnamView:"在越南文化中的观念",similar:"相同点",different:"不同点",edit:"编辑",remove:"删除",adminLoginTitle:"管理员登录",adminHint:"使用管理员账号（Supabase）登录",password:"密码",wrongPassword:"密码错误，请重试！",login:"登录",changeMapBgTitle:"更换地图背景",bgUrl:"图片链接（URL）",bgFile:"或从电脑上传图片",useDefaultBg:"使用默认背景",save:"保存更改",editCreature:"编辑生物",addCreatureTitle:"添加新生物",avatarUrl:"头像（粘贴图片链接）",avatarFile:"或从电脑上传图片",emoji:"备用表情",avatarColor:"头像背景色",nameVi:"越南语名称",nameZh:"中文名称",pinyin:"拼音",posX:"位置 X（%）",posY:"位置 Y（%）",posHint:"提示：点击「添加」后直接点击地图选择位置，或使用这里的滑杆。",cultureVi:"文化 — 越南语",cultureZh:"文化 — 中文",storyVi:"故事 — 越南语",storyZh:"故事 — 中文",idiomsZhHint:"中文成语（每行：成语 | 拼音 | 越南语含义 | 中文释义）",idiomsViHint:"越南成语（每行：越南成语 | 对应的中文成语）",chinaVi:"在中国 — 越南语",chinaZh:"在中国 — 中文",vietnamVi:"在越南 — 越南语",vietnamZh:"在越南 — 中文",sameVi:"相同点 — 越南语",sameZh:"相同点 — 中文",diffVi:"不同点 — 越南语",diffZh:"不同点 — 中文",cancel:"取消",confirmDelete:"确定要删除这个生物吗？",confirmReset:"恢复默认数据？所有修改都会消失。",matchWin:"🎉 恭喜！全部配对成功！",memoryWin:"🎉 太棒了！你赢得了记忆游戏！",needCreatures:"至少需要2个生物才能开始游戏。"}
+vi:{subtitle:"Vạn Vật Hội Ngữ · Gặp gỡ muôn loài",heroTitle:"Khám phá sinh vật qua văn hóa Trung – Việt",heroDesc:"Chạm vào các người bạn trên bản đồ để nghe chuyện kể, học thành ngữ và so sánh hình tượng của loài vật ở hai nền văn hóa.",tabMap:"Bản đồ sinh vật",tabMatch:"Ghép cặp Trung – Việt",tabMemory:"Lật thẻ trí nhớ",adminMode:"Chế độ Admin",addCreature:"Thêm sinh vật mới",changeMapBg:"Đổi ảnh nền bản đồ",resetData:"Đặt lại dữ liệu gốc",pickHint:"👆 Nhấn vào vị trí trên bản đồ để đặt sinh vật mới…",mapTip:"Di chuột để sinh vật nhún nhảy · Nhấn vào sinh vật để xem chi tiết",matchTitle:"🎮 Ghép cặp tên Trung – Việt",score:"Điểm",matchDesc:"Chọn một tên tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.",playAgain:"Chơi lại",memoryTitle:"🧠 Lật thẻ trí nhớ",moves:"Lượt lật",memoryDesc:"Lật hai thẻ giống nhau về cùng một loài sinh vật.",footer:"Học ngôn ngữ qua muôn loài sinh vật",landSub:"Nghiên cứu so sánh nội hàm văn hóa động vật Trung - Việt",landDesc:"Nghiên cứu so sánh nội hàm văn hóa của các loài động vật trong văn hóa Trung Quốc và Việt Nam",startExplore:"🚀 Bắt đầu khám phá / 开始探索",startVi:"Bắt đầu khám phá",startZh:"开始探索",landHint:"Hứa Thị Thanh Hoa - Cute Đáng Yêu Số 1 Thế Giới",backHome:"Trang chào mừng",tabEncy:"Thư viện tra cứu",tabGames:"Trò chơi ôn tập",encyTitle:"📚 Thư viện · Tra cứu sinh vật",encyDesc:"Tìm nhanh theo tên tiếng Việt, tiếng Trung hoặc pinyin, rồi nhấn vào thẻ để xem chi tiết.",encyEmpty:"Không tìm thấy sinh vật nào phù hợp 🐾",searchPh:"🔍 Tìm: Rồng / lóng…",gamesTitle:"🎮 Khu trò chơi ôn tập",gamesDesc:"Chọn một trò trong thanh danh mục bên trái và ôn tập qua 8 trò chơi dễ thương.",quizTitle:"❓ Trắc nghiệm nhanh: Đoán thành ngữ",quizDesc:"Đọc câu hỏi rồi chọn đáp án đúng. Trả lời đúng sẽ có 🎉 chúc mừng!",nextQ:"Câu tiếp theo",quizCorrect:"🎉 Đúng rồi! Bạn giỏi quá!",quizWrong:"Chưa đúng rồi, xem đáp án đúng nhé 💪",quizDone:"🏆 Hoàn thành trắc nghiệm! Bấm Chơi lại để thử tiếp.",viewDetail:"Xem chi tiết",menuQuiz:"Trắc nghiệm thành ngữ",menuMatch:"Ghép cặp tên",menuMemory:"Lật thẻ trí nhớ",menuGuess:"Đoán vật",menuIdiom:"Nối thành ngữ",menuFill:"Điền chữ thiếu",menuPinyin:"Đoán pinyin",menuTF:"Đúng hay sai",guessTitle:"🦄 Đoán vật qua hình ảnh",guessDesc:"Nhìn avatar và gợi ý, đoán đúng tên loài vật.",guessQ:"Đây là con vật nào?",idiomMatchTitle:"🪭 Nối thành ngữ Trung – Việt",idiomMatchDesc:"Chọn một thành ngữ tiếng Trung rồi chọn nghĩa tiếng Việt tương ứng.",fillTitle:"✏️ Điền chữ còn thiếu",fillDesc:"Đoán chữ còn thiếu trong thành ngữ tiếng Trung.",pinyinTitle:"🔤 Đoán pinyin",pinyinDesc:"Chọn cách đọc pinyin đúng của tên loài vật.",pinyinQ:"Cách đọc pinyin đúng là?",tfTitle:"⚖️ Đúng hay sai?",tfDesc:"Đọc nhận định về loài vật sau khi xem tên, phán đoán đúng hay sai.",tfQ:"Nhận định này đúng hay sai?",trueBtn:"✓ Đúng",falseBtn:"✗ Sai",soundOn:"Âm thanh: Bật",soundOff:"Âm thanh: Tắt",qbBtn:"Quản lý câu hỏi game",gamePackBtn:"Quản lý game mới",gamePackTitle:"Quản lý game mới & Lật thẻ",gamePackHint:"Quản lý khu vực/con vật/thử thách Thám hiểm, điểm khác biệt con giáp, bộ câu hỏi Cho thú ăn và bộ thẻ Lật thẻ. Lưu thay đổi sẽ đồng bộ lên Supabase.",gpTab:"Mục quản lý",menuAdventure:"Thám hiểm bản đồ",menuZodiac:"12 con giáp",menuFeed:"Cho thú ăn",advTitle:"🗺️ THÁM HIỂM BẢN ĐỒ – 探索动物岛",advDesc:"Thám hiểm hòn đảo, giải cứu các loài vật qua thử thách thành ngữ và văn hóa.",advBack:"Về đảo",notebook:"Sổ tay kiến thức",rescued:"Đã giải cứu",noBadge:"Chưa có huy hiệu",needBadges:"Cần huy hiệu",zoneLocked:"Chưa mở khóa khu vực này",advHint:"Bấm vào con vật để xem giới thiệu và thử thách",challenge:"THỬ THÁCH",rescuedOk:"Giải cứu thành công!",rescueFail:"Chưa đủ 80%, hãy làm lại thử thách!",notebookEmpty:"Chưa có câu sai nào. Cứ chơi tự nhiên nhé!",zodiacTitle:"🐲 12 CON GIÁP ĐỐI CHIẾU – 中越生肖大比拼",zodiacDesc:"Xếp vòng con giáp, tìm điểm khác biệt và trả lời nhanh.",zChina:"Trung Quốc",zVietnam:"Việt Nam",zStage1:"Xếp vòng",zStage2:"Điểm khác biệt",zStage3:"Trả lời nhanh",zHint1:"Kéo thẻ vào vòng tròn, hoặc chạm chọn thẻ rồi chạm vào vị trí.",zHint2:"Bấm vào ô mà bạn cho là khác biệt giữa Trung Quốc và Việt Nam.",correctSlot:"Đúng rồi!",wrongSlot:"Chưa đúng, thẻ quay lại khay!",zStage1Done:"Đã xếp xong vòng con giáp!",zStage2Done:"Tìm đủ điểm khác biệt rồi!",notDiff:"Vị trí này hai nước giống nhau.",notDiffExplain:"Thử vị trí khác nhé — chặng này cần tìm các điểm khác biệt trong dữ liệu Admin.",zStage3Done:"Hoàn thành trả lời nhanh!",zodiacBadge:"THÔNG THẠO 12 CON GIÁP",zBirthTitle:"Xem con giáp theo năm sinh",zBirthLabel:"Ngày sinh",zCheck:"Tra cứu",zBirthEmpty:"Hãy chọn ngày sinh",zBirthResult:"Kết quả",zNoLunar:"Chưa đủ dữ liệu lịch âm để xác định chính xác năm này (hiện có dữ liệu Tết 2024, 2025, 2026).",feedTitle:"🍎 CHO THÚ ĂN – 喂小动物",feedDesc:"Kéo nửa sau thành ngữ cho đúng con vật đang há miệng chờ.",feedStart:"Bắt đầu",feedHungry:"Đói quá, cho tớ ăn với!",feedSad:"Nhè ra rồi! Thử lại nhé",feedHint:"Kéo món ăn vào miệng con vật, hoặc chạm chọn món rồi chạm con vật.",feedNoData:"Chưa đủ dữ liệu hợp lệ cho đợt này.",feedDone:"Hoàn thành!",feedSummary:"Tổng kết",feedWrongList:"Các câu đã sai:",feedPerfect:"Không sai câu nào, tuyệt vời!",gpAdvAnimals:"Con vật Thám hiểm",gpAdvZones:"Khu vực đảo",gpAdvChallenges:"Thử thách con vật",gpZodiac:"Điểm khác biệt con giáp",gpFeed:"Cho thú ăn",add:"Thêm mới",correct:"Đáp án đúng",qbTitle:"Quản lý câu hỏi trò chơi",qbHint:"Toàn bộ câu hỏi trò chơi nằm tại đây và do Admin quản lý. Thêm, sửa hoặc xóa tùy ý — game chỉ chơi các câu trong danh sách này, không còn tự sinh câu hỏi.",qbFilter:"Lọc theo trò chơi",qbAll:"Tất cả trò chơi",qbAdd:"Thêm câu hỏi mới",qbAddOpt:"Thêm phương án",qVi:"Câu hỏi — Tiếng Việt",qZh:"Câu hỏi — Tiếng Trung",qbStage:"Emoji / icon hiển thị kèm (để trống nếu không dùng)",qbCorrect:"Phương án (chọn 1 đáp án đúng)",qbEmpty:"Chưa có câu hỏi tùy chỉnh nào. Bấm “Thêm câu hỏi mới” để tạo.",qbDeleteConfirm:"Xóa câu hỏi này?",editAboutText:"Chỉnh sửa nội dung Giới thiệu (Admin)",editAboutHint:"Sửa các đoạn giới thiệu khóa luận cho cả tiếng Việt và tiếng Trung. Để trống ô nào thì giữ mặc định gốc.",aboutBtn:"Giới thiệu",aboutIntroTitle:"Sản phẩm khóa luận tốt nghiệp",aboutIntro:"万物会语 là sản phẩm ứng dụng/demo phục vụ khóa luận tốt nghiệp: nghiên cứu so sánh nội hàm văn hóa, thành ngữ và biểu tượng của các loài động vật trong hai nền văn hóa Trung Hoa và Việt Nam, trình bày dưới dạng trang web tương tác dễ thương.",aboutGoalTitle:"Mục tiêu học thuật",aboutGoal:"Hệ thống hóa ý nghĩa biểu tượng của các loài vật tiêu biểu; làm rõ điểm tương đồng và khác biệt trong quan niệm, sắc thái nghĩa (tích cực/tiêu cực) giữa hai nền văn hóa; hỗ trợ học tiếng Trung qua thành ngữ gắn với động vật.",aboutScopeTitle:"Phạm vi nghiên cứu",aboutScope:"Các loài vật trong dữ liệu mẫu (rồng, gấu trúc, hạc, mèo, hồ ly, phượng hoàng, chó) cùng văn hóa, truyền thuyết, thành ngữ/tục ngữ liên quan. Phạm vi mở rộng khi Admin bổ sung loài mới ngay trên giao diện.",aboutUseTitle:"Cách sử dụng trang web",aboutUseMap:"🗺️ Bản đồ (#map): nhấn vào avatar sinh vật trên bản đồ để xem hồ sơ chi tiết.",aboutUseEncy:"📚 Thư viện (#encyclopedia): tra cứu nhanh theo tên Việt/Trung/pinyin rồi mở thẻ để đọc nội dung so sánh.",aboutUseGames:"🎮 Mini-game (#games): trắc nghiệm đoán thành ngữ, ghép cặp tên Trung–Việt và lật thẻ trí nhớ để ôn tập.",thesisInfoTitle:"Thông tin khóa luận",thTitle:"Tên đề tài",thStudent:"Sinh viên thực hiện",thAdvisor:"Giảng viên hướng dẫn",thFaculty:"Khoa / Trường",thYear:"Năm thực hiện",editThesis:"Chỉnh sửa thông tin khóa luận",editSite:"Sửa nội dung trang",editSiteTitle:"Chỉnh sửa toàn bộ nội dung trang web",editSiteHint:"Sửa chữ hiển thị ở Landing, trang chính, thư viện, game và trang Giới thiệu cho cả VI / ZH. Để trống ô nào thì giữ mặc định gốc. Lưu xong trang cập nhật ngay.",siteNameLabel:"Tên trang web / Logo",siteBadgeLabel:"Emoji badge 🌸",siteAnimalsLabel:"Thú trên Landing (cách nhau dấu cách)",adminEmail:"Email",adminLogin:"Đăng nhập Admin",adminLogout:"Thoát Admin",culture:"Văn hóa",story:"Câu chuyện",idioms:"Thành ngữ liên quan",compare:"So sánh Trung – Việt",chinaView:"Quan niệm tại Trung Hoa",vietnamView:"Quan niệm tại Việt Nam",similar:"Điểm giống nhau",different:"Điểm khác nhau",edit:"Chỉnh sửa",remove:"Xóa",adminLoginTitle:"Đăng nhập Admin",adminHint:"Đăng nhập bằng tài khoản Quản trị (Supabase)",password:"Mật khẩu",wrongPassword:"Sai mật khẩu, thử lại nhé!",login:"Đăng nhập",changeMapBgTitle:"Đổi ảnh nền bản đồ",bgUrl:"Link ảnh (URL)",bgFile:"Hoặc tải ảnh từ máy tính",useDefaultBg:"Dùng nền mặc định",save:"Lưu thay đổi",editCreature:"Chỉnh sửa sinh vật",addCreatureTitle:"Thêm sinh vật mới",avatarUrl:"Ảnh đại diện (dán link URL)",avatarFile:"Hoặc tải ảnh từ máy tính",emoji:"Emoji dự phòng",avatarColor:"Màu nền avatar",nameVi:"Tên tiếng Việt",nameZh:"Tên tiếng Trung",pinyin:"Pinyin",posX:"Vị trí X (%)",posY:"Vị trí Y (%)",posHint:"Mẹo: nhấn nút Thêm rồi nhấn trực tiếp lên bản đồ để chọn vị trí, hoặc dùng thanh trượt ở đây.",cultureVi:"Văn hóa — Tiếng Việt",cultureZh:"Văn hóa — Tiếng Trung",storyVi:"Câu chuyện — Tiếng Việt",storyZh:"Câu chuyện — Tiếng Trung",idiomsZhHint:"Thành ngữ tiếng Trung (mỗi dòng: 成语 | pinyin | nghĩa tiếng Việt | nghĩa tiếng Trung)",idiomsViHint:"Thành ngữ tiếng Việt (mỗi dòng: Thành ngữ Việt | Thành ngữ Trung tương ứng)",chinaVi:"Tại Trung Hoa — Tiếng Việt",chinaZh:"Tại Trung Hoa — Tiếng Trung",vietnamVi:"Tại Việt Nam — Tiếng Việt",vietnamZh:"Tại Việt Nam — Tiếng Trung",sameVi:"Điểm giống — Tiếng Việt",sameZh:"Điểm giống — Tiếng Trung",diffVi:"Điểm khác — Tiếng Việt",diffZh:"Điểm khác — Tiếng Trung",cancel:"Hủy",confirmDelete:"Bạn chắc chắn muốn xóa sinh vật này?",confirmReset:"Khôi phục dữ liệu gốc? Mọi chỉnh sửa sẽ mất.",matchWin:"🎉 Chúc mừng! Bạn ghép cặp đúng hết rồi!",memoryWin:"🎉 Tuyệt vời! Bạn đã thắng trò trí nhớ!",needCreatures:"Cần ít nhất 2 sinh vật để chơi."},
+zh:{subtitle:"万物会语 · 结识万千生灵",heroTitle:"通过中越文化探索生灵",heroDesc:"点击地图上的小伙伴，聆听故事、学习成语、比较动物在两种文化中的形象。",tabMap:"生物地图",tabMatch:"中越配对",tabMemory:"记忆翻牌",adminMode:"管理员模式",addCreature:"添加新生物",changeMapBg:"更换地图背景",resetData:"恢复默认数据",pickHint:"👆 点击地图上的位置来放置新生物…",mapTip:"鼠标悬停时生物会跳跃 · 点击生物查看详情",matchTitle:"🎮 中越名称配对",score:"得分",matchDesc:"先选择一个中文名称，再选择对应的拼音。",playAgain:"再玩一次",memoryTitle:"🧠 记忆翻牌",moves:"翻牌次数",memoryDesc:"翻开两张相同的生物卡片。",footer:"通过万千生灵学习语言",landSub:"中越两国动物文化内涵的比较研究",landDesc:"比较研究中国文化与越南文化中动物的文化内涵",startExplore:"🚀 开始探索 / Bắt đầu khám phá",startVi:"Bắt đầu khám phá",startZh:"开始探索",landHint:"Hứa Thị Thanh Hoa - 可爱程度世界第一",backHome:"欢迎页",tabEncy:"资料库",tabGames:"复习游戏",encyTitle:"📚 资料库 · 生物检索",encyDesc:"按越南语、中文或拼音快速查找，点击卡片查看详情。",encyEmpty:"没有找到合适的生物 🐾",searchPh:"🔍 搜索：龙 / lóng…",gamesTitle:"🎮 游戏复习区",gamesDesc:"在左侧游戏菜单中选择一款，通过8个可爱的游戏复习文化内涵与成语。",quizTitle:"❓ 快速测验：猜成语",quizDesc:"读题后选择正确答案，答对会有 🎉 祝贺！",nextQ:"下一题",quizCorrect:"🎉 答对了！太棒了！",quizWrong:"还没答对，正确答案在下方 💪",quizDone:"🏆 测验完成！点击再玩一次继续挑战。",viewDetail:"查看详情",menuQuiz:"成语选择题",menuMatch:"名称配对",menuMemory:"记忆翻牌",menuGuess:"猜动物",menuIdiom:"成语连线",menuFill:"填缺字",menuPinyin:"猜拼音",menuTF:"判断对错",guessTitle:"🦄 看图猜动物",guessDesc:"看头像和提示，猜出动物的名字。",guessQ:"这是哪种动物？",idiomMatchTitle:"🪭 中越成语连线",idiomMatchDesc:"先选择一个中文成语，再选择对应的中文释义。",fillTitle:"✏️ 填缺少的字",fillDesc:"猜出中文成语中缺少的一个字。",pinyinTitle:"🔤 猜拼音",pinyinDesc:"选择动物名称的正确拼音读法。",pinyinQ:"正确拼音是？",tfTitle:"⚖️ 对还是错？",tfDesc:"看动物名字后，判断下面的说法对还是错。",tfQ:"这个说法对还是错？",trueBtn:"✓ 对",falseBtn:"✗ 错",soundOn:"声音：开",soundOff:"声音：关",qbBtn:"游戏题库管理",gamePackBtn:"新游戏管理",gamePackTitle:"新游戏与记忆卡管理",gamePackHint:"管理探险的区域/动物/挑战、生肖差异、喂食题库和记忆卡。保存后同步到Supabase。",gpTab:"管理栏目",menuAdventure:"探险地图",menuZodiac:"十二生肖",menuFeed:"喂小动物",advTitle:"🗺️ 探索动物岛",advDesc:"探索小岛，通过成语与文化挑战解救动物。",advBack:"返回小岛",notebook:"知识笔记本",rescued:"已解救",noBadge:"尚无徽章",needBadges:"需要徽章",zoneLocked:"尚未解锁该区域",advHint:"点击动物查看介绍并挑战",challenge:"挑战",rescuedOk:"解救成功！",rescueFail:"未达80%，请再试一次！",notebookEmpty:"还没有错题。慢慢玩吧！",zodiacTitle:"🐲 中越生肖大比拼",zodiacDesc:"排列生肖圈、找差异并快速答题。",zChina:"中国",zVietnam:"越南",zStage1:"排列圆圈",zStage2:"找差异",zStage3:"快速答题",zHint1:"把卡片拖入圆圈，或点选卡片再点击位置。",zHint2:"点击你认为中越不同的位置。",correctSlot:"答对了！",wrongSlot:"不对，卡片回到托盘！",zStage1Done:"生肖圈排列完成！",zStage2Done:"已找到全部差异！",notDiff:"这个位置两国相同。",notDiffExplain:"试试其他位置——本阶段要找管理员数据中的差异点。",zStage3Done:"快速答题完成！",zodiacBadge:"精通十二生肖",zBirthTitle:"按出生年份查生肖",zBirthLabel:"出生日期",zCheck:"查询",zBirthEmpty:"请选择生日",zBirthResult:"结果",zNoLunar:"该年份缺少农历数据无法精确判断（目前有2024、2025、2026年春节数据）。",feedTitle:"🍎 喂小动物",feedDesc:"把成语后半部分拖给张嘴等待的动物。",feedStart:"开始",feedHungry:"好饿，快喂我！",feedSad:"吐出来了！再试试",feedHint:"把食物拖到动物嘴边，或点选食物再点动物。",feedNoData:"本轮没有足够有效数据。",feedDone:"完成！",feedSummary:"总结",feedWrongList:"答错的题目：",feedPerfect:"全对，太棒了！",gpAdvAnimals:"探险动物",gpAdvZones:"岛屿区域",gpAdvChallenges:"动物挑战",gpZodiac:"生肖差异",gpFeed:"喂食题库",add:"新增",correct:"正确答案",qbTitle:"游戏题目管理",qbHint:"这里列出游戏的全部题目，由管理员管理。可随意添加、编辑或删除——游戏只使用这里的题目，不再自动生成题目。",qbFilter:"按游戏筛选",qbAll:"全部游戏",qbAdd:"添加新题目",qbAddOpt:"添加选项",qVi:"题目 — 越南语",qZh:"题目 — 中文",qbStage:"显示的Emoji/图标（留空则不使用）",qbCorrect:"选项（选一个正确答案）",qbEmpty:"还没有自定义题目。点击“添加新题目”创建。",qbDeleteConfirm:"删除这道题？",editAboutText:"编辑介绍内容（管理员）",editAboutHint:"编辑毕业论文介绍的中越文段落。留空则使用默认原文。",aboutBtn:"介绍",aboutIntroTitle:"毕业论文产品",aboutIntro:"万物会语是服务于毕业论文的应用/演示产品：比较研究中华与越南两种文化中动物的文化内涵、成语与象征，以可爱的交互网页形式呈现。",aboutGoalTitle:"学术目标",aboutGoal:"系统化典型动物的象征意义；阐明两种文化在观念与义项色彩（积极/消极）上的异同；通过与动物相关的成语辅助中文学习。",aboutScopeTitle:"研究范围",aboutScope:"示例数据中的动物（龙、大熊猫、鹤、猫、狐狸、凤凰、狗）及其相关文化、传说、成语/俗语。管理员在界面添加新物种即可扩大范围。",aboutUseTitle:"使用指南",aboutUseMap:"🗺️ 地图（#map）：点击地图上的生物头像查看详细档案。",aboutUseEncy:"📚 资料库（#encyclopedia）：按越南语/中文/拼音快速检索，打开卡片阅读对比内容。",aboutUseGames:"🎮 小游戏（#games）：猜成语测验、中越名称配对与记忆翻牌，学后复习。",thesisInfoTitle:"论文信息",thTitle:"论文题目",thStudent:"完成学生",thAdvisor:"指导教师",thFaculty:"院系 / 学校",thYear:"完成年份",editThesis:"编辑论文信息",editSite:"编辑网页内容",editSiteTitle:"编辑网页全部内容",editSiteHint:"编辑着陆页、主页、资料库、游戏与介绍页的中越显示文字。留空则使用默认原文。保存后立即生效。",siteNameLabel:"网站名称 / Logo",siteBadgeLabel:"徽章 Emoji 🌸",siteAnimalsLabel:"着陆页动物（以空格分隔）",adminEmail:"邮箱",adminLogin:"管理员登录",adminLogout:"退出管理员",culture:"文化",story:"故事",idioms:"相关成语",compare:"中越对比",chinaView:"在中国文化中的观念",vietnamView:"在越南文化中的观念",similar:"相同点",different:"不同点",edit:"编辑",remove:"删除",adminLoginTitle:"管理员登录",adminHint:"使用管理员账号（Supabase）登录",password:"密码",wrongPassword:"密码错误，请重试！",login:"登录",changeMapBgTitle:"更换地图背景",bgUrl:"图片链接（URL）",bgFile:"或从电脑上传图片",useDefaultBg:"使用默认背景",save:"保存更改",editCreature:"编辑生物",addCreatureTitle:"添加新生物",avatarUrl:"头像（粘贴图片链接）",avatarFile:"或从电脑上传图片",emoji:"备用表情",avatarColor:"头像背景色",nameVi:"越南语名称",nameZh:"中文名称",pinyin:"拼音",posX:"位置 X（%）",posY:"位置 Y（%）",posHint:"提示：点击「添加」后直接点击地图选择位置，或使用这里的滑杆。",cultureVi:"文化 — 越南语",cultureZh:"文化 — 中文",storyVi:"故事 — 越南语",storyZh:"故事 — 中文",idiomsZhHint:"中文成语（每行：成语 | 拼音 | 越南语含义 | 中文释义）",idiomsViHint:"越南成语（每行：越南成语 | 对应的中文成语）",chinaVi:"在中国 — 越南语",chinaZh:"在中国 — 中文",vietnamVi:"在越南 — 越南语",vietnamZh:"在越南 — 中文",sameVi:"相同点 — 越南语",sameZh:"相同点 — 中文",diffVi:"不同点 — 越南语",diffZh:"不同点 — 中文",cancel:"取消",confirmDelete:"确定要删除这个生物吗？",confirmReset:"恢复默认数据？所有修改都会消失。",matchWin:"🎉 恭喜！全部配对成功！",memoryWin:"🎉 太棒了！你赢得了记忆游戏！",needCreatures:"至少需要2个生物才能开始游戏。"}
 };
 const SITE_DEFAULT={name:"万物会语",badge:"🌸",animals:"🐉 🐼 🕊️ 🐱 🦊 🐶 🦚",vi:{},zh:{}};
 function loadSite(){try{const r=JSON.parse(localStorage.getItem(LS_SITE)); if(r&&r.name)return{name:r.name||SITE_DEFAULT.name,badge:r.badge||SITE_DEFAULT.badge,animals:r.animals||SITE_DEFAULT.animals,vi:r.vi||{},zh:r.zh||{}}}catch(e){} return{name:SITE_DEFAULT.name,badge:SITE_DEFAULT.badge,animals:SITE_DEFAULT.animals,vi:{},zh:{}}}
@@ -1010,7 +1192,11 @@ function renderMarkers(){
     const b=document.createElement("button"); b.type="button"; b.className="marker";
     b.style.left=c.x+"%"; b.style.top=c.y+"%"; b.style.animationDelay=(i*90+250)+"ms";
     b.innerHTML=`<span class="mini-actions"></span><span class="marker-avatar" style="background:${esc(c.bg||"#ffe29a")}">${avatarHTML(c)}</span><span class="marker-label ${lang==="zh"?"zh-text":"vi-text"}">${esc(lang==="zh"?c.nameZh:c.nameVi)}</span>`;
-    b.onclick=e=>{if(e.target.closest(".mini-actions"))return; openDetail(c.id)};
+    b.onclick=e=>{
+      if(e.target.closest(".mini-actions"))return;
+      if(e.pointerType!=="mouse"&&!b.classList.contains("big")){setBigMarker(b);return}
+      setBigMarker(null);openDetail(c.id);
+    };
     if(isAdmin){
       const acts=b.querySelector(".mini-actions");
       const ed=document.createElement("button"); ed.type="button"; ed.className="mini-edit"; ed.textContent="✏️"; ed.title=t("edit");
@@ -1135,19 +1321,24 @@ function initMatch(){
 }
 $("#matchRestart").onclick=initMatch;
 
-/* Memory game */
+/* Memory game: dùng bộ thẻ Admin quản lý (memoryDecks) */
 let memFirst=null, memLock=false, memMoves=0, memMatched=0, memTotal=0;
+function memFace(c){
+  return c.avatar?`<img src="${esc(c.avatar)}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle" alt="">`:esc(c.emoji||"🌸");
+}
 function initMemory(){
   const grid=$("#memoryGrid"); grid.innerHTML=""; memFirst=null; memLock=false; memMoves=0; memMatched=0; $("#memMoves").textContent="0"; $("#memoryMsg").textContent="";
-  if(creatures.length<2){grid.innerHTML=`<p>${esc(t("needCreatures"))}</p>`; return}
-  const chosen=shuffle(creatures).slice(0,Math.min(4,creatures.length)); memTotal=chosen.length;
+  const pool=activeMemoryCards();
+  if(pool.length<2){grid.innerHTML=`<p>${esc(t("needCreatures"))}</p>`; return}
+  const chosen=shuffle(pool).slice(0,Math.min(4,pool.length)); memTotal=chosen.length;
   const deck=shuffle([...chosen,...chosen]);
   deck.forEach(c=>{
     const b=document.createElement("button"); b.type="button"; b.className="mem-card"; b.dataset.id=c.id; b.innerHTML="🌸";
     b.onclick=()=>{
       if(memLock||b.classList.contains("flipped"))return;
       b.classList.add("flipped"); soundFlip();
-      b.innerHTML=`<span><span style="font-size:44px">${c.avatar?`<img src="${esc(c.avatar)}" style="width:56px;height:56px;border-radius:50%;object-fit:cover;vertical-align:middle">`:esc(c.emoji)}</span><span class="mem-name ${lang==="zh"?"zh-text":""}">${esc(lang==="zh"?c.nameZh:c.nameVi)}</span></span>`;
+      const nm=lang==="zh"?(c.nameZh||c.nameVi):(c.nameVi||c.nameZh);
+      b.innerHTML=`<span><span style="font-size:44px">${memFace(c)}</span><span class="mem-name ${lang==="zh"?"zh-text":""}">${esc(nm||"")}</span></span>`;
       if(!memFirst){memFirst=b;return}
       memMoves++; $("#memMoves").textContent=memMoves;
       if(memFirst.dataset.id===b.dataset.id){
@@ -1448,8 +1639,8 @@ function initIdiomMatch(){
 }
 $("#idiomRestart").onclick=initIdiomMatch;
 function showGame(name){
-  const F={quiz:initQuiz,match:initMatch,memory:initMemory,guess:initGuess,idiom:initIdiomMatch,fill:initFill,pinyin:initPinyin,tf:initTF};
-  if(!F[name])name="quiz";
+  const F={quiz:initQuiz,match:initMatch,memory:initMemory,idiom:initIdiomMatch,adventure:initAdventure,zodiac:initZodiac,feed:initFeed};
+  if(!F[name]||["guess","fill","pinyin","tf"].includes(name))name="quiz";
   $$(".game-menu-btn").forEach(b=>b.classList.toggle("active",b.dataset.game===name));
   $$(".game-panel[data-panel]").forEach(p=>p.classList.toggle("hidden",p.dataset.panel!==name));
   F[name]();
@@ -1665,8 +1856,678 @@ $("#aboutEditForm").onsubmit=e=>{
   hide("aboutEditModal");applyLang(lang);
 };
 
+/* ===== Dữ liệu game mới (Admin quản lý, lưu Supabase/local) ===== */
+const LS_GAME="wanvutho_gamepack_v1";
+const ADV_ZONES=[
+ {key:"forest",icon:"🌲",nameVi:"Khu rừng",nameZh:"森林区",bg:"#eafff3"},
+ {key:"lake",icon:"🪷",nameVi:"Hồ nước",nameZh:"湖水区",bg:"#e3f4ff"},
+ {key:"field",icon:"🌾",nameVi:"Đồng ruộng",nameZh:"田野区",bg:"#fff6da"},
+ {key:"mountain",icon:"⛰️",nameVi:"Núi cao",nameZh:"高山区",bg:"#ffeef6"},
+ {key:"sky",icon:"☁️",nameVi:"Bầu trời",nameZh:"天空区",bg:"#f3e8ff"}
+];
+const ADV_ANIMALS=[
+ {id:"hu",zone:"forest",emoji:"🐅"},{id:"ho-ly",zone:"forest",emoji:"🦊"},
+ {id:"rong",zone:"lake",emoji:"🐉"},{id:"ca",zone:"lake",emoji:"🐟"},
+ {id:"trau",zone:"field",emoji:"🐃"},{id:"gou",zone:"field",emoji:"🐶"},{id:"meo",zone:"field",emoji:"🐱"},
+ {id:"gaupanda",zone:"mountain",emoji:"🐼"},{id:"tho",zone:"mountain",emoji:"🐰"},
+ {id:"hac",zone:"sky",emoji:"🕊️"},{id:"phuong",zone:"sky",emoji:"🦚"}
+];
+const ZODIAC=[["子","Chuột","鼠"],["丑","Sửu","牛"],["寅","Dần","虎"],["卯","Mão","兔"],["辰","Thìn","龙"],["巳","Tỵ","蛇"],["午","Ngọ","马"],["未","Mùi","羊"],["申","Thân","猴"],["酉","Dậu","鸡"],["戌","Tuất","狗"],["亥","Hợi","猪"]];
+const ZODIAC_CN_NAME={子:"鼠",丑:"牛",寅:"虎",卯:"兔",辰:"龙",巳:"蛇",午:"马",未:"羊",申:"猴",酉:"鸡",戌:"狗",亥:"猪"};
+const ZODIAC_VN_NAME={子:"Chuột",丑:"Trâu",寅:"Hổ",卯:"Mèo",辰:"Rồng",巳:"Rắn",午:"Ngựa",未:"Dê",申:"Khỉ",酉:"Gà",戌:"Chó",亥:"Heo/Lợn"};
+const ZODIAC_EMOJI={子:"🐭",丑:"🐃",寅:"🐯",卯:"🐰",辰:"🐲",巳:"🐍",午:"🐴",未:"🐐",申:"🐵",酉:"🐔",戌:"🐶",亥:"🐷"};
+const FEED_DATA=[
+ ["🐯","zh","虎头","蛇尾","比喻开始声势大，结局却草草收尾。"],
+ ["🐯","zh","狐假","虎威","比喻依仗别人的势力欺压人。"],
+ ["🐸","zh","井底","之蛙","比喻眼界狭窄、见识浅薄的人。"],
+ ["🐃","zh","对牛","弹琴","比喻对不懂的人讲道理，白费力气。"],
+ ["🐟","zh","如鱼","得水","比喻得到适合自己的环境，非常得意。"],
+ ["🐰","zh","守株","待兔","比喻不知变通、死守成法等待机会。"],
+ ["🐭","zh","胆小","如鼠","比喻胆小怕事，毫无勇气。"],
+ ["🐱","zh","猫哭","耗子","比喻假装同情，虚伪作态。"],
+ ["🐍","zh","画蛇","添足","比喻多此一举，反而坏事。"],
+ ["🐯","vi","Đầu voi","đuôi chuột","Làm việc đầu thì tốt, đuôi lại yếu kém."],
+ ["🐯","vi","Cáo mượn","oai hùm","Mượn thế lực người khác để dọa người."],
+ ["🐸","vi","Ếch ngồi","đáy giếng","Tầm nhìn hẹp, hiểu biết nông cạn."],
+ ["🐃","vi","Đàn gảy","tai trâu","Nói chuyện với người không hiểu, phí công vô ích."],
+ ["🐟","vi","Như cá","gặp nước","Được ở môi trường phù hợp, rất đắc ý."],
+ ["🐰","vi","Ôm cây","đợi thỏ","Không biết biến thông, chỉ ngồi chờ cơ hội."],
+ ["🐭","vi","Nhát như","thỏ đế","Rất nhát gan, không có dũng khí."],
+ ["🐱","vi","Mỡ để","miệng mèo","Giao của quý cho kẻ xấu thì nguy hiểm."],
+ ["🐍","vi","Vẽ rắn","thêm chân","Làm việc thừa thãi, phản tác dụng."]
+].map((r,i)=>({id:"feed-"+i,animal:r[0],lang:r[1],head:r[2],tail:r[3],meaning:r[4]}));
+function defaultAdventureChallenges(){
+  const out=[];
+  const push=(creatureId,kind,qVi,qZh,options,explainVi,explainZh)=>out.push({id:"adv-"+creatureId+"-"+kind+"-"+out.length,creatureId,kind,qVi,qZh,options,explainVi,explainZh});
+  ADV_ANIMALS.forEach(a=>{
+    const c=creatures.find(x=>x.id===a.id);
+    const nmVi=c?c.nameVi:a.id, nmZh=c?c.nameZh:a.id;
+    const idiom=(c?.idiomsZh||[])[0];
+    if(idiom){
+      const other=creatures.find(x=>x.id!==a.id)?.idiomsZh?.[0];
+      push(a.id,"meaning",`Thành ngữ “${idiom.zh}” có nghĩa là gì?`,`成语“${idiom.zh}”是什么意思？`,
+        [{vi:idiom.vi||"",zh:idiom.zhMeaning||idiom.vi||"",ok:true},{vi:other?other.vi||"":"",zh:other?(other.zhMeaning||other.vi||""):"",ok:false},{vi:"Làm việc gì cũng rất chán",zh:"做事很无聊",ok:false}],
+        `“${idiom.zh}” nghĩa là: ${idiom.vi||""}`,`“${idiom.zh}”的意思是：${idiom.zhMeaning||idiom.vi||""}`);
+      if((idiom.zh||"").length>=3){
+        const zh=idiom.zh,pos=1+(zh.length%2),masked=zh.slice(0,pos)+"□"+zh.slice(pos+1);
+        const chars=[...new Set([...zh,"山水风月人"])].slice(0,4);
+        push(a.id,"fillchar",`Điền chữ Hán còn thiếu: ${masked} (${idiom.pinyin||""})`,`缺少的汉字：${masked}（${idiom.pinyin||""}）`,
+          chars.map(ch=>({vi:ch,zh:ch,ok:ch===zh[pos]})),
+          `Chữ cần điền là “${zh[pos]}”, tạo thành “${zh}”。`,`应填“${zh[pos]}”，组成“${zh}”。`);
+      }
+    }
+    push(a.id,"culture",`${nmVi} có ý nghĩa biểu tượng gì trong văn hóa Trung Quốc?`,`${nmZh} 在中国文化中有什么象征意义？`,
+      [{vi:(c?.compare?.china?.vi||"").slice(0,100),zh:(c?.compare?.china?.zh||"").slice(0,70),ok:true},
+       {vi:(c?.compare?.vietnam?.vi||"").slice(0,100),zh:(c?.compare?.vietnam?.zh||"").slice(0,70),ok:false},
+       {vi:"Chỉ là con vật nuôi bình thường",zh:"只是普通家禽",ok:false}],
+      (c?.compare?.china?.vi||"").slice(0,180),(c?.compare?.china?.zh||"").slice(0,140));
+  });
+  return out;
+}
+function gamePackDefault(){
+  return {
+    adventure:{
+      zones:ADV_ZONES.map(z=>({key:z.key,icon:z.icon,nameVi:z.nameVi,nameZh:z.nameZh,bg:z.bg,unlockBadges:(z.key==="mountain"?2:z.key==="sky"?4:0)})),
+      animals:ADV_ANIMALS.map(a=>{const c=creatures.find(x=>x.id===a.id);return{id:a.id,zone:a.zone,emoji:a.emoji,nameVi:c?c.nameVi:a.id,nameZh:c?c.nameZh:a.id,active:true}}),
+      challenges:defaultAdventureChallenges()
+    },
+    memoryDecks:creatures.map((c,i)=>({id:c.id,active:true,emoji:c.emoji||"",avatar:c.avatar||"",nameVi:c.nameVi,nameZh:c.nameZh,sort:i})),
+    zodiacDiffs:[
+      {branch:"卯",type:"animal",cn:"兔 (Thỏ)",vn:"Mèo",explainVi:"Trung Quốc dùng Thỏ, Việt Nam dùng Mèo. Có giả thuyết cho rằng âm “Mão” gần với cách gọi “Mèo”; giả thuyết khác cho rằng mèo gần gũi hơn với đời sống nông nghiệp trồng lúa của người Việt. Đây là giả thuyết, chưa phải kết luận lịch sử đã được chứng minh. Nguồn: các nghiên cứu văn hóa dân gian về 12 con giáp.",explainZh:"中国用兔，越南用猫。一种说法认为“卯”与“猫”发音相近；另一种说法认为猫更贴近越南的水稻农耕生活。这些仍是假说，并非已证实的定论。来源：关于十二生肖的民俗文化研究。",active:true},
+      {branch:"丑",type:"word",cn:"牛",vn:"Trâu",explainVi:"Trong tiếng Trung, 牛 là từ chỉ nhóm trâu và bò, có 水牛 (trâu nước), 黄牛 (bò vàng). Trong hệ thống 12 con giáp Việt Nam, vị trí Sửu là con Trâu.",explainZh:"中文“牛”是牛类统称，有水牛、黄牛等具体词；越南“丑”对应“Trâu”（水牛）。",active:true},
+      {branch:"未",type:"word",cn:"羊",vn:"Dê",explainVi:"Trong tiếng Trung, 羊 có nghĩa rộng, có thể chỉ dê hoặc cừu tùy ngữ cảnh: 山羊 là dê núi, 绵羊 là cừu. Trong hệ thống 12 con giáp Việt Nam, vị trí Mùi là con Dê.",explainZh:"中文“羊”含义较宽，可指山羊或绵羊；越南“未”对应“Dê”（山羊）。",active:true}
+    ],
+    feedSets:FEED_DATA
+  };
+}
+let gamePack=gamePackDefault();
+function loadGamePack(){
+  try{const r=JSON.parse(localStorage.getItem(LS_GAME));if(r&&r.adventure&&r.adventure.animals)return r}catch(e){}
+  return gamePackDefault();
+}
+function persistGamePack(){try{localStorage.setItem(LS_GAME,JSON.stringify(gamePack))}catch(e){alert(lang==="zh"?"存储空间不足":"Hết chỗ lưu trữ")}sbUpsert("gamepack",gamePack)}
+function activeMemoryCards(){
+  const decks=(gamePack.memoryDecks||[]).filter(d=>d.active!==false).sort((x,y)=>(x.sort||0)-(y.sort||0));
+  return decks.length>=2?decks:creatures.map(c=>({id:c.id,emoji:c.emoji||"",avatar:c.avatar||"",nameVi:c.nameVi,nameZh:c.nameZh,sort:0}));
+}
+
+/* ===== Thám hiểm bản đồ 探索动物岛 ===== */
+let advState={idx:0,score:0,qs:[],current:null,rescued:{},notebook:{}};
+function loadAdvState(){
+  try{advState.rescued=JSON.parse(localStorage.getItem("wanvutho_rescued_v1")||"{}")}catch(e){advState.rescued={}}
+  try{advState.notebook=JSON.parse(localStorage.getItem("wanvutho_notebook_v1")||"{}")}catch(e){advState.notebook={}}
+}
+function saveAdvState(){try{localStorage.setItem("wanvutho_rescued_v1",JSON.stringify(advState.rescued));localStorage.setItem("wanvutho_notebook_v1",JSON.stringify(advState.notebook))}catch(e){}}
+function creatureById(id){return creatures.find(c=>c.id===id)}
+function advName(a){return lang==="zh"?(a.nameZh||creatureById(a.id)?.nameZh||a.id):(a.nameVi||creatureById(a.id)?.nameVi||a.id)}
+function initAdventure(){
+  loadAdvState();
+  const zonesEl=$("#advZones"),badgesEl=$("#advBadges");
+  const activeAnimals=(gamePack.adventure.animals||[]).filter(a=>a.active!==false);
+  const rescuedIds=Object.keys(advState.rescued).filter(k=>advState.rescued[k]);
+  const rescuedCount=rescuedIds.length;
+  $("#advProgress").textContent=`${t("rescued")||"Đã giải cứu"}: ${rescuedCount}/${activeAnimals.length}`;
+  badgesEl.innerHTML=rescuedIds.length?rescuedIds.map(id=>{const a=gamePack.adventure.animals.find(x=>x.id===id);return `<span>${a?esc(a.emoji||"🏆"):"🏆"} ${a?esc(advName(a)):esc(id)}</span>`}).join(""):`<span class="locked">🔒 ${esc(t("noBadge")||"Chưa có huy hiệu")}</span>`;
+  zonesEl.innerHTML="";
+  (gamePack.adventure.zones||[]).forEach(zone=>{
+    const unlocked=rescuedCount>=(zone.unlockBadges||0);
+    const animals=activeAnimals.filter(a=>a.zone===zone.key);
+    const z=document.createElement("div");z.className="adv-zone"+(unlocked?"":" locked");z.style.background=zone.bg||"#eafff3";
+    z.innerHTML=`<h4>${esc(zone.icon||"🌿")} ${esc(lang==="zh"?zone.nameZh:zone.nameVi)} ${unlocked?"":"🔒"}</h4><div class="adv-animals"></div><p class="hint" style="margin:4px 0 0">${unlocked?esc(t("advHint")||"Bấm vào con vật để xem giới thiệu và thử thách"):esc((t("needBadges")||"Cần huy hiệu")+" "+(zone.unlockBadges||0)+" 🏆")}</p>`;
+    const holder=z.querySelector(".adv-animals");
+    animals.forEach(a=>{
+      const done=!!advState.rescued[a.id];
+      const b=document.createElement("button");b.type="button";b.className="adv-animal"+(done?"":" sleep");
+      b.innerHTML=`<span class="emoji">${esc(a.emoji||"🐾")}</span><span class="nm">${esc(advName(a))}</span><span class="badge-ic">${done?"🏆":"💤"}</span>`;
+      b.onclick=()=>{if(!unlocked){soundWrong();$("#advMsg").textContent=t("zoneLocked")||"Chưa mở khóa khu vực này";return}openAdvCard(a)};
+      holder.appendChild(b);
+    });
+    zonesEl.appendChild(z);
+  });
+  renderNotebook();
+}
+function openAdvCard(a){
+  advState.current=a;
+  const c=creatureById(a.id);
+  $("#advZones").classList.add("hidden");$("#advBadges").classList.add("hidden");$("#advStage").classList.remove("hidden");
+  $("#advQ").innerHTML=`<span style="font-size:52px">${esc(a.emoji||"🐾")}</span><br><b>${esc(advName(a))}</b>${c?` <span class="zh-text">· ${esc(c.nameZh)}</span> <span>(${esc(c.pinyin||"")})</span>`:""}`;
+  $("#advStageEmoji").innerHTML="";
+  let info="";
+  if(c){
+    info=pick(c.culture)||"";
+    const first=(c.idiomsZh||[])[0];
+    if(first)info+=` · “${first.zh}”: ${lang==="zh"?(first.zhMeaning||first.vi||""):(first.vi||"")}`;
+  }else info=a.storyVi||a.storyZh||"";
+  $("#advExplain").textContent=info;
+  $("#advOpts").innerHTML="";
+  const btn=document.createElement("button");btn.type="button";btn.className="quiz-opt";btn.style.maxWidth="420px";btn.style.margin="0 auto";
+  btn.textContent="⚔️ "+(t("challenge")||"THỬ THÁCH");
+  btn.onclick=()=>startAdvChallenge(a);
+  $("#advOpts").appendChild(btn);
+  $("#advMsg").textContent="";$("#advNext").classList.add("hidden");
+}
+function startAdvChallenge(a){
+  const pool=(gamePack.adventure.challenges||[]).filter(q=>q.creatureId===a.id);
+  advState.qs=shuffle(pool).slice(0,Math.min(5,Math.max(3,pool.length||3)));
+  advState.idx=0;advState.score=0;
+  if(!advState.qs.length){$("#advMsg").textContent=t("needCreatures");return}
+  nextAdvQ();
+}
+function nextAdvQ(){
+  const q=advState.qs[advState.idx];
+  const optsEl=$("#advOpts"),msgEl=$("#advMsg"),expEl=$("#advExplain"),nextEl=$("#advNext");
+  if(!q){
+    const total=advState.qs.length,need=Math.ceil(total*0.8),pct=total?Math.round(advState.score/total*100):0;
+    optsEl.innerHTML="";
+    if(advState.score>=need){
+      soundCorrect();
+      if(advState.current)advState.rescued[advState.current.id]=true;
+      saveAdvState();
+      $("#advQ").textContent=`🎉 ${t("rescuedOk")||"Giải cứu thành công!"} ${advState.current?advName(advState.current):""} — ${advState.score}/${total} (${pct}%) 🏆`;
+      msgEl.innerHTML=`<span class="celebrate">🎊🐾🎉</span>`;
+      petalBurst(innerWidth/2,innerHeight/2);
+    }else{
+      soundWrong();
+      $("#advQ").textContent=`💪 ${advState.score}/${total} (${pct}%) — ${t("rescueFail")||"Chưa đủ 80%, hãy làm lại thử thách!"}`;
+      msgEl.textContent=t("quizWrong")||"";
+    }
+    expEl.textContent="";
+    nextEl.textContent="↺ "+(t("playAgain")||"Chơi lại");
+    nextEl.classList.remove("hidden");
+    nextEl.onclick=()=>{if(advState.current)startAdvChallenge(advState.current)};
+    return;
+  }
+  msgEl.textContent="";expEl.textContent="";nextEl.classList.add("hidden");
+  $("#advStageEmoji").textContent="";
+  $("#advQ").textContent=lang==="zh"?(q.qZh||q.qVi):(q.qVi||q.qZh);
+  let answered=false;
+  renderOpts(optsEl,shuffle((q.options||[]).map(o=>({text:lang==="zh"?(o.zh||o.vi):(o.vi||o.zh),ok:!!o.ok}))),(o,b)=>{
+    if(answered)return;answered=true;
+    markPicked(optsEl,b,o.ok);
+    if(o.ok){soundCorrect();advState.score++;msgEl.innerHTML=`<span class="celebrate">🎉</span> ${esc(t("quizCorrect"))}`}
+    else{
+      soundWrong();msgEl.textContent=t("quizWrong");
+      const correctOpt=(q.options||[]).find(x=>x.ok)||{};
+      const key=q.creatureId+"|"+(lang==="zh"?(q.qZh||q.qVi):(q.qVi||q.qZh));
+      advState.notebook[key]={creatureId:q.creatureId,qVi:q.qVi||"",qZh:q.qZh||"",correctVi:correctOpt.vi||"",correctZh:correctOpt.zh||"",explainVi:q.explainVi||"",explainZh:q.explainZh||"",known:false};
+      saveAdvState();renderNotebook();
+    }
+    expEl.textContent=lang==="zh"?(q.explainZh||q.explainVi):(q.explainVi||q.explainZh);
+    advState.idx++;
+    nextEl.textContent="➡️ "+(t("nextQ")||"Câu tiếp theo");
+    nextEl.classList.remove("hidden");
+    nextEl.onclick=nextAdvQ;
+  });
+}
+$("#advBack").onclick=()=>{$("#advStage").classList.add("hidden");$("#advZones").classList.remove("hidden");$("#advBadges").classList.remove("hidden");initAdventure()};
+$("#advRestart").onclick=()=>{advState.rescued={};saveAdvState();initAdventure()};
+$("#advNotebookBtn").onclick=()=>{$("#advNotebook").classList.toggle("hidden");renderNotebook()};
+function renderNotebook(){
+  const box=$("#advNotebook");if(!box)return;
+  const items=Object.entries(advState.notebook||{});
+  if(!items.length){box.innerHTML=`<p class="hint">${esc(t("notebookEmpty")||"Chưa có câu sai nào. Cứ chơi tự nhiên nhé!")}</p>`;return}
+  const by={};
+  items.forEach(([k,v])=>{(by[v.creatureId]=by[v.creatureId]||[]).push([k,v])});
+  box.innerHTML=Object.entries(by).map(([cid,list])=>{
+    const a=(gamePack.adventure.animals||[]).find(x=>x.id===cid);
+    return `<div class="site-field"><b>${a?esc(a.emoji||"🐾")+" "+esc(advName(a)):esc(cid)}</b>${list.map(([k,v])=>`<label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" data-nbkey="${esc(k)}" ${v.known?"checked":""} style="width:auto;margin-top:5px"><span><b>${esc(lang==="zh"?(v.qZh||v.qVi):(v.qVi||v.qZh))}</b><br><span style="color:#257a4a">✓ ${esc(lang==="zh"?(v.correctZh||v.correctVi):(v.correctVi||v.correctZh))}</span><br><span class="hint">${esc(lang==="zh"?(v.explainZh||v.explainVi):(v.explainVi||v.explainZh))}</span></span></label>`).join("")}</div>`;
+  }).join("");
+  box.querySelectorAll("[data-nbkey]").forEach(cb=>cb.onchange=()=>{const v=advState.notebook[cb.dataset.nbkey];if(v){v.known=cb.checked;saveAdvState()}});
+}
+
+/* ===== 12 con giáp 中越生肖大比拼 ===== */
+const ZODIAC_BRANCH=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+let zState={stage:1,placedCN:{},placedVN:{},tray:[],selected:null,found:new Set(),qIdx:0,qScore:0,qPool:[],answered:false,prevDrag:null};
+function zPos(i){const a=(i/12)*Math.PI*2-Math.PI/2;return{x:50+Math.cos(a)*37.5,y:50+Math.sin(a)*37.5}}
+function zSlotHTML(side,i){const p=zPos(i);const z=ZODIAC[i];return `<button class="z-slot" type="button" data-side="${side}" data-i="${i}" style="left:${p.x}%;top:${p.y}%">${esc(z[0])}</button>`}
+function initZodiac(){
+  loadAdvState();
+  zState={stage:1,placedCN:{},placedVN:{},tray:[],selected:null,found:new Set(),qIdx:0,qScore:0,qPool:[],answered:false,prevDrag:null};
+  ["1","2","3"].forEach(s=>$("#zodiacStage"+s).classList.toggle("hidden",s!=="1"));
+  $$(".zodiac-stage-btn").forEach(b=>b.classList.toggle("btn-primary",b.dataset.zstage==="1"));
+  const cn=$("#zCircleCN"),vn=$("#zCircleVN");
+  cn.innerHTML="";vn.innerHTML="";
+  ZODIAC.forEach((z,i)=>{cn.innerHTML+=zSlotHTML("CN",i);vn.innerHTML+=zSlotHTML("VN",i)});
+  zState.tray=shuffle(ZODIAC.map((z,i)=>i));
+  renderZTray();
+  [cn,vn].forEach(circ=>{
+    circ.querySelectorAll(".z-slot").forEach(s=>{
+      s.onclick=()=>zTapSlot(s);
+      s.ondragover=e=>{e.preventDefault();s.classList.add("drag-over")};
+      s.ondragleave=()=>s.classList.remove("drag-over");
+      s.ondrop=e=>{e.preventDefault();s.classList.remove("drag-over");zDropOnSlot(s,e.dataTransfer.getData("text/plain")!==""?+e.dataTransfer.getData("text/plain"):zState.prevDrag)};
+    });
+  });
+  renderZDiff();
+  const qs=[];
+  ZODIAC.forEach((z,i)=>{
+    qs.push({qVi:`${z[1]} năm ở Việt Nam là năm con gì?`,qZh:`${z[1]} 年在越南是什么属相？`,opts:shuffle([{text:ZODIAC_VN_NAME[z[0]],ok:true},{text:ZODIAC[(i+1)%12][1],ok:false},{text:ZODIAC[(i+5)%12][1],ok:false},{text:ZODIAC[(i+7)%12][1],ok:false}])});
+    qs.push({qVi:`${z[1]} năm ở Trung Quốc là năm con gì?`,qZh:`${z[1]} 年在中国是什么属相？`,opts:shuffle([{text:z[1],ok:true},{text:ZODIAC[(i+2)%12][1],ok:false},{text:ZODIAC[(i+4)%12][1],ok:false},{text:ZODIAC_VN_NAME[z[0]],ok:false}])});
+  });
+  zState.qPool=shuffle(qs).slice(0,5);zState.qIdx=0;zState.qScore=0;
+  nextZQ3();
+  $("#zodiacMsg").textContent="";$("#zMsg1").textContent="";$("#zMsg2").textContent="";$("#zMsg3").textContent="";$("#zExplain").textContent="";
+  $("#zBirthResult").textContent="";
+}
+function renderZTray(){
+  const tray=$("#zTray");tray.innerHTML="";
+  zState.tray.forEach(i=>{
+    const z=ZODIAC[i];
+    const b=document.createElement("button");b.type="button";b.className="z-card";b.draggable=true;b.dataset.i=i;
+    b.innerHTML=`${esc(ZODIAC_EMOJI[z[0]]||"🐾")} ${esc(lang==="zh"?z[2]:z[1])}`;
+    b.onclick=()=>{zState.selected=zState.selected===i?null:i;tray.querySelectorAll(".z-card").forEach(x=>x.classList.toggle("selected",+x.dataset.i===zState.selected))};
+    b.ondragstart=e=>{zState.prevDrag=i;e.dataTransfer.setData("text/plain",String(i))};
+    attachPointerDrag(b,i);
+    tray.appendChild(b);
+  });
+}
+function attachPointerDrag(el,idx){
+  el.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    const ghost=el.cloneNode(true);ghost.classList.add("drag-ghost");ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";ghost.style.width=el.offsetWidth+"px";
+    document.body.appendChild(ghost);
+    const move=ev=>{ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";document.querySelectorAll(".z-slot").forEach(s=>{const r=s.getBoundingClientRect();s.classList.toggle("drag-over",ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)})};
+    const up=ev=>{
+      document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);
+      const elAt=document.elementFromPoint(ev.clientX,ev.clientY);
+      const slot=elAt&&elAt.closest?elAt.closest(".z-slot"):null;
+      ghost.remove();
+      document.querySelectorAll(".z-slot.drag-over").forEach(s=>s.classList.remove("drag-over"));
+      if(slot)zDropOnSlot(slot,idx);
+    };
+    document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);
+  });
+}
+function zTapSlot(slot){if(zState.selected===null)return;const idx=zState.selected;zState.selected=null;zDropOnSlot(slot,idx)}
+function zDropOnSlot(slot,idx){
+  if(idx===null||idx===undefined||Number.isNaN(+idx))return;
+  idx=+idx;
+  const side=slot.dataset.side,i=+slot.dataset.i;
+  const placed=side==="CN"?zState.placedCN:zState.placedVN;
+  const correctName=side==="CN"?ZODIAC[i][1]:ZODIAC_VN_NAME[ZODIAC_BRANCH[i]];
+  const pickedName=side==="CN"?ZODIAC[idx][1]:ZODIAC_VN_NAME[ZODIAC_BRANCH[idx]];
+  if(pickedName===correctName){
+    soundCorrect();
+    placed[i]=true;
+    slot.classList.add("filled");
+    slot.textContent=`${ZODIAC_EMOJI[ZODIAC_BRANCH[i]]} ${correctName}`;
+    if(zState.placedCN[idx]&&zState.placedVN[idx])zState.tray=zState.tray.filter(x=>x!==idx);
+    else if(Object.keys(zState.placedCN).length>=12||Object.keys(zState.placedVN).length>=12)zState.tray=zState.tray.filter(x=>x!==idx);
+    renderZTray();
+    $("#zMsg1").innerHTML=`<span class="celebrate">🎉</span> ${esc(t("correctSlot")||"Đúng rồi!")}`;
+    if(Object.keys(zState.placedCN).length>=12&&Object.keys(zState.placedVN).length>=12)$("#zMsg1").innerHTML+=`<br><span class="celebrate">🎊</span> ${esc(t("zStage1Done")||"Đã xếp xong vòng con giáp!")}`;
+  }else{
+    soundWrong();
+    $("#zMsg1").textContent=t("wrongSlot")||"Chưa đúng, thẻ quay lại khay!";
+    if(slot.animate)slot.animate([{transform:"translate(-50%,-50%)"},{transform:"translate(calc(-50% - 6px),-50%)"},{transform:"translate(calc(-50% + 6px),-50%)"},{transform:"translate(-50%,-50%)"}],{duration:300});
+  }
+}
+function renderZDiff(){
+  const grid=$("#zDiffGrid");grid.innerHTML="";
+  ZODIAC.forEach((z,i)=>{
+    const diff=(gamePack.zodiacDiffs||[]).find(d=>d.branch===z[0]&&d.active!==false);
+    const b=document.createElement("button");b.type="button";b.className="z-card z-slot diff-click";
+    b.style.position="static";b.style.transform="none";b.style.width="auto";b.style.aspectRatio="auto";b.style.minHeight="64px";
+    b.textContent=`${z[0]} ${z[1]}`;
+    if(zState.found.has(z[0]))b.classList.add("diff-found");
+    b.onclick=()=>{
+      if(diff){
+        $("#zExplain").innerHTML=`<b>${esc(z[0])} ${esc(z[1])}:</b><br>🇨🇳 ${esc(lang==="zh"?(diff.explainZh||diff.explainVi):(diff.explainVi||diff.explainZh))}`;
+        if(!zState.found.has(z[0])){soundCorrect();zState.found.add(z[0]);b.classList.add("diff-found");
+          const need=(gamePack.zodiacDiffs||[]).filter(d=>d.active!==false).length;
+          if(zState.found.size>=need)$("#zMsg2").innerHTML=`<span class="celebrate">🎉</span> ${esc(t("zStage2Done")||"Tìm đủ điểm khác biệt rồi!")}`;
+        }
+      }else{
+        soundWrong();$("#zMsg2").textContent=t("notDiff")||"Vị trí này hai nước giống nhau.";
+        $("#zExplain").textContent=t("notDiffExplain")||"Thử vị trí khác nhé — chặng này cần tìm các điểm khác biệt trong dữ liệu Admin.";
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+function nextZQ3(){
+  const q=zState.qPool[zState.qIdx];
+  const msg=$("#zMsg3"),nextB=$("#zNext3");
+  msg.textContent="";nextB.classList.add("hidden");
+  if(!q){
+    $("#zQ3").textContent=`🏆 ${zState.qScore}/${zState.qPool.length} — ${t("zStage3Done")||"Hoàn thành trả lời nhanh!"}`;
+    $("#zOpts3").innerHTML="";
+    if(zState.qPool.length&&zState.qScore===zState.qPool.length){
+      loadAdvState();advState.rescued.zodiac=true;saveAdvState();
+      $("#zodiacMsg").innerHTML=`<span class="celebrate">🎊🐲🎉</span> ${esc(t("zodiacBadge")||"THÔNG THẠO 12 CON GIÁP")}`;
+      petalBurst(innerWidth/2,innerHeight/2);
+    }
+    return;
+  }
+  $("#zQ3").textContent=lang==="zh"?(q.qZh||q.qVi):(q.qVi||q.qZh);
+  zState.answered=false;
+  renderOpts($("#zOpts3"),q.opts.map(o=>({text:o.text,ok:o.ok})),(o,b)=>{
+    if(zState.answered)return;zState.answered=true;
+    markPicked($("#zOpts3"),b,o.ok);
+    if(o.ok){soundCorrect();zState.qScore++;msg.innerHTML=`<span class="celebrate">🎉</span> ${esc(t("quizCorrect"))}`}
+    else{soundWrong();msg.textContent=t("quizWrong")}
+    zState.qIdx++;
+    nextB.classList.remove("hidden");
+    nextB.onclick=nextZQ3;
+  });
+}
+$$(".zodiac-stage-btn").forEach(b=>b.onclick=()=>{
+  zState.stage=+b.dataset.zstage;
+  $$(".zodiac-stage-btn").forEach(x=>x.classList.toggle("btn-primary",x===b));
+  ["1","2","3"].forEach(s=>$("#zodiacStage"+s).classList.toggle("hidden",s!==b.dataset.zstage));
+  $("#zodiacStagePill").textContent=zState.stage+"/3";
+});
+$("#zodiacRestart").onclick=initZodiac;
+/* Lịch âm: Tết Nguyên đán 2024–2026 (23/1/2024? thực tế 10/2/2024, 29/1/2025, 17/2/2026) — ngoài khoảng này báo chưa đủ dữ liệu */
+const LUNAR_NEW_YEAR={2024:"2024-02-10",2025:"2025-01-29",2026:"2026-02-17"};
+function zodiacByBirthDate(d){
+  const y=d.getFullYear();
+  const iso=`${y}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  let lunarYear=null;
+  if(LUNAR_NEW_YEAR[y]&&iso>=LUNAR_NEW_YEAR[y])lunarYear=y;
+  else if(LUNAR_NEW_YEAR[y-1]&&iso>=LUNAR_NEW_YEAR[y-1])lunarYear=y-1;
+  if(lunarYear===null)return null;
+  const idx=((lunarYear-4)%12+12)%12;
+  const branch=ZODIAC_BRANCH[idx];
+  return{year:lunarYear,branch,nameZh:ZODIAC_CN_NAME[branch],nameVi:ZODIAC_VN_NAME[branch]};
+}
+$("#zBirthBtn").onclick=()=>{
+  const v=$("#zBirthInput").value,out=$("#zBirthResult");
+  if(!v){out.textContent=t("zBirthEmpty")||"Hãy chọn ngày sinh";soundWrong();return}
+  const d=new Date(v+"T12:00:00");
+  const r=zodiacByBirthDate(d);
+  if(!r){soundWrong();out.textContent=t("zNoLunar")||"Chưa đủ dữ liệu lịch âm để xác định chính xác năm này (hiện có dữ liệu Tết 2024, 2025, 2026).";return}
+  soundCorrect();
+  out.innerHTML=`${esc(t("zBirthResult")||"Kết quả")}: <b>${r.year}</b> — 🇨🇳 <span class="zh-text">${esc(r.branch)} ${esc(r.nameZh)}</span> · 🇻🇳 ${esc(r.nameVi)}`;
+};
+
+/* ===== Cho thú ăn 喂小动物 ===== */
+let feedState={lang:"vi",sel:null,round:0,score:0,correct:0,wrong:0,items:[],doneIds:new Set(),wrongById:{},started:false};
+function feedPool(){return (gamePack.feedSets||[]).filter(x=>x.lang===feedState.lang)}
+function feedValidRound(items){
+  const pool=feedPool().filter(x=>!items.includes(x));
+  if(!pool.length||items.length!==3)return null;
+  const distractor=pool[Math.floor(Math.random()*pool.length)];
+  const trayTails=[...items.map(x=>x.tail),distractor.tail];
+  const dupes=trayTails.filter((v,i,a)=>a.indexOf(v)!==i);
+  if(dupes.length)return null;
+  return{items,trayId:shuffle([...items.map(x=>({id:x.id,tail:x.tail})),{id:distractor.id,tail:distractor.tail}]),distractor};
+}
+function initFeed(){
+  feedState={lang:feedState.lang||"vi",sel:null,round:0,score:0,correct:0,wrong:0,items:[],doneIds:new Set(),wrongById:{},started:true};
+  renderFeedRound();
+}
+function renderFeedRound(){
+  const animalsEl=$("#feedAnimals"),trayEl=$("#feedTray"),summary=$("#feedSummary");
+  animalsEl.innerHTML="";trayEl.innerHTML="";summary.classList.add("hidden");summary.innerHTML="";
+  $$(".feed-lang-btn").forEach(b=>b.classList.toggle("btn-primary",b.dataset.flang===feedState.lang));
+  $("#feedScore").textContent=feedState.score;
+  $("#feedProgress").textContent=`${feedState.correct+feedState.wrong}/9`;
+  if(feedState.round>=3){showFeedSummary();return}
+  const remaining=feedPool().filter(x=>!feedState.doneIds.has(x.id));
+  let roundData=null;
+  for(let tries=0;tries<12&&!roundData;tries++){
+    const items=shuffle(remaining).slice(0,3);
+    if(items.length<3)break;
+    roundData=feedValidRound(items);
+  }
+  if(!roundData){
+    $("#feedMsg").textContent=t("feedNoData")||"Chưa đủ dữ liệu hợp lệ cho đợt này.";
+    animalsEl.innerHTML=`<p class="hint">${esc(t("feedNoData")||"Chưa đủ dữ liệu hợp lệ")}</p>`;
+    return;
+  }
+  feedState.items=roundData.items;
+  roundData.items.forEach(it=>{
+    const cell=document.createElement("div");cell.className="feed-animal hungry";cell.dataset.id=it.id;
+    cell.innerHTML=`<span class="femoji">${esc(it.animal||"🐾")}</span><div class="feed-head">${esc(it.head)}</div><div class="feed-bubble">${esc(t("feedHungry")||"Đói quá, cho tớ ăn với!")}</div>`;
+    cell.onclick=()=>{if(feedState.sel)feedTry(it.id,feedState.sel)};
+    cell.ondragover=e=>{e.preventDefault();cell.classList.add("drop-ok")};
+    cell.ondragleave=()=>cell.classList.remove("drop-ok");
+    cell.ondrop=e=>{e.preventDefault();cell.classList.remove("drop-ok");const tid=e.dataTransfer.getData("text/plain");if(tid)feedTry(it.id,tid)};
+    animalsEl.appendChild(cell);
+  });
+  roundData.trayId.forEach(entry=>{
+    const b=document.createElement("button");b.type="button";b.className="z-card feed-card";b.draggable=true;b.dataset.id=entry.id;b.textContent=entry.tail;
+    b.onclick=()=>{feedState.sel=feedState.sel===entry.id?null:entry.id;trayEl.querySelectorAll(".z-card").forEach(x=>x.classList.toggle("selected",x.dataset.id===feedState.sel))};
+    b.ondragstart=e=>{feedState.sel=entry.id;e.dataTransfer.setData("text/plain",entry.id)};
+    attachFeedPointer(b,entry.id);
+    trayEl.appendChild(b);
+  });
+  $("#feedMsg").textContent=feedState.round===0?(t("feedHint")||"Kéo món ăn vào miệng con vật, hoặc chạm chọn món rồi chạm con vật."):"";
+}
+function attachFeedPointer(el,id){
+  el.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    const ghost=el.cloneNode(true);ghost.classList.add("drag-ghost");ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";ghost.style.width=el.offsetWidth+"px";
+    document.body.appendChild(ghost);
+    const move=ev=>{ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";document.querySelectorAll(".feed-animal").forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle("drop-ok",ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)})};
+    const up=ev=>{
+      document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);
+      const at=document.elementFromPoint(ev.clientX,ev.clientY);
+      const cell=at&&at.closest?at.closest(".feed-animal"):null;
+      ghost.remove();
+      document.querySelectorAll(".feed-animal.drop-ok").forEach(c=>c.classList.remove("drop-ok"));
+      if(cell)feedTry(cell.dataset.id,id);
+    };
+    document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);
+  });
+}
+function feedTry(targetId,foodId){
+  const it=feedState.items.find(x=>x.id===targetId);
+  const cell=document.querySelector(`.feed-animal[data-id="${CSS.escape(targetId)}"]`);
+  if(!it||!cell||feedState.doneIds.has(it.id))return;
+  const msg=$("#feedMsg");
+  if(foodId===it.id){
+    soundCorrect();
+    feedState.correct++;feedState.score+=10;feedState.doneIds.add(it.id);
+    cell.classList.remove("hungry");cell.classList.add("dropping");
+    msg.innerHTML=`<span class="celebrate">🎉</span> +10 · ${esc(t("quizCorrect"))||""}`;
+    setTimeout(()=>{
+      cell.classList.remove("dropping");cell.classList.add("happy");
+      const bub=cell.querySelector(".feed-bubble");if(bub)bub.textContent=it.meaning||"";
+      const trayBtn=document.querySelector(`#feedTray .z-card[data-id="${CSS.escape(foodId)}"]`);
+      if(trayBtn)trayBtn.classList.add("hidden");
+      feedState.sel=null;
+      setTimeout(()=>{
+        if(feedState.items.every(x=>feedState.doneIds.has(x.id))){
+          feedState.round++;
+          renderFeedRound();
+        }
+      },700);
+    },480);
+  }else{
+    soundWrong();
+    feedState.wrong++;feedState.wrongById[it.id]=(feedState.wrongById[it.id]||0)+1;
+    cell.classList.remove("hungry");cell.classList.add("sad");
+    const bub=cell.querySelector(".feed-bubble");if(bub)bub.textContent=t("feedSad")||"Nhè ra rồi! Thử lại nhé";
+    msg.textContent=t("feedSad")||"Nhè ra rồi! Thử lại nhé";
+    setTimeout(()=>{
+      cell.classList.remove("sad");cell.classList.add("hungry");
+      const b2=cell.querySelector(".feed-bubble");if(b2)b2.textContent=t("feedHungry")||"Đói quá, cho tớ ăn với!";
+    },750);
+    if(feedState.wrongById[it.id]>=2){
+      const correctBtn=document.querySelector(`#feedTray .z-card[data-id="${CSS.escape(it.id)}"]`);
+      if(correctBtn){correctBtn.style.boxShadow="0 0 0 4px #ffd93d,0 4px 0 #f3a8c8";correctBtn.style.background="#fff3cd"}
+    }
+  }
+  $("#feedScore").textContent=feedState.score;
+  $("#feedProgress").textContent=`${feedState.correct+feedState.wrong}/9`;
+}
+function showFeedSummary(){
+  $("#feedAnimals").innerHTML=`<p class="game-msg">🏆 ${esc(t("feedDone")||"Hoàn thành!")}</p>`;
+  $("#feedTray").innerHTML="";
+  const wrongItems=feedPool().filter(x=>feedState.wrongById[x.id]>0);
+  const summary=$("#feedSummary");summary.classList.remove("hidden");
+  let html=`<h4 style="margin:.2em 0;color:#257a4a">🏆 ${esc(t("feedSummary")||"Tổng kết")}</h4><p>${esc(t("score")||"Điểm")}: <b>${feedState.score}</b> · ✓ ${feedState.correct} · ✗ ${feedState.wrong}</p>`;
+  html+=wrongItems.length?`<p><b>${esc(t("feedWrongList")||"Các câu đã sai:")}</b></p><ul style="line-height:1.7">${wrongItems.map(x=>`<li>${esc(x.animal||"")} ${esc(x.head)} + ${esc(x.tail)} — ${esc(x.meaning||"")}</li>`).join("")}</ul>`:`<p>${esc(t("feedPerfect")||"Không sai câu nào, tuyệt vời!")}</p>`;
+  summary.innerHTML=html;
+  if(feedState.correct>=8)soundCorrect();
+}
+$$(".feed-lang-btn").forEach(b=>b.onclick=()=>{feedState.lang=b.dataset.flang;initFeed()});
+$("#feedStart").onclick=initFeed;
+$("#feedRestart").onclick=initFeed;
+
+/* ===== Admin quản lý game mới ===== */
+let gpEditing=null;
+function gpField(label,id,val,type="text",rows=2){
+  if(type==="textarea")return `<label><span>${esc(label)}</span><textarea id="${id}" rows="${rows}">${esc(val||"")}</textarea></label>`;
+  if(type==="checkbox")return `<label style="display:flex;gap:8px;align-items:center"><input id="${id}" type="checkbox" ${val?"checked":""} style="width:auto"><span>${esc(label)}</span></label>`;
+  if(type==="number")return `<label><span>${esc(label)}</span><input id="${id}" type="number" value="${esc(val??"")}"></label>`;
+  return `<label><span>${esc(label)}</span><input id="${id}" value="${esc(val||"")}"></label>`;
+}
+function gpListData(tab){
+  if(tab==="memory")return gamePack.memoryDecks||[];
+  if(tab==="adventureAnimals")return gamePack.adventure.animals||[];
+  if(tab==="adventureZones")return gamePack.adventure.zones||[];
+  if(tab==="adventureChallenges")return gamePack.adventure.challenges||[];
+  if(tab==="zodiacDiffs")return gamePack.zodiacDiffs||[];
+  return gamePack.feedSets||[];
+}
+function gpItemLabel(tab,it){
+  if(tab==="memory")return `${it.emoji||"🌸"} ${lang==="zh"?(it.nameZh||it.nameVi):(it.nameVi||it.nameZh)}`;
+  if(tab==="adventureAnimals")return `${it.emoji||"🐾"} ${lang==="zh"?(it.nameZh||it.nameVi):(it.nameVi||it.nameZh)} · ${it.zone}`;
+  if(tab==="adventureZones")return `${it.icon||"🌿"} ${lang==="zh"?it.nameZh:it.nameVi} · 🔓 ${it.unlockBadges||0}`;
+  if(tab==="adventureChallenges")return `${it.creatureId} · ${lang==="zh"?(it.qZh||it.qVi):(it.qVi||it.qZh)}`;
+  if(tab==="zodiacDiffs")return `${it.branch} ${it.cn||""} / ${it.vn||""}`;
+  return `${it.animal||"🐾"} [${it.lang}] ${it.head} + ${it.tail}`;
+}
+function renderGpList(){
+  const tab=$("#gpTab").value;
+  const list=gpListData(tab);
+  const box=$("#gpList");box.innerHTML="";
+  const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="btn btn-primary";addBtn.textContent="＋ "+t("add")||"Thêm mới";
+  addBtn.innerHTML="＋ "+esc(t("add")||"Thêm mới");
+  addBtn.onclick=()=>gpOpenForm(tab,null);
+  const head=document.createElement("div");head.style.margin="10px 0";head.appendChild(addBtn);box.appendChild(head);
+  if(!list.length){const p=document.createElement("p");p.className="hint";p.textContent=t("needCreatures");box.appendChild(p);return}
+  list.forEach(it=>{
+    const row=document.createElement("div");row.className="qb-item";
+    row.innerHTML=`<span class="qb-q">${esc(gpItemLabel(tab,it))}</span><span class="qb-badge">${it.active===false?"⏸":"▶"}</span>`;
+    const up=document.createElement("button");up.type="button";up.className="btn";up.textContent="⬆";up.title="Lên";
+    const down=document.createElement("button");down.type="button";down.className="btn";down.textContent="⬇";down.title="Xuống";
+    const ed=document.createElement("button");ed.type="button";ed.className="btn btn-primary";ed.textContent="✏️ "+t("edit");
+    const del=document.createElement("button");del.type="button";del.className="btn btn-danger";del.textContent="🗑️ "+t("remove");
+    const idx=gpListData(tab).indexOf(it);
+    up.onclick=()=>{const arr=gpListData(tab);if(idx>0){[arr[idx-1],arr[idx]]=[arr[idx],arr[idx-1]];gpAfterEdit()}};
+    down.onclick=()=>{const arr=gpListData(tab);if(idx<arr.length-1){[arr[idx+1],arr[idx]]=[arr[idx],arr[idx+1]];gpAfterEdit()}};
+    ed.onclick=()=>gpOpenForm(tab,it);
+    del.onclick=()=>{if(!confirm(t("confirmDelete")))return;const arr=gpListData(tab);const ix=arr.indexOf(it);if(ix>=0)arr.splice(ix,1);persistGamePack();renderGpList();refreshAllGames()};
+    row.append(up,down,ed,del);box.appendChild(row);
+  });
+}
+function gpAfterEdit(){persistGamePack();renderGpList();refreshAllGames()}
+function refreshAllGames(){
+  initMemory();
+  if(!$("#view-games").classList.contains("hidden")){
+    const active=document.querySelector(".game-panel[data-panel]:not(.hidden)")?.dataset.panel;
+    if(active==="adventure")initAdventure();
+    if(active==="zodiac")initZodiac();
+    if(active==="feed")initFeed();
+  }
+}
+function gpOpenForm(tab,item){
+  gpEditing={tab,id:item?item.id:null};
+  const f=$("#gpFields");f.innerHTML="";
+  const it=item||{};
+  const field=(html)=>{f.insertAdjacentHTML("beforeend",html)};
+  if(tab==="memory"){
+    field(gpField("ID","gp_id",it.id||"","text"));
+    field(gpField("Emoji","gp_emoji",it.emoji||""));
+    field(gpField("Link ảnh avatar","gp_avatar",it.avatar||""));
+    field(`<div class="form-row cols2">${gpField("Tên VI","gp_nameVi",it.nameVi||"")}${gpField("Tên ZH","gp_nameZh",it.nameZh||"")}</div>`);
+    field(gpField("Đang bật","gp_active",it.active!==false,"checkbox"));
+    field(gpField("Thứ tự","gp_sort",it.sort||0,"number"));
+  }else if(tab==="adventureAnimals"){
+    field(gpField("ID sinh vật (khớp dữ liệu sinh vật)","gp_id",it.id||""));
+    field(`<label><span>Khu vực</span><select id="gp_zone">${(gamePack.adventure.zones||[]).map(z=>`<option value="${esc(z.key)}" ${it.zone===z.key?"selected":""}>${esc(z.icon||"")} ${esc(lang==="zh"?z.nameZh:z.nameVi)}</option>`).join("")}</select></label>`);
+    field(`<div class="form-row cols2">${gpField("Emoji","gp_emoji",it.emoji||"🐾")}${gpField("Đang bật","gp_active",it.active!==false,"checkbox")}</div>`);
+    field(`<div class="form-row cols2">${gpField("Tên VI","gp_nameVi",it.nameVi||"")}${gpField("Tên ZH","gp_nameZh",it.nameZh||"")}</div>`);
+  }else if(tab==="adventureZones"){
+    field(gpField("Key khu vực","gp_key",it.key||""));
+    field(`<div class="form-row cols2">${gpField("Icon","gp_icon",it.icon||"🌿")}${gpField("Màu nền (#hex)","gp_bg",it.bg||"#eafff3")}</div>`);
+    field(`<div class="form-row cols2">${gpField("Tên VI","gp_nameVi",it.nameVi||"")}${gpField("Tên ZH","gp_nameZh",it.nameZh||"")}</div>`);
+    field(gpField("Số huy hiệu để mở khóa","gp_unlock",it.unlockBadges||0,"number"));
+  }else if(tab==="adventureChallenges"){
+    field(gpField("ID","gp_id",it.id||""));
+    field(`<label><span>Con vật</span><select id="gp_creatureId">${(gamePack.adventure.animals||[]).map(a=>`<option value="${esc(a.id)}" ${it.creatureId===a.id?"selected":""}>${esc(a.emoji||"")} ${esc(lang==="zh"?a.nameZh:a.nameVi)}</option>`).join("")}</select></label>`);
+    field(gpField("Loại câu hỏi","gp_kind",it.kind||"meaning"));
+    field(`<div class="form-row cols2">${gpField("Câu hỏi VI","gp_qVi",it.qVi||"","textarea",3)}${gpField("Câu hỏi ZH","gp_qZh",it.qZh||"","textarea",3)}</div>`);
+    field(`<div class="form-row cols2">${gpField("Giải thích VI","gp_exVi",it.explainVi||"","textarea",3)}${gpField("Giải thích ZH","gp_exZh",it.explainZh||"","textarea",3)}</div>`);
+    const opts=it.options&&it.options.length?it.options:[{vi:"",zh:"",ok:true},{vi:"",zh:"",ok:false},{vi:"",zh:"",ok:false},{vi:"",zh:"",ok:false}];
+    opts.forEach((o,i)=>{f.insertAdjacentHTML("beforeend",`<label><span>Phương án ${i+1} ${o.ok?"✓":""}</span></label><div class="form-row cols2"><input class="gp-opt-vi" placeholder="VI" value="${esc(o.vi||"")}"><input class="gp-opt-zh zh-text" placeholder="ZH" value="${esc(o.zh||"")}"></div><label style="display:flex;gap:8px;align-items:center"><input type="radio" name="gpCorrect" class="gp-opt-ok" ${o.ok?"checked":""} style="width:auto"> ${esc(t("correct")||"Đáp án đúng")}</label>`)});
+  }else if(tab==="zodiacDiffs"){
+    field(gpField("Địa chi","gp_branch",it.branch||""));
+    field(`<div class="form-row cols2">${gpField("Tên Trung","gp_cn",it.cn||"")}${gpField("Tên Việt","gp_vn",it.vn||"")}</div>`);
+    field(gpField("Loại khác biệt","gp_type",it.type||"word"));
+    field(`<div class="form-row cols2">${gpField("Giải thích VI","gp_exVi",it.explainVi||"","textarea",4)}${gpField("Giải thích ZH","gp_exZh",it.explainZh||"","textarea",4)}</div>`);
+    field(gpField("Đang bật","gp_active",it.active!==false,"checkbox"));
+  }else if(tab==="feedSets"){
+    field(gpField("ID","gp_id",it.id||""));
+    field(`<div class="form-row cols2">${gpField("Con vật (emoji)","gp_animal",it.animal||"🐾")}<label><span>Ngôn ngữ</span><select id="gp_lang"><option value="zh" ${it.lang==="zh"?"selected":""}>中文</option><option value="vi" ${it.lang!=="zh"?"selected":""}>Tiếng Việt</option></select></label></div>`);
+    field(`<div class="form-row cols2">${gpField("Nửa đầu","gp_head",it.head||"")}${gpField("Nửa sau","gp_tail",it.tail||"")}</div>`);
+    field(gpField("Ý nghĩa","gp_meaning",it.meaning||"","textarea",3));
+  }
+  if(tab==="memory"||tab==="zodiacDiffs")pairAutoTranslate(document.getElementById("gp_nameVi"),document.getElementById("gp_nameZh"),"vi","zh-CN");
+  $("#gpForm").classList.remove("hidden");
+  $("#gpForm").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function gpVal(id){const el=document.getElementById(id);return el?el.value.trim():""}
+$("#gamePackBtn").onclick=()=>{renderGpList();$("#gpForm").classList.add("hidden");show("gamePackModal")};
+$("#gpTab").onchange=renderGpList;
+$("#gpCancel").onclick=()=>$("#gpForm").classList.add("hidden");
+$("#gpForm").onsubmit=e=>{
+  e.preventDefault();
+  const tab=gpEditing.tab,id=gpEditing.id||gpVal("gp_id")||("gp"+Date.now().toString(36));
+  let item={id};
+  if(tab==="memory"){
+    item={id,emoji:gpVal("gp_emoji"),avatar:gpVal("gp_avatar"),nameVi:gpVal("gp_nameVi"),nameZh:gpVal("gp_nameZh"),active:document.getElementById("gp_active").checked,sort:+(gpVal("gp_sort")||0)};
+    if(!item.nameVi&&!item.nameZh)return;
+  }else if(tab==="adventureAnimals"){
+    item={id,zone:document.getElementById("gp_zone").value,emoji:gpVal("gp_emoji")||"🐾",nameVi:gpVal("gp_nameVi"),nameZh:gpVal("gp_nameZh"),active:document.getElementById("gp_active").checked};
+  }else if(tab==="adventureZones"){
+    item={key:gpVal("gp_key")||id,icon:gpVal("gp_icon"),bg:gpVal("gp_bg"),nameVi:gpVal("gp_nameVi"),nameZh:gpVal("gp_nameZh"),unlockBadges:+(gpVal("gp_unlock")||0)};
+  }else if(tab==="adventureChallenges"){
+    const opts=[];
+    document.querySelectorAll(".gp-opt-vi").forEach((viEl,i)=>{
+      const zhEl=document.querySelectorAll(".gp-opt-zh")[i];
+      const okEl=document.querySelectorAll(".gp-opt-ok")[i];
+      const vi=viEl.value.trim(),zh=zhEl?zhEl.value.trim():"";
+      if(vi||zh)opts.push({vi,zh,ok:okEl&&okEl.checked});
+    });
+    if(opts.length<2)return;
+    if(!opts.some(o=>o.ok))opts[0].ok=true;
+    item={id,creatureId:document.getElementById("gp_creatureId").value,kind:gpVal("gp_kind")||"meaning",qVi:gpVal("gp_qVi"),qZh:gpVal("gp_qZh"),explainVi:gpVal("gp_exVi"),explainZh:gpVal("gp_exZh"),options:opts};
+  }else if(tab==="zodiacDiffs"){
+    item={branch:gpVal("gp_branch"),type:gpVal("gp_type")||"word",cn:gpVal("gp_cn"),vn:gpVal("gp_vn"),explainVi:gpVal("gp_exVi"),explainZh:gpVal("gp_exZh"),active:document.getElementById("gp_active").checked};
+  }else if(tab==="feedSets"){
+    item={id,animal:gpVal("gp_animal")||"🐾",lang:document.getElementById("gp_lang").value,head:gpVal("gp_head"),tail:gpVal("gp_tail"),meaning:gpVal("gp_meaning")};
+    if(!item.head||!item.tail)return;
+  }
+  const arr=gpListData(tab);
+  const ix=gpEditing.id?arr.findIndex(x=>x.id===gpEditing.id||x.key===gpEditing.id||x.branch===gpEditing.id):-1;
+  if(ix>=0)arr[ix]=item;else arr.push(item);
+  persistGamePack();renderGpList();$("#gpForm").classList.add("hidden");refreshAllGames();
+};
+
+/* Marker bản đồ: hover phóng to (desktop) + chạm lần 1 phóng to, lần 2 mở chi tiết (mobile) */
+let bigMarkerEl=null;
+function setBigMarker(el){
+  if(bigMarkerEl&&bigMarkerEl!==el)bigMarkerEl.classList.remove("big");
+  bigMarkerEl=el;
+  if(el)el.classList.add("big");
+}
+document.addEventListener("pointerover",e=>{
+  const m=e.target.closest?e.target.closest(".marker"):null;
+  if(m)setBigMarker(m);
+});
+document.addEventListener("pointerout",e=>{
+  const m=e.target.closest?e.target.closest(".marker"):null;
+  if(m&&!m.contains(e.relatedTarget))setBigMarker(null);
+});
+
 /* Init */
 if(sbEnabled()&&!sbToken){isAdmin=false;sessionStorage.removeItem("wanvutho_admin")}
+gamePack=loadGamePack();
 applyMapBg(); updateAdminUI(); applyLang(lang); renderThesis(); sbInitLoad();
 </script>
 </body>
